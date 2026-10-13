@@ -397,7 +397,7 @@ public class DeleteTreeProcess {
                 String relationElementName = relationEl.getParent().getName();
                 if (content.equals("info:fedora/" + targetPid)) {
                     LOGGER.info(String.format("removing relation '%s %s' from RELS-EXT of %s", relationElementName, targetPid, srcPid));
-                    relationEl.detach();
+                    relationEl.getParent().detach();
                     relsExtNeedsToBeUpdated = true;
                 }
             }
