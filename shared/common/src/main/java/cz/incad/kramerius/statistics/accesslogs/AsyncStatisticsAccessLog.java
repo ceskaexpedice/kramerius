@@ -24,6 +24,8 @@ import java.util.logging.Level;
 
 public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
     private static final int QUEUE_CAPACITY = 10000;
+    private static final int BATCH_SIZE = 100;
+    private static final int BATCH_FLUSH_SECONDS = 5;
 
     @Inject
     Provider<User> userProvider;
@@ -109,6 +111,33 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
         List<AccessEvent> batch = new ArrayList<>();
         batch.add(firstEvent);
 
+        // Maximální doba sbírání událostí od první události.
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(BATCH_FLUSH_SECONDS);
+        while (batch.size() < BATCH_SIZE) {
+            // Při vypínání už nečekáme na další události.
+            if (!running) {
+                queue.drainTo(batch, BATCH_SIZE - batch.size());
+                break;
+            }
+            long remaining = deadline - System.nanoTime();
+            if (remaining <= 0) {
+                break;
+            }
+            try {
+                AccessEvent event = queue.poll(remaining, TimeUnit.NANOSECONDS);
+                if (event == null) {
+                    break;
+                }
+                batch.add(event);
+            } catch (InterruptedException e) {
+                if (running) {
+                    LOGGER.log(Level.WARNING, "Statistics access log worker interrupted.", e);
+                }
+                break;
+            }
+        }
+        // Zatím zpracováváme jednotlivé události.
+        // Skutečné dávkové zpracování Solru doplníme později.
         for (AccessEvent event : batch) {
             try {
                 delegate.processAccessEvent(event);
