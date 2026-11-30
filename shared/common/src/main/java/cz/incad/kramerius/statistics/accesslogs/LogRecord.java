@@ -41,7 +41,7 @@ public class LogRecord {
     private String dateRangeStart;
     private String dateRangeEnd;
 
-    
+
     private Set<String> licenses = new LinkedHashSet<>();
     private Set<String> issueDates = new LinkedHashSet<>();
     private Set<String> langs = new LinkedHashSet<>();
@@ -205,31 +205,31 @@ public class LogRecord {
     public Set<String> getSolrDates() {
         return solrDates;
     }
-    
+
     public void setDateStr(String dateStr) {
         this.dateStr = dateStr;
     }
-    
+
     public String getDateStr() {
         return dateStr;
     }
-    
+
     public void setDateRangeStart(String dateRangeStart) {
         this.dateRangeStart = dateRangeStart;
     }
-    
+
     public String getDateRangeStart() {
         return dateRangeStart;
     }
-    
+
     public void setDateRangeEnd(String dateRangeEnd) {
         this.dateRangeEnd = dateRangeEnd;
     }
-    
+
     public String getDateRangeEnd() {
         return dateRangeEnd;
     }
-    
+
 
     public Set<String> getAuthors() {
         return authors;
@@ -439,7 +439,7 @@ public class LogRecord {
             requestedUrl.setTextContent(this.requestedUrl);
             docElm.appendChild(requestedUrl);
         }
-        
+
         if (this.dateStr != null && StringUtils.isAnyString(this.dateStr)) {
             Element dateStrField = doc.createElement("field");
             dateStrField.setAttribute("name", "date.str");
@@ -453,14 +453,14 @@ public class LogRecord {
             dateRangeStart.setTextContent(this.dateRangeStart);
             docElm.appendChild(dateRangeStart);
         }
-        
+
         if (this.dateRangeEnd != null && StringUtils.isAnyString(this.dateRangeEnd)) {
             Element dateRangeEnd = doc.createElement("field");
             dateRangeEnd.setAttribute("name", "date_range_end.year");
             dateRangeEnd.setTextContent(this.dateRangeEnd);
             docElm.appendChild(dateRangeEnd);
         }
-        
+
         if (this.rootTitle != null) {
             Element rootTitleElm = doc.createElement("field");
             rootTitleElm.setAttribute("name", "root_title");
@@ -483,7 +483,7 @@ public class LogRecord {
             rootModelElm.setTextContent(this.rootModel);
             docElm.appendChild(rootModelElm);
         }
-        
+
 
         if (this.user != null) {
             Element userField = doc.createElement("field");
@@ -666,6 +666,21 @@ public class LogRecord {
         return doc;
     }
 
+    public static Document toSolrBatch(List<LogRecord> records, DocumentBuilderFactory documentFactory)
+            throws ParserConfigurationException {
+        DocumentBuilder builder = documentFactory.newDocumentBuilder();
+        Document batch = builder.newDocument();
+        Element add = batch.createElement("add");
+        batch.appendChild(add);
+        for (LogRecord record : records) {
+            Document singleBatch = record.toSolrBatch(documentFactory);
+            Element singleDoc = (Element) singleBatch.getDocumentElement().getFirstChild();
+            Element importedDoc = (Element) batch.importNode(singleDoc, true);
+            add.appendChild(importedDoc);
+        }
+        return batch;
+    }
+
     @Override
     public String toString() {
         return "LogRecord [id=" + id + ", pid=" + pid + ", date=" + date + ", ipAddress=" + ipAddress + ", user=" + user
@@ -681,5 +696,5 @@ public class LogRecord {
                 + ", fieldsFromHttpRequestHeaders=" + fieldsFromHttpRequestHeaders + ", details=" + details + "]";
     }
 
-    
+
 }

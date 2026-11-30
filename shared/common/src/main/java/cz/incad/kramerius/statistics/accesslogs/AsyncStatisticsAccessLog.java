@@ -19,6 +19,7 @@ import java.util.*;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Level;
 
 
@@ -36,17 +37,23 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
     private final BlockingQueue<AccessEvent> queue;
     private final Thread worker;
     private volatile boolean running = true;
+    private final AtomicLong droppedEvents = new AtomicLong(0);
+    private volatile long lastQueueFullWarningTime;
 
     @Inject
     public AsyncStatisticsAccessLog(SolrStatisticsAccessLogImpl delegate) {
         this.delegate = delegate;
         this.queue = new ArrayBlockingQueue<>(QUEUE_CAPACITY);
         this.worker = new Thread(this::runWorker, "async-statistics-access-log");
+        this.worker.setDaemon(true);
         this.worker.start();
     }
 
     @Override
     public void reportAccess(final String pid, final String streamName, final String actionName) throws IOException {
+        if (!running) {
+            return;
+        }
         User user = userProvider.get();
         HttpServletRequest request = requestProvider.get();
 
@@ -83,9 +90,11 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
                 userSessionAttributes,
                 evaluateInfoMap
         );
-
+        if (!running) {
+            return;
+        }
         if (!queue.offer(event)) {
-            LOGGER.warning("Statistics access log queue is full. Event dropped for PID: " + pid);
+            handleQueueFull(pid);
         }
     }
 
@@ -100,7 +109,7 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
                 if (running) {
                     LOGGER.log(Level.WARNING, "Statistics access log worker interrupted.", e);
                 }
-                // TODO Při vypínání pokračujeme a zpracujeme zbývající události.
+                // Při vypínání pokračujeme ve zpracování zbývajících událostí ve frontě.
             } catch (Exception e) {
                 LOGGER.log(Level.SEVERE, "Error while processing statistics access event.", e);
             }
@@ -136,13 +145,24 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
                 break;
             }
         }
-        // Zatím zpracováváme jednotlivé události.
-        // Skutečné dávkové zpracování Solru doplníme později.
-        for (AccessEvent event : batch) {
-            try {
-                delegate.processAccessEvent(event);
-            } catch (Exception e) {
-                LOGGER.log(Level.SEVERE, "Error processing statistics access event for PID: " + event.getPid(), e);
+        try {
+            delegate.processAccessEvents(batch);
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error processing statistics access batch.", e);
+        }
+    }
+
+    private void handleQueueFull(String pid) {
+        long dropped = droppedEvents.incrementAndGet();
+        long now = System.currentTimeMillis();
+        if (now - lastQueueFullWarningTime >= 60_000) {
+            synchronized (this) {
+                if (now - lastQueueFullWarningTime >= 60_000) {
+                    lastQueueFullWarningTime = now;
+                    LOGGER.warning("Statistics access log queue is full. " + "Dropped events so far: " + dropped
+                            + ", latest PID: " + pid
+                    );
+                }
             }
         }
     }
@@ -176,7 +196,10 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
         running = false;
         worker.interrupt();
         try {
-            worker.join();
+            worker.join(10_000);
+            if (worker.isAlive()) {
+                LOGGER.warning("Statistics access log worker did not stop within 10 seconds.");
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             LOGGER.log(Level.WARNING, "Interrupted while waiting for statistics access log worker.", e);
