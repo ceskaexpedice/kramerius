@@ -42,6 +42,7 @@ public class KeycloakAdminServiceImpl implements KeycloakAdminService {
     private static final int IDP_PAGE = 100;
     private static final int EVENTS_PAGE_SIZE = 100;
     private static final DateTimeFormatter EVENT_DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
+    private static final String DEFAULT_USER_DETAILS_EVENT_TYPES = "LOGIN";
 
     public static final Logger LOGGER = Logger.getLogger(KeycloakAdminServiceImpl.class.getName());
 
@@ -137,8 +138,14 @@ public class KeycloakAdminServiceImpl implements KeycloakAdminService {
 
     @Override
     public String findUserId(String username) {
+        UserRepresentation user = findUser(username);
+        return user == null ? null : user.getId();
+    }
+
+    @Override
+    public UserRepresentation findUser(String username) {
         List<UserRepresentation> found = withRealm(realm -> realm.users().searchByUsername(username, true));
-        return found.isEmpty() ? null : found.get(0).getId();
+        return found.isEmpty() ? null : found.get(0);
     }
 
     @Override
@@ -158,9 +165,18 @@ public class KeycloakAdminServiceImpl implements KeycloakAdminService {
         return withKeycloak((keycloak, realmName) -> {
             KeycloakUserEventsQuery eventsQuery = keycloak.proxy(KeycloakUserEventsQuery.class,
                     URI.create(adminServerUrl() + "/admin/realms/" + realmName + "/events"));
+            String configuredTypes = KConfiguration.getInstance().getConfiguration()
+                    .getString("keycloak.admin.userDetailsEventTypes", DEFAULT_USER_DETAILS_EVENT_TYPES);
+            List<String> eventTypes = java.util.Arrays.stream(configuredTypes.split(","))
+                    .map(String::trim)
+                    .filter(type -> !type.isEmpty())
+                    .collect(Collectors.toList());
+            if (eventTypes.isEmpty()) {
+                eventTypes = Collections.singletonList(DEFAULT_USER_DETAILS_EVENT_TYPES);
+            }
             EventRepresentation latest = null;
             for (int offset = 0; ; offset += EVENTS_PAGE_SIZE) {
-                List<EventRepresentation> events = eventsQuery.search(null, userId, null, null,
+                List<EventRepresentation> events = eventsQuery.search(eventTypes, userId, null, null,
                         offset, EVENTS_PAGE_SIZE);
                 for (EventRepresentation event : events) {
                     if (latest == null || event.getTime() > latest.getTime()) {

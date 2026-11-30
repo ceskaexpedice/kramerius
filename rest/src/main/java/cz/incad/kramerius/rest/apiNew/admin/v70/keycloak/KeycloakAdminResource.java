@@ -166,11 +166,11 @@ public class KeycloakAdminResource {
             return error(400, "missing query parameter 'username'");
         }
         try {
-            String id = this.keycloakAdminService.findUserId(username);
-            if (id == null) {
+            UserRepresentation user = this.keycloakAdminService.findUser(username);
+            if (user == null) {
                 return error(404, "username '" + username + "' not found");
             }
-            return Response.ok().entity(new JSONObject().put("id", id).put("username", username).toString()).build();
+            return Response.ok().entity(userJson(user).toString()).build();
         } catch (WebApplicationException e) {
             return keycloakError(e, "find user " + username);
         }
@@ -513,11 +513,26 @@ public class KeycloakAdminResource {
         return new JSONObject()
                 .put("id", u.getId())
                 .put("username", u.getUsername())
+                .put("uid", calculatedUid(u))
                 .put("firstName", u.getFirstName())
                 .put("lastName", u.getLastName())
                 .put("email", u.getEmail())
                 .put("enabled", u.isEnabled())
                 .put("createdTimestamp", u.getCreatedTimestamp());
+    }
+
+    /** Mirrors KeycloakUserSupport.calculateUserName for a Keycloak user representation. */
+    private static String calculatedUid(UserRepresentation user) {
+        Map<String, List<String>> attributes = user.getAttributes();
+        if (attributes != null) {
+            List<String> eduPersonUniqueIds = attributes.get("eduPersonUniqueId");
+            if (eduPersonUniqueIds != null) {
+                // KeycloakUserSupport.calculateUserName calls toString() on the
+                // token claim; for a collection this includes square brackets.
+                return eduPersonUniqueIds.toString();
+            }
+        }
+        return user.getUsername();
     }
 
     private static JSONObject userDetailsJson(KeycloakUserDetails details,

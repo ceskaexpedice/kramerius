@@ -11,6 +11,7 @@ dependencies {
     // search index - indexation
     implementation project(":processes:platform:curator:search-index-model")
     implementation project(":processes:platform:curator:search-index-object")
+    implementation project(":processes:platform:curator:search-index-processing")
 
     // processing index - indexation
     implementation project(":processes:platform:curator:processing-index-repository")
@@ -43,6 +44,11 @@ dependencies {
     implementation project(":processes:platform:curator:update-foxml")
 
     implementation project(":processes:platform:curator:statistics-p")
+    implementation project(":processes:platform:curator:solr-index-copy-p")
+    implementation project(":processes:platform:curator:solr-logs-index-copy-p")
+    implementation project(":processes:platform:curator:solr-processing-index-copy-p")
+    implementation project(":processes:platform:curator:solr-search-index-copy-p")
+
 
 }
 
@@ -60,6 +66,7 @@ processWorker {
             // search index - indexation
             project(":processes:platform:curator:search-index-model"),
             project(":processes:platform:curator:search-index-object"),
+            project(":processes:platform:curator:search-index-processing"),
             // processing index - indexation
             project(":processes:platform:curator:processing-index-repository"),
             project(":processes:platform:curator:processing-index-object"),
@@ -78,7 +85,13 @@ processWorker {
             project(":processes:platform:curator:sdnnt-sync"),
             project(":processes:platform:curator:kapp-sync"),
             project(":processes:platform:curator:update-foxml"),
-            project(":processes:platform:curator:statistics-p")
+            project(":processes:platform:curator:statistics-p"),
+
+            project(":processes:platform:curator:solr-index-copy-p"),
+            project(":processes:platform:curator:solr-logs-index-copy-p"),
+            project(":processes:platform:curator:solr-processing-index-copy-p"),
+            project(":processes:platform:curator:solr-search-index-copy-p")
+
     ]
 }
 

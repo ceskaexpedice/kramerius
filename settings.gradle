@@ -72,6 +72,7 @@ include 'processes:platform:curator:update-foxml'
 
 include 'processes:platform:curator:search-index-model'
 include 'processes:platform:curator:search-index-object'
+include 'processes:platform:curator:search-index-processing'
 
 include 'processes:platform:curator:processing-index-repository'
 include 'processes:platform:curator:processing-index-object'
@@ -92,6 +93,10 @@ include 'processes:platform:curator:sdnnt-sync'
 include 'processes:platform:curator:kapp-sync'
 include 'processes:platform:curator:nkp-logs-p'
 include 'processes:platform:curator:solr-migration-p'
+include 'processes:platform:curator:solr-index-copy-p'
+include 'processes:platform:curator:solr-search-index-copy-p'
+include 'processes:platform:curator:solr-logs-index-copy-p'
+include 'processes:platform:curator:solr-processing-index-copy-p'
 include 'processes:platform:curator:statistics-p'
 
 include 'processes:platform:curator:worker'

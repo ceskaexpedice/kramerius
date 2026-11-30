@@ -3082,7 +3082,7 @@ paths:
         - Keycloak
       summary: Vyhledání uživatele v Keycloaku
       operationId: keycloakFindUser
-      description: Najde uživatele v Keycloaku podle přesného uživatelského jména a vrátí jeho Keycloak ID.
+      description: Najde uživatele v Keycloaku podle přesného uživatelského jména a vrátí jeho Keycloak ID a vypočtené Kramerius UID.
       parameters:
         - name: username
           in: query
@@ -3098,7 +3098,15 @@ paths:
             application/json:
               schema:
                 type: object
-              example: {"id":"0ff993c7-98c7-41fb-9627-3519127ba360","username":"jan.novak"}
+                properties:
+                  id:
+                    type: string
+                  username:
+                    type: string
+                  uid:
+                    type: string
+                    description: eduPersonUniqueId převedené na řetězec stejně jako při přihlášení; pokud chybí, username.
+              example: {"id":"0ff993c7-98c7-41fb-9627-3519127ba360","username":"jan.novak","uid":"jan.novak"}
         '400':
           description: Chybí parametr `username`.
         '403':
@@ -3263,6 +3271,9 @@ paths:
                           type: string
                         username:
                           type: string
+                        uid:
+                          type: string
+                          description: eduPersonUniqueId převedené na řetězec stejně jako při přihlášení; pokud chybí, username.
                         firstName:
                           type: string
                         lastName:
@@ -3317,6 +3328,9 @@ paths:
                     type: string
                   username:
                     type: string
+                  uid:
+                    type: string
+                    description: eduPersonUniqueId převedené na řetězec stejně jako při přihlášení; pokud chybí, username.
                   firstName:
                     type: string
                   lastName:
@@ -3357,7 +3371,7 @@ paths:
                       type: string
                   lastEvent:
                     nullable: true
-                    description: Poslední zaznamenaná Keycloak událost uživatele.
+                    description: Poslední zaznamenaná Keycloak událost uživatele z typů nakonfigurovaných v `keycloak.admin.userDetailsEventTypes` (výchozí `LOGIN`).
                     type: object
                     properties:
                       type:

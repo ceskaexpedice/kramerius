@@ -17,6 +17,8 @@ public interface KeycloakAdminService {
 
     String findUserId(String username);
 
+    UserRepresentation findUser(String username);
+
     KeycloakUserDetails getUserDetails(String userId);
 
     EventRepresentation getLastUserEvent(String userId);
