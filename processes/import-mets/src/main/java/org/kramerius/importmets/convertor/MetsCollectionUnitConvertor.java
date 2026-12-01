@@ -34,7 +34,8 @@ public class MetsCollectionUnitConvertor extends MetsScannedConvertor {
     }
 
     @Override
-    protected String mapModel(String type) {
+    protected String mapModel(DivType div, String modsId) {
+        String type = divType(div);
         return switch (type) {
             case "UNITCOLLECTION" -> MODEL_UNITCOLLECTION;
             case "DIRECTORY" -> MODEL_DIRECTORY;

@@ -156,6 +156,21 @@ public class MetsStructureTest {
     }
 
     @Test
+    public void multivolumeMap() throws Exception {
+        assertStructure("multivolume-map", "multivolume-map");
+    }
+
+    @Test
+    public void multivolumeSheetMusic() throws Exception {
+        assertStructure("multivolume-sheetmusic", "multivolume-sheetmusic");
+    }
+
+    @Test
+    public void multivolumeGraphic() throws Exception {
+        assertStructure("multivolume-graphic", "multivolume-graphic");
+    }
+
+    @Test
     public void electronicMonograph() throws Exception {
         assertStructure("e-monografie", "electronic-monograph");
     }

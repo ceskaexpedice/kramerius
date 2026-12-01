@@ -22,7 +22,8 @@ public class MetsPeriodicalConvertor extends MetsScannedConvertor {
     }
 
     @Override
-    protected String mapModel(String type) {
+    protected String mapModel(DivType div, String modsId) {
+        String type = divType(div);
         String model = MODELS.get(type);
         return model != null ? model : componentModel(type);
     }

@@ -309,7 +309,6 @@ public abstract class BaseConvertor {
                 } else {
                     modsCounter++;
                 }
-                onModsLoaded(mods);
             } else if ("DC".equalsIgnoreCase(type)) {
                 Object elementValue = null;
                 try {
@@ -341,9 +340,6 @@ public abstract class BaseConvertor {
             log.warn("Different MODS (" + modsCounter + ") and DC ("
                     + dcCounter + ") records count.");
         }
-    }
-
-    protected void onModsLoaded(ModsDefinition mods) {
     }
 
     private OaiDcType morphSRWDCtoOAIDC(SrwDcType srwdc) {

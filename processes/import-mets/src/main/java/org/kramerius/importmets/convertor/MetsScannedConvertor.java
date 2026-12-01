@@ -46,7 +46,7 @@ abstract class MetsScannedConvertor extends BaseConvertor {
             return null;
         }
 
-        String model = mapModel(type);
+        String model = mapModel(div, mods.getID());
         Foxml object = createMetadataObject(mods.getID(), model);
         if (parent != null) {
             parent.getRe().addRelation(parentRelation(model), object.getPid(), false);
@@ -58,7 +58,7 @@ abstract class MetsScannedConvertor extends BaseConvertor {
         return object;
     }
 
-    protected abstract String mapModel(String type);
+    protected abstract String mapModel(DivType div, String modsId);
 
     protected abstract String parentRelation(String model);
 

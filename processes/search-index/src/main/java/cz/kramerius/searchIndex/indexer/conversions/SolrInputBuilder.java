@@ -599,8 +599,8 @@ public class SolrInputBuilder {
             }
         }
 
-        //specific for model:monographunit
-        if ("monographunit".equals(model)) {
+        // Volume numbers for scanned monograph families.
+        if ("monographunit".equals(model) || "mapunit".equals(model) || "sheetmusicunit".equals(model) || "graphicunit".equals(model)) {
             //part.number.*
             String numberFromTitleInfo = toStringOrNull(Dom4jUtils.buildXpath("mods/titleInfo/partNumber").selectSingleNode(modsRootEl));
             if (numberFromTitleInfo != null) {
