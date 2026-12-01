@@ -1,18 +1,14 @@
 package cz.incad.kramerius.statistics.accesslogs.solr;
 
 import com.google.inject.Inject;
-import com.google.inject.Provider;
 import com.google.inject.name.Named;
 import com.sun.jersey.api.client.Client;
 import cz.incad.kramerius.ObjectModelsPath;
 import cz.incad.kramerius.ObjectPidsPath;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.database.VersionService;
-import cz.incad.kramerius.security.RightsReturnObject;
 import cz.incad.kramerius.security.SpecialObjects;
-import cz.incad.kramerius.security.User;
 import cz.incad.kramerius.security.impl.criteria.Licenses;
-import cz.incad.kramerius.security.impl.criteria.utils.CriteriaLicenseUtils;
 import cz.incad.kramerius.statistics.accesslogs.AccessEvent;
 import cz.incad.kramerius.statistics.ReportedAction;
 import cz.incad.kramerius.statistics.StatisticReport;
@@ -21,7 +17,6 @@ import cz.incad.kramerius.statistics.accesslogs.AbstractStatisticsAccessLog;
 import cz.incad.kramerius.statistics.accesslogs.LogRecord;
 import cz.incad.kramerius.statistics.accesslogs.LogRecordDetail;
 import cz.incad.kramerius.statistics.accesslogs.utils.SElemUtils;
-import cz.incad.kramerius.utils.IPAddressUtils;
 import cz.incad.kramerius.utils.XMLUtils;
 import cz.incad.kramerius.utils.conf.KConfiguration;
 import cz.incad.kramerius.utils.solr.SolrUpdateUtils;
@@ -37,15 +32,13 @@ import org.ceskaexpedice.akubra.AkubraRepository;
 import org.json.JSONObject;
 import org.w3c.dom.Document;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
 import javax.xml.xpath.XPathExpressionException;
 import java.io.IOException;
 import java.io.StringWriter;
-import java.sql.SQLException;
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -74,14 +67,8 @@ public class SolrStatisticsAccessLogImpl extends AbstractStatisticsAccessLog {
     AkubraRepository akubraRepository;
 
 
-    //@Inject
-    //Provider<HttpServletRequest> requestProvider;
-
 //    @Inject
 //    LoggedUsersSingleton loggedUsersSingleton;
-
-    //@Inject
-    //Provider<User> userProvider;
 
     @Inject
     Set<StatisticReport> reports;
@@ -105,8 +92,37 @@ public class SolrStatisticsAccessLogImpl extends AbstractStatisticsAccessLog {
 
     @Override
     public void reportAccess(final String pid, final String streamName, String actionName) throws IOException {
-        // Access logging is now handled asynchronously by AsyncStatisticsAccessLog.
-        // This method is kept for compatibility with the StatisticsAccessLog interface.
+        // Access logging is handled asynchronously by AsyncStatisticsAccessLog.
+    }
+
+    /** header sent by clients; comma separated values describe why the request was made */
+    public static final String HEADER_INTENT = "X-Kramerius-Intent";
+    public static final String HEADER_CLIENT_URL = "X-Kramerius-Client-Url";
+    public static final String HEADER_CLIENT_APP = "X-Kramerius-Client-App";
+    public static final String HEADER_CLIENT_VERSION = "X-Kramerius-Client-Version";
+
+    static final int INTENT_MAX_VALUES = 5;
+    static final int INTENT_MAX_LENGTH = 32;
+    private static final Pattern INTENT_VALUE = Pattern.compile("[a-z0-9][a-z0-9-]*");
+
+    static List<String> parseIntents(String header) {
+        List<String> intents = new ArrayList<>();
+        if (header == null) {
+            return intents;
+        }
+        for (String part : header.split(",")) {
+            String value = part.trim().toLowerCase(Locale.ROOT);
+            if (value.isEmpty() || value.length() > INTENT_MAX_LENGTH || !INTENT_VALUE.matcher(value).matches()) {
+                continue;
+            }
+            if (!intents.contains(value)) {
+                intents.add(value);
+            }
+            if (intents.size() >= INTENT_MAX_VALUES) {
+                break;
+            }
+        }
+        return intents;
     }
 
     @Override
@@ -179,6 +195,8 @@ public class SolrStatisticsAccessLogImpl extends AbstractStatisticsAccessLog {
         // Založení záznamu
         LogRecord logRecord = LogRecord.buildRecord(pid);
         logRecord.setDate(event.getTimestamp());
+        logRecord.setStreamName(event.getStreamName());
+        logRecord.setExtraFields(event.getExtraFields());
 
         // Údaje zachycené v HTTP vlákně
         logRecord.setSessionToken(event.getSessionToken());

@@ -51,6 +51,12 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
 
     @Override
     public void reportAccess(final String pid, final String streamName, final String actionName) throws IOException {
+        reportAccess(pid, streamName, actionName, null);
+    }
+
+    @Override
+    public void reportAccess(final String pid, final String streamName, final String actionName,
+                             final Map<String, String> extraFields) throws IOException {
         if (!running) {
             return;
         }
@@ -88,7 +94,8 @@ public class AsyncStatisticsAccessLog extends AbstractStatisticsAccessLog {
                 client,
                 userLogin,
                 userSessionAttributes,
-                evaluateInfoMap
+                evaluateInfoMap,
+                extraFields
         );
         if (!running) {
             return;

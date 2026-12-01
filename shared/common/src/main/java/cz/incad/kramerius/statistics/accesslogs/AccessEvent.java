@@ -25,6 +25,7 @@ public class AccessEvent {
 
     // Informace o vyhodnocení licence
     private final Map<String, String> evaluateInfoMap;
+    private final Map<String, String> extraFields;
 
     public AccessEvent(
             String pid,
@@ -39,6 +40,24 @@ public class AccessEvent {
             String userLogin,
             String userSessionAttributes,
             Map<String, String> evaluateInfoMap) {
+        this(pid, streamName, actionName, timestamp, sessionToken, requestedUrl, remoteAddress, referer, client,
+                userLogin, userSessionAttributes, evaluateInfoMap, null);
+    }
+
+    public AccessEvent(
+            String pid,
+            String streamName,
+            String actionName,
+            Date timestamp,
+            String sessionToken,
+            String requestedUrl,
+            String remoteAddress,
+            String referer,
+            String client,
+            String userLogin,
+            String userSessionAttributes,
+            Map<String, String> evaluateInfoMap,
+            Map<String, String> extraFields) {
 
         this.pid = pid;
         this.streamName = streamName;
@@ -55,6 +74,7 @@ public class AccessEvent {
         this.userSessionAttributes = userSessionAttributes;
 
         this.evaluateInfoMap = evaluateInfoMap != null ? new HashMap<>(evaluateInfoMap) : new HashMap<>();
+        this.extraFields = extraFields != null ? new HashMap<>(extraFields) : new HashMap<>();
     }
 
     public String getPid() {
@@ -103,5 +123,9 @@ public class AccessEvent {
 
     public Map<String, String> getEvaluateInfoMap() {
         return new HashMap<>(evaluateInfoMap);
+    }
+
+    public Map<String, String> getExtraFields() {
+        return new HashMap<>(extraFields);
     }
 }

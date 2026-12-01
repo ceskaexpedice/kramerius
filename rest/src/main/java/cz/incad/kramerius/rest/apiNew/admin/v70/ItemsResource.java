@@ -5,6 +5,7 @@ import cz.incad.kramerius.ObjectPidsPath;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.Instances;
 import cz.incad.kramerius.rest.apiNew.client.v70.redirection.utils.IntrospectUtils;
+import cz.incad.kramerius.rest.apiNew.admin.v70.processes.utils.APIProcessScheduler;
 import cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException;
 import cz.incad.kramerius.rest.apiNew.exceptions.ForbiddenException;
 import cz.incad.kramerius.rest.apiNew.exceptions.InternalErrorException;
@@ -372,7 +373,9 @@ public class ItemsResource extends AdminApiResource {
     @PUT
     @Path("{pid}/children_order")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response setChildrenOrder(@PathParam("pid") String pid, JSONObject newChildrenOrder) {
+    public Response setChildrenOrder(@PathParam("pid") String pid,
+                                     @QueryParam("reindex") @DefaultValue("false") boolean reindex,
+                                     JSONObject newChildrenOrder) {
         try {
             checkReadOnlyWorkMode();
             checkSupportedObjectPid(pid);
@@ -435,7 +438,11 @@ public class ItemsResource extends AdminApiResource {
                 }
             });
 
-            // TODO scheduleSub scheduleReindexation(pid, user.getLoginname(), user.getLoginname(), "OBJECT_AND_CHILDREN", false, pid);
+            if (reindex) {
+                JSONObject scheduleReindexationPar = getScheduleReindexationPar(
+                        pid, user.getLoginname(), "OBJECT_AND_CHILDREN", false, pid);
+                APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar);
+            }
             return Response.ok().build();
         } catch (WebApplicationException e) {
             throw e;
