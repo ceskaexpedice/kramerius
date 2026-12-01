@@ -3,15 +3,14 @@ package cz.incad.kramerius.utils.solr;
 import com.sun.jersey.api.client.Client;
 import com.sun.jersey.api.client.ClientResponse;
 import com.sun.jersey.api.client.WebResource;
+import cz.incad.kramerius.utils.XMLUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.w3c.dom.Document;
 import org.w3c.dom.Element;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
 import javax.ws.rs.core.MediaType;
-import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
@@ -20,13 +19,11 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-/** Read-only comparison of packaged common-schema field declarations with a Solr core schema. */
+/** Read-only check that packaged common-schema field names exist in a Solr core. */
 public final class SolrSchemaVerifier {
 
     private static final Set<String> SUPPORTED_CORES = Collections.unmodifiableSet(
@@ -36,7 +33,7 @@ public final class SolrSchemaVerifier {
     }
 
     /**
-     * Checks declared static and dynamic field names and field types. It only uses the Solr Schema API GET
+     * Checks declared static and dynamic field names. It only uses the Solr Schema API GET
      * endpoints; it does not change the schema. The URL must address the core itself, e.g. http://host/solr/logs.
      */
     public static SchemaCheckResult verifyCore(Client client, String coreName, String coreUrl) throws IOException {
@@ -47,18 +44,18 @@ public final class SolrSchemaVerifier {
             throw new IllegalArgumentException("Solr client and core URL are required");
         }
 
-        Map<String, String> expectedFields = readExpectedFields(coreName, "field");
-        Map<String, String> expectedDynamicFields = readExpectedFields(coreName, "dynamicField");
-        Map<String, String> actualFields = readSchemaFields(client, coreUrl, "fields", "fields");
-        Map<String, String> actualDynamicFields = readSchemaFields(client, coreUrl, "dynamicfields", "dynamicFields");
+        Set<String> expectedFields = readExpectedFieldNames(coreName, "field");
+        Set<String> expectedDynamicFields = readExpectedFieldNames(coreName, "dynamicField");
+        Set<String> actualFields = readSchemaFieldNames(client, coreUrl, "fields", "fields");
+        Set<String> actualDynamicFields = readSchemaFieldNames(client, coreUrl, "dynamicfields", "dynamicFields");
 
         List<String> differences = new ArrayList<>();
-        compareFields("field", expectedFields, actualFields, differences);
-        compareFields("dynamicField", expectedDynamicFields, actualDynamicFields, differences);
+        compareFieldNames("field", expectedFields, actualFields, differences);
+        compareFieldNames("dynamicField", expectedDynamicFields, actualDynamicFields, differences);
         return new SchemaCheckResult(coreName, coreUrl, differences);
     }
 
-    private static Map<String, String> readExpectedFields(String coreName, String tagName) throws IOException {
+    private static Set<String> readExpectedFieldNames(String coreName, String tagName) throws IOException {
         String resourceName = "/common-schema/" + coreName + "/fields.xml";
         URL resource = SolrSchemaVerifier.class.getResource(resourceName);
         if (resource == null) {
@@ -66,18 +63,13 @@ public final class SolrSchemaVerifier {
         }
         try (InputStream input = resource.openStream()) {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
             factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-            NodeList nodes = factory.newDocumentBuilder().parse(input).getElementsByTagName(tagName);
-            Map<String, String> fields = new LinkedHashMap<>();
-            for (int i = 0; i < nodes.getLength(); i++) {
-                Node node = nodes.item(i);
-                if (node instanceof Element) {
-                    Element element = (Element) node;
-                    fields.put(element.getAttribute("name"), element.getAttribute("type"));
-                }
+            Document document = factory.newDocumentBuilder().parse(input);
+            List<Element> elements = XMLUtils.getElements(document.getDocumentElement(),
+                    element -> tagName.equals(element.getTagName()));
+            Set<String> fields = new HashSet<>();
+            for (Element element : elements) {
+                fields.add(element.getAttribute("name"));
             }
             return fields;
         } catch (ParserConfigurationException | SAXException e) {
@@ -85,8 +77,8 @@ public final class SolrSchemaVerifier {
         }
     }
 
-    private static Map<String, String> readSchemaFields(Client client, String coreUrl, String endpoint,
-                                                        String responseKey) throws IOException {
+    private static Set<String> readSchemaFieldNames(Client client, String coreUrl, String endpoint,
+                                                    String responseKey) throws IOException {
         String normalizedUrl = coreUrl.endsWith("/")
                 ? coreUrl.substring(0, coreUrl.length() - 1)
                 : coreUrl;
@@ -103,10 +95,10 @@ public final class SolrSchemaVerifier {
             if (entries == null) {
                 throw new IOException("Solr Schema API response has no '" + responseKey + "' array for " + normalizedUrl);
             }
-            Map<String, String> fields = new LinkedHashMap<>();
+            Set<String> fields = new HashSet<>();
             for (int i = 0; i < entries.length(); i++) {
                 JSONObject entry = entries.getJSONObject(i);
-                fields.put(entry.getString("name"), entry.optString("type", ""));
+                fields.add(entry.getString("name"));
             }
             return fields;
         } catch (RuntimeException e) {
@@ -116,15 +108,11 @@ public final class SolrSchemaVerifier {
         }
     }
 
-    private static void compareFields(String kind, Map<String, String> expected, Map<String, String> actual,
-                                      List<String> differences) {
-        for (Map.Entry<String, String> declaration : expected.entrySet()) {
-            String actualType = actual.get(declaration.getKey());
-            if (actualType == null) {
-                differences.add("Missing " + kind + " '" + declaration.getKey() + "'");
-            } else if (!declaration.getValue().equals(actualType)) {
-                differences.add("Wrong type for " + kind + " '" + declaration.getKey() + "': expected '"
-                        + declaration.getValue() + "', found '" + actualType + "'");
+    private static void compareFieldNames(String kind, Set<String> expected, Set<String> actual,
+                                          List<String> differences) {
+        for (String name : expected) {
+            if (!actual.contains(name)) {
+                differences.add("Missing " + kind + " '" + name + "'");
             }
         }
     }

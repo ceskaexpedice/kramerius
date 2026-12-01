@@ -17,6 +17,10 @@
 package cz.incad.Kramerius;
 
 import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 import javax.servlet.ServletConfig;
@@ -25,6 +29,7 @@ import javax.servlet.ServletException;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.name.Named;
+import com.sun.jersey.api.client.Client;
 
 import cz.incad.Kramerius.backend.guice.GuiceServlet;
 import cz.incad.kramerius.database.MostDesirableDbInitializer;
@@ -42,6 +47,8 @@ import cz.incad.kramerius.statistics.database.StatisticDbInitializer;
 import cz.incad.kramerius.uiconfig.UIConfigDbInitializer;
 import cz.incad.kramerius.users.database.LoggedUserDbHelper;
 import cz.incad.kramerius.utils.DatabaseUtils;
+import cz.incad.kramerius.utils.conf.KConfiguration;
+import cz.incad.kramerius.utils.solr.SolrSchemaVerifier;
 import cz.inovatika.cdk.cache.CDKCacheInitializer;
 import cz.incad.kramerius.workmode.WorkModeDbInitializer;
 import cz.inovatika.folders.db.FolderDatabaseInitializer;
@@ -82,6 +89,7 @@ public class StartupServlet extends GuiceServlet {
 
     @Override
     public void init() throws ServletException {
+        verifySolrSchemas();
         super.init();
 
         /**
@@ -179,6 +187,46 @@ public class StartupServlet extends GuiceServlet {
                 DatabaseUtils.tryClose(cdkCacheConnection);
             }
         }
+    }
+
+    private void verifySolrSchemas() throws ServletException {
+        KConfiguration configuration = KConfiguration.getInstance();
+        String logsUrl = configuration.getConfiguration().containsKey("k7.log.solr.point")
+                ? configuration.getProperty("k7.log.solr.point", "http://localhost:8983/solr/logs")
+                : configuration.getProperty("api.log.point", "http://localhost:8983/solr/logs");
+
+        Map<String, String> coreUrls = new LinkedHashMap<>();
+        coreUrls.put("logs", logsUrl);
+        coreUrls.put("search", configuration.getSolrSearchHost());
+        coreUrls.put("processing", configuration.getSolrProcessingHost());
+
+        Client client = Client.create();
+        int timeout = Integer.parseInt(configuration.getProperty("http.timeout", "10000"));
+        client.setConnectTimeout(timeout);
+        client.setReadTimeout(timeout);
+        List<String> problems = new ArrayList<>();
+        try {
+            for (Map.Entry<String, String> core : coreUrls.entrySet()) {
+                try {
+                    SolrSchemaVerifier.SchemaCheckResult result =
+                            SolrSchemaVerifier.verifyCore(client, core.getKey(), core.getValue());
+                    if (!result.isValid()) {
+                        problems.add(core.getKey() + " (" + core.getValue() + "): "
+                                + String.join("; ", result.getDifferences()));
+                    }
+                } catch (Exception e) {
+                    problems.add(core.getKey() + " (" + core.getValue() + "): " + e.getMessage());
+                }
+            }
+        } finally {
+            client.destroy();
+        }
+
+        if (!problems.isEmpty()) {
+            throw new ServletException("Solr required-field check failed; Kramerius will not start:\n - "
+                    + String.join("\n - ", problems));
+        }
+        LOGGER.info("Required fields are present in logs, search, and processing cores.");
     }
 
     @Override

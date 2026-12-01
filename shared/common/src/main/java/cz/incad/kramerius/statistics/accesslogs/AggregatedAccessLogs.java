@@ -16,7 +16,7 @@ public class AggregatedAccessLogs implements StatisticsAccessLog {
 
     @Inject
     @Named("solr-statistics")
-    StatisticsAccessLog databaseAccessLog;
+    StatisticsAccessLog solrStatistics;
 
 
     public AggregatedAccessLogs() {
@@ -25,7 +25,7 @@ public class AggregatedAccessLogs implements StatisticsAccessLog {
     @Override
     public void reportAccess(String pid, String streamName, String actionName) throws IOException {
         try {
-            databaseAccessLog.reportAccess(pid, streamName, actionName);
+            solrStatistics.reportAccess(pid, streamName, actionName);
         } catch (Throwable e) {
             //reporting failure should not break main flow (not even runtime exceptions like org.ceskaexpedice.akubra.RepositoryException)
             e.printStackTrace();
@@ -35,7 +35,7 @@ public class AggregatedAccessLogs implements StatisticsAccessLog {
     @Override
     public void reportAccess(String pid, String streamName, String actionName, Map<String, String> extraFields) throws IOException {
         try {
-            databaseAccessLog.reportAccess(pid, streamName, actionName, extraFields);
+            solrStatistics.reportAccess(pid, streamName, actionName, extraFields);
         } catch (Throwable e) {
             //reporting failure should not break main flow (not even runtime exceptions like org.ceskaexpedice.akubra.RepositoryException)
             e.printStackTrace();
@@ -44,17 +44,17 @@ public class AggregatedAccessLogs implements StatisticsAccessLog {
 
     @Override
     public void processAccessLog(ReportedAction reportedAction, StatisticsAccessLogSupport sup) {
-        this.databaseAccessLog.processAccessLog(reportedAction, sup);
+        this.solrStatistics.processAccessLog(reportedAction, sup);
     }
 
     @Override
     public StatisticReport[] getAllReports() {
-        return this.databaseAccessLog.getAllReports();
+        return this.solrStatistics.getAllReports();
     }
 
     @Override
     public StatisticReport getReportById(String reportId) {
-        return this.databaseAccessLog.getReportById(reportId);
+        return this.solrStatistics.getReportById(reportId);
     }
 
     @Override

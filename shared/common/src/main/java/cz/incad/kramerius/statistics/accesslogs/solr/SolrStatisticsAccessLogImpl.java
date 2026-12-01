@@ -269,12 +269,12 @@ public class SolrStatisticsAccessLogImpl extends AbstractStatisticsAccessLog {
             }
 
             // HTTP hlavičky zachycené v původním request vlákně
-            Map<String, String> headers = new HashMap<>();
+            Map<String, List<String>> headers = new HashMap<>();
             if (event.getReferer() != null) {
-                headers.put("Referer", event.getReferer());
+                headers.put("Referer", Arrays.asList(event.getReferer()));
             }
             if (event.getClient() != null) {
-                headers.put("Kramerius-client", event.getClient());
+                headers.put("Kramerius-client", Arrays.asList(event.getClient()));
             }
 
             logRecord.setFieldsFromHttpRequestHeaders(headers);
