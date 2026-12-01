@@ -2372,6 +2372,13 @@ paths:
           description: PID objektu, pro který se nastavuje pořadí dětí.
           schema:
             type: string
+        - name: reindex
+          in: query
+          required: false
+          description: Reindex the object and its children after changing their order.
+          schema:
+            type: boolean
+            default: false
       requestBody:
         required: true
         content:
