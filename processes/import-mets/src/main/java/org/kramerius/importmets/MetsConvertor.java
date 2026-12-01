@@ -419,39 +419,6 @@ public class MetsConvertor {
         pc.convert((Mets) source, convertedURI);
         objectCounter = pc.getObjectCounter();
 
-        /*
-        //try {
-            if (source instanceof Monograph) {
-                MonographConvertor mc = new MonographConvertor(config);
-                Monograph monograph = (Monograph) source;
-                mc.convert(monograph, convertedURI);
-                objectCounter = mc.getObjectCounter();
-            } else if (source instanceof Periodical) {
-                PeriodicalConvertor pc = new PeriodicalConvertor(config);
-                Periodical periodical = (Periodical) source;
-                pc.convert(periodical, convertedURI);
-                objectCounter = pc.getObjectCounter();
-            } else {
-                throw new UnsupportedOperationException("Unsupported object class: " + source.getClass());
-            }
-            if (useContractSubfolders()&&config.getContract()!=null&&copyOriginal()){
-                String targetName = null;
-                if (titleId == null || titleId.trim().isEmpty()){
-                    targetName = config.getContract()+".k3";
-                } else{
-                    targetName = titleId.replace(':','_')+".k3";
-                }
-                File target = new File(config.getExportFolder() + System.getProperty("file.separator") +targetName);
-                try {
-                    FileUtils.copyFile(importFile, target);
-                } catch (IOException e) {
-                    log.error(importFile.getName() + ": copyOriginal failed", e);
-                }
-            }
-        //} catch (ServiceException e) {
-        //    log.error(importFile.getName() + ": conversion failed", e);
-        //}*/
-
         long timeFinish = System.currentTimeMillis();
         if (log.isInfoEnabled()) {
             log.info("Elapsed time: " + ((timeFinish - timeStart) / 1000.0) + " seconds. " + objectCounter + " digital objects (files) written.");

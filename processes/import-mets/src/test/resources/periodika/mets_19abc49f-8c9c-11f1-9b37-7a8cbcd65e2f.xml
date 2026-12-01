@@ -1,0 +1,812 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:copyrightMD="http://www.cdlib.org/inside/diglib/copyrightMD" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:premis="info:lc/xmlns/premis-v2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" LABEL="Troppauer Zeitung, 3, 04.01.1902" TYPE="Periodical" xsi:schemaLocation="http://www.w3.org/2001/XMLSchema-instance http://www.w3.org/2001/XMLSchema.xsd http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-8.xsd http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd http://www.w3.org/1999/xlink http://www.w3.org/1999/xlink.xsd http://www.cdlib.org/groups/rmg/docs/copyrightMD.xsd">  
+  <mets:metsHdr CREATEDATE="2024-05-07T14:12:37" LASTMODDATE="2026-07-31T04:56:06"> 
+    <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION"> 
+      <mets:name>ABA001</mets:name> 
+    </mets:agent>  
+    <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION"> 
+      <mets:name>ABA001</mets:name> 
+    </mets:agent> 
+  </mets:metsHdr>  
+  <mets:dmdSec ID="MODSMD_TITLE_0001"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_TITLE_0001" version="3.8"> 
+          <mods:titleInfo> 
+            <mods:title>Troppauer Zeitung</mods:title> 
+          </mods:titleInfo>  
+          <mods:typeOfResource>text</mods:typeOfResource>  
+          <mods:genre authority="marcgt">newspaper</mods:genre>  
+          <mods:genre authority="czenas">noviny</mods:genre>  
+          <mods:genre>title</mods:genre>  
+          <mods:originInfo eventType="publication"> 
+            <mods:place> 
+              <mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>  
+              <mods:placeTerm type="text">Troppau</mods:placeTerm> 
+            </mods:place>  
+            <mods:agent> 
+              <mods:namePart>Adolph Trassler</mods:namePart>  
+              <mods:role> 
+                <mods:roleTerm>publisher</mods:roleTerm> 
+              </mods:role> 
+            </mods:agent>  
+            <mods:agent> 
+              <mods:namePart>Adolph Trassler´s Witwe</mods:namePart>  
+              <mods:role> 
+                <mods:roleTerm>publisher</mods:roleTerm> 
+              </mods:role> 
+            </mods:agent>  
+            <mods:agent> 
+              <mods:namePart>Adolph Trassler Verlag</mods:namePart>  
+              <mods:role> 
+                <mods:roleTerm>publisher</mods:roleTerm> 
+              </mods:role> 
+            </mods:agent>  
+            <mods:agent> 
+              <mods:namePart>Adolph Drechsler</mods:namePart>  
+              <mods:role> 
+                <mods:roleTerm>publisher</mods:roleTerm> 
+              </mods:role> 
+            </mods:agent>  
+            <mods:dateIssued>1853-1920</mods:dateIssued>  
+            <mods:dateIssued encoding="marc" point="start">1853</mods:dateIssued>  
+            <mods:dateIssued encoding="marc" point="end">1920</mods:dateIssued>  
+            <mods:frequency authority="marcfrequency">Denně</mods:frequency>  
+            <mods:frequency>Daily</mods:frequency>  
+            <mods:issuance>continuing</mods:issuance> 
+          </mods:originInfo>  
+          <mods:language> 
+            <mods:languageTerm authority="iso639-2b" type="code">ger</mods:languageTerm> 
+          </mods:language>  
+          <mods:physicalDescription> 
+            <mods:form authority="rdacarrier" type="carrier">svazek</mods:form>  
+            <mods:form authority="rdamedia" type="media">bez média</mods:form>  
+            <mods:form authority="marcform">print</mods:form>  
+            <mods:extent>68 svazků ; 47 cm</mods:extent> 
+          </mods:physicalDescription>  
+          <mods:note type="date/sequential designation">Nr. 1 (1853)-(1920)</mods:note>  
+          <mods:note>V letech 1918-1920 vycházelo jako večerní vydání Deutsche Post (Troppauer Zeitung : Abendausgabe der Deutschen Post)</mods:note> 
+          <mods:subject authority="czenas"> 
+            <mods:topic>zpravodajství</mods:topic> 
+          </mods:subject>  
+          <mods:classification authority="udc">050</mods:classification>  
+          <mods:classification authority="udc">070</mods:classification>  
+          <mods:location> 
+            <mods:physicalLocation authority="siglaADR">ABA001</mods:physicalLocation>  
+            <mods:shelfLocator>A 000086/R.1902.1</mods:shelfLocator>  
+            <mods:url displayLabel="Digitalizovaný dokument" usage="primary display">http://krameriusndk.nkp.cz/search/handle/uuid:c7794100-2722-11e2-a433-005056827e52</mods:url>  
+            <mods:url displayLabel="Online verze">http://digital.onb.ac.at/OnbViewer/viewer.faces?doc=ABO_%2BZ256677406</mods:url> 
+          </mods:location>  
+          <mods:relatedItem type="preceding"> 
+            <mods:titleInfo> 
+              <mods:title>Kaiserlich königliche schlesische Troppauer Zeitung</mods:title> 
+            </mods:titleInfo> 
+          </mods:relatedItem>  
+          <mods:relatedItem type="succeeding"> 
+            <mods:titleInfo> 
+              <mods:title>Deutsche Post für Sudetenland</mods:title> 
+            </mods:titleInfo> 
+          </mods:relatedItem>  
+          <mods:identifier type="barcode">1003779108</mods:identifier>  
+          <mods:identifier type="uuid">c7794100-2722-11e2-a433-005056827e52</mods:identifier>  
+          <mods:identifier type="ccnb">cnb002251030</mods:identifier>  
+          <mods:recordInfo> 
+            <mods:descriptionStandard>rda</mods:descriptionStandard>  
+            <mods:recordContentSource authority="siglaADR">BOA001</mods:recordContentSource>  
+            <mods:recordCreationDate encoding="iso8601">2003-04-14T00:00:00Z</mods:recordCreationDate>  
+            <mods:recordChangeDate encoding="iso8601">2023-07-26T12:29:46Z</mods:recordChangeDate>  
+            <mods:recordIdentifier source="CZ-PrNK">cps20112251030</mods:recordIdentifier>  
+            <mods:recordOrigin>machine generated</mods:recordOrigin>  
+            <mods:languageOfCataloging> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:languageOfCataloging> 
+          </mods:recordInfo> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_TITLE_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:title>Troppauer Zeitung</dc:title>  
+          <dc:type>newspaper</dc:type>  
+          <dc:type>noviny</dc:type>  
+          <dc:date>1853-1920</dc:date>  
+          <dc:publisher>Adolph Trassler</dc:publisher>  
+          <dc:publisher>Adolph Trassler´s Witwe</dc:publisher>  
+          <dc:publisher>Adolph Trassler Verlag</dc:publisher>  
+          <dc:publisher>Adolph Drechsler</dc:publisher>  
+          <dc:publisher>xr</dc:publisher>  
+          <dc:publisher>Troppau</dc:publisher>   
+          <dc:language>ger</dc:language>  
+          <dc:format>svazek</dc:format>  
+          <dc:format>bez média</dc:format>  
+          <dc:format>print</dc:format>  
+          <dc:format>68 svazků ; 47 cm</dc:format>  
+          <dc:description>Nr. 1 (1853)-(1920)</dc:description>  
+          <dc:description>V letech 1918-1920 vycházelo jako večerní vydání Deutsche Post (Troppauer Zeitung : Abendausgabe der Deutschen Post)</dc:description>  
+          <dc:subject>zpravodajství</dc:subject>  
+          <dc:subject>050</dc:subject>  
+          <dc:subject>070</dc:subject>  
+          <dc:source>ABA001</dc:source>  
+          <dc:source>A 000086/R.1902.1</dc:source>  
+          <dc:source>http://krameriusndk.nkp.cz/search/handle/uuid:c7794100-2722-11e2-a433-005056827e52</dc:source>  
+          <dc:source>http://digital.onb.ac.at/OnbViewer/viewer.faces?doc=ABO_%2BZ256677406</dc:source>  
+          <dc:type>model:periodical</dc:type>  
+          <dc:identifier>barcode:1003779108</dc:identifier>  
+          <dc:identifier>uuid:c7794100-2722-11e2-a433-005056827e52</dc:identifier>  
+          <dc:identifier>ccnb:cnb002251030</dc:identifier> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_VOLUME_0001"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_VOLUME_0001" version="3.8"> 
+          <mods:genre>volume</mods:genre>  
+          <mods:titleInfo> 
+            <mods:partNumber>117</mods:partNumber> 
+          </mods:titleInfo>  
+          <mods:originInfo> 
+            <mods:dateIssued>1902</mods:dateIssued> 
+          </mods:originInfo>  
+          <mods:identifier type="uuid">27ded4e9-8a69-11f1-8c22-923e746195f4</mods:identifier> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_VOLUME_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:title>117</dc:title>  
+          <dc:date>1902</dc:date>  
+          <dc:type>model:periodicalvolume</dc:type>  
+          <dc:identifier>uuid:27ded4e9-8a69-11f1-8c22-923e746195f4</dc:identifier> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ISSUE_0001"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_ISSUE_0001" version="3.8"> 
+          <mods:genre type="normal">issue</mods:genre>  
+          <mods:titleInfo> 
+            <mods:title>Troppauer Zeitung</mods:title>  
+            <mods:partNumber>3</mods:partNumber> 
+          </mods:titleInfo>  
+          <mods:originInfo> 
+            <mods:place> 
+              <mods:placeTerm>Troppau</mods:placeTerm> 
+            </mods:place>  
+            <mods:agent> 
+              <mods:namePart>Adolph Trassler</mods:namePart>  
+              <mods:role> 
+                <mods:roleTerm>publisher</mods:roleTerm> 
+              </mods:role> 
+            </mods:agent>  
+            <mods:dateIssued>04.01.1902</mods:dateIssued> 
+          </mods:originInfo>  
+          <mods:language> 
+            <mods:languageTerm authority="iso639-2b" type="code">ger</mods:languageTerm> 
+          </mods:language>  
+          <mods:subject> 
+            <mods:topic>zpravodajství</mods:topic> 
+          </mods:subject>  
+          <mods:identifier type="urnnbn">urn:nbn:cz:nk-008mnw</mods:identifier>  
+          <mods:identifier type="uuid">19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f</mods:identifier>  
+          <mods:location> 
+            <mods:physicalLocation authority="siglaADR">ABA001</mods:physicalLocation>  
+            <mods:shelfLocator>A 000086/R.1902.1</mods:shelfLocator> 
+          </mods:location> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_ISSUE_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:title>Troppauer Zeitung. 3</dc:title>  
+          <dc:date>04.01.1902</dc:date>  
+          <dc:publisher>Adolph Trassler</dc:publisher>  
+          <dc:publisher>Troppau</dc:publisher>  
+          <dc:language>ger</dc:language>  
+          <dc:subject>zpravodajství</dc:subject>  
+          <dc:source>ABA001</dc:source>  
+          <dc:source>A 000086/R.1902.1</dc:source>  
+          <dc:type>model:periodicalitem</dc:type>  
+          <dc:identifier>urnnbn:urn:nbn:cz:nk-008mnw</dc:identifier>  
+          <dc:identifier>uuid:19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f</dc:identifier> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_ART_0001">
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml">
+        <mets:xmlData>
+            <mods:mods ID="MODS_ART_0001" version="3.8">
+                <mods:titleInfo>
+                    <mods:title>Nichtamtlicher Theil.</mods:title>
+                    <mods:subTitle>Politische Rundschau.</mods:subTitle>
+                    <mods:partName>Oesterreich-Ungarn.: Apostolisches Schreiben an der Episkopat von Böhmen und Mähren.</mods:partName>
+                    <mods:partName>Ausland. : Italien und Frankreich in Mittelmeer.</mods:partName>
+                </mods:titleInfo>
+                <mods:genre type="news">article</mods:genre>
+                <mods:language>
+                    <mods:languageTerm type="code" authority="iso639-2b">ger</mods:languageTerm>
+                </mods:language>
+                <mods:identifier type="uuid">7c8d7c73-47b3-43b4-98ca-e40e3bc999d0</mods:identifier>
+                <mods:part type="pageNumber">
+                    <mods:detail>
+                        <mods:number>[1]-2</mods:number>
+                    </mods:detail>
+                    <mods:extent>
+                        <mods:start>[1]</mods:start>
+                        <mods:end>2</mods:end>
+                    </mods:extent>
+                </mods:part>
+                <mods:part type="pageIndex">
+                    <mods:detail>
+                        <mods:number>1-2</mods:number>
+                    </mods:detail>
+                    <mods:extent>
+                        <mods:start>1</mods:start>
+                        <mods:end>2</mods:end>
+                    </mods:extent>
+                </mods:part>
+                <mods:recordInfo>
+                    <mods:recordContentSource>ABA001</mods:recordContentSource>
+                    <mods:recordCreationDate encoding="iso8601">2026-08-11T00:00:00Z</mods:recordCreationDate>
+                    <mods:recordOrigin>human prepared</mods:recordOrigin>
+                </mods:recordInfo>
+            </mods:mods>   
+        </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_ART_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:title>Nichtamtlicher Theil. : Politische Rundschau. : Apostolisches Schreiben an der Episkopat von Böhmen und Mähren. : Ausland. : Italien und Frankreich in Mittelmeer.</dc:title>
+          <dc:type>model:internalpart</dc:type>
+          <dc:language>ger</dc:language>
+          <dc:identifier>uuid:7c8d7c73-47b3-43b4-98ca-e40e3bc999d0</dc:identifier>
+          <dc:format>[1]</dc:format>
+          <dc:format>2</dc:format>
+          <dc:format>1</dc:format>
+          <dc:format>2</dc:format>           
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0002">
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml">
+        <mets:xmlData>
+            <mods:mods ID="MODS_ART_0002" version="3.8">
+                <mods:titleInfo>
+                    <mods:title>Feuilleton.</mods:title>
+                    <mods:subTitle>Ihr Vormund. : Original-Roman von Ellen Svala.</mods:subTitle>
+                </mods:titleInfo>
+                <mods:name type="personal">
+                    <mods:namePart type="given">[Hella]</mods:namePart>
+                    <mods:namePart type="family">[Bastian]</mods:namePart>
+                    <mods:alternativeName>
+                        <mods:namePart>Svala, Ellen</mods:namePart>
+                    </mods:alternativeName>
+                    <mods:role>
+                        <mods:roleTerm type="code" authority="marcrelator">aut</mods:roleTerm>
+                    </mods:role>
+                </mods:name>
+                <mods:genre type="mainArticle">article</mods:genre>
+                <mods:language>
+                    <mods:languageTerm type="code" authority="iso639-2b">ger</mods:languageTerm>
+                </mods:language> 
+                <mods:identifier type="uuid">154c8f79-af29-46fb-af7b-35590caa954d</mods:identifier>
+                <mods:part type="pageNumber">
+                    <mods:detail>
+                        <mods:number>[1]-2</mods:number>
+                    </mods:detail>
+                    <mods:extent>
+                        <mods:start>[1]</mods:start>
+                        <mods:end>2</mods:end>
+                    </mods:extent>
+                </mods:part>
+                <mods:part type="pageIndex">
+                    <mods:detail>
+                        <mods:number>1-2</mods:number>
+                    </mods:detail>
+                    <mods:extent>
+                        <mods:start>1</mods:start>
+                        <mods:end>2</mods:end>
+                    </mods:extent>
+                </mods:part>
+                <mods:recordInfo>
+                    <mods:recordContentSource>ABA001</mods:recordContentSource>
+                    <mods:recordCreationDate encoding="iso8601">2026-08-11T00:00:00Z</mods:recordCreationDate>
+                    <mods:recordOrigin>human prepared</mods:recordOrigin>
+                </mods:recordInfo>
+            </mods:mods>
+        </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_ART_0002"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:title>Feuilleton. : Ihr Vormund. : Original-Roman von Ellen Svala.</dc:title>
+          <dc:creator>[Hella Bastian]</dc:creator>
+          <dc:type>model:internalpart</dc:type>
+          <dc:language>ger</dc:language>
+          <dc:identifier>uuid:154c8f79-af29-46fb-af7b-35590caa954d</dc:identifier>
+          <dc:format>[1]</dc:format>
+          <dc:format>2</dc:format>
+          <dc:format>1</dc:format>
+          <dc:format>2</dc:format>            
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0003">
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml">
+        <mets:xmlData>
+            <mods:mods ID="MODS_ART_0003" version="3.8">
+                <mods:titleInfo>
+                    <mods:title>Unzeigeblatt</mods:title>
+                    <mods:partName>Eine Wohnung,</mods:partName>
+                    <mods:partName>Eine Wohnung</mods:partName>
+                    <mods:partName>Kundmachungen</mods:partName>
+                    <mods:partName>Eine schöne, freundliche Wohnung,</mods:partName>
+                </mods:titleInfo>
+                <mods:genre type="advertisement">article</mods:genre>
+                <mods:language>
+                    <mods:languageTerm type="code" authority="iso639-2b">ger</mods:languageTerm>
+                </mods:language>
+                <mods:identifier type="uuid">7c8d7c73-47b3-43b4-98ca-e40e3bc956d0</mods:identifier>
+                <mods:part type="pageNumber">
+                    <mods:detail>
+                        <mods:number>6</mods:number>
+                    </mods:detail>
+                    <mods:extent>
+                        <mods:start>6</mods:start>
+                        <mods:end>6</mods:end>
+                    </mods:extent>
+                </mods:part>
+                <mods:part type="pageIndex">
+                    <mods:detail>
+                        <mods:number>6</mods:number>
+                    </mods:detail>
+                    <mods:extent>
+                        <mods:start>6</mods:start>
+                        <mods:end>6</mods:end>
+                    </mods:extent>
+                </mods:part>
+                <mods:recordInfo>
+                    <mods:recordContentSource>ABA001</mods:recordContentSource>
+                    <mods:recordCreationDate encoding="iso8601">2026-08-11T00:00:00Z</mods:recordCreationDate>
+                    <mods:recordOrigin>human prepared</mods:recordOrigin>
+                </mods:recordInfo>
+            </mods:mods>   
+        </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_ART_0003"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:title>Unzeigeblatt</dc:title>
+          <dc:title>Eine Wohnung,</dc:title>
+          <dc:title>Eine Wohnung</dc:title>
+          <dc:title>Kundmachungen</dc:title>
+          <dc:title>Eine schöne, freundliche Wohnung,</dc:title>
+          <dc:type>model:internalpart</dc:type>
+          <dc:language>ger</dc:language>
+          <dc:identifier>uuid:7c8d7c73-47b3-43b4-98ca-e40e3bc956d0</dc:identifier>
+          <dc:coverage>6</dc:coverage>
+          <dc:coverage>6</dc:coverage>
+          <dc:coverage>6</dc:coverage>
+          <dc:coverage>6</dc:coverage>           
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_PAGE_0001"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0001" version="3.8"> 
+          <mods:identifier type="uuid">81d27362-8820-11f1-87d2-de0db772653a</mods:identifier>  
+          <mods:part type="titlePage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>[1]</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>[1]</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>15</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="titlePage">reprePage</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:81d27362-8820-11f1-87d2-de0db772653a</dc:identifier>  
+          <dc:coverage>[1]</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0002"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0002" version="3.8"> 
+          <mods:identifier type="uuid">81d2c183-8820-11f1-87d2-de0db772653a</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>2</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>2</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>16</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0002"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:81d2c183-8820-11f1-87d2-de0db772653a</dc:identifier>  
+          <dc:coverage>2</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0003"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0003" version="3.8"> 
+          <mods:identifier type="uuid">81d336b4-8820-11f1-87d2-de0db772653a</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>3</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>3</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>17</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0003"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:81d336b4-8820-11f1-87d2-de0db772653a</dc:identifier>  
+          <dc:coverage>3</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0004"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0004" version="3.8"> 
+          <mods:identifier type="uuid">81d384d5-8820-11f1-87d2-de0db772653a</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>4</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>4</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>18</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0004"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:81d384d5-8820-11f1-87d2-de0db772653a</dc:identifier>  
+          <dc:coverage>4</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0005"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0005" version="3.8"> 
+          <mods:identifier type="uuid">81d3d2f6-8820-11f1-87d2-de0db772653a</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>5</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>5</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>19</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0005"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:81d3d2f6-8820-11f1-87d2-de0db772653a</dc:identifier>  
+          <dc:coverage>5</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0006"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0006" version="3.8"> 
+          <mods:identifier type="uuid">81d44827-8820-11f1-87d2-de0db772653a</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>6</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>6</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>20</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0006"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:81d44827-8820-11f1-87d2-de0db772653a</dc:identifier>  
+          <dc:coverage>6</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>    
+  <mets:amdSec ID="AMD_ISSUE_0001"> 
+    <mets:rightsMD ID="RIGHTS_0001"> 
+      <mets:mdWrap MDTYPE="OTHER" MIMETYPE="text/xml" OTHERMDTYPE="CopyrightMD"> 
+        <mets:xmlData> 
+          <copyrightMD:copyright copyright.status="unknown" publication.status="unknown"/> 
+        </mets:xmlData> 
+      </mets:mdWrap> 
+    </mets:rightsMD>
+  </mets:amdSec>  
+  <mets:fileSec> 
+    <mets:fileGrp ID="MC_IMGGRP" USE="Images"> 
+      <mets:file CHECKSUM="8057006e74200b8b98687b8d1f58ac43" CHECKSUMTYPE="MD5" CREATED="2026-07-20T17:15:35" ID="mc_0001" MIMETYPE="image/jp2" SEQ="0" SIZE="35883103"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="833560c2a1b1717906328f4cfa975ac4" CHECKSUMTYPE="MD5" CREATED="2026-07-20T17:15:45" ID="mc_0002" MIMETYPE="image/jp2" SEQ="1" SIZE="36051294"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="8c11cab09cf61055df88d8f9ea11ca8b" CHECKSUMTYPE="MD5" CREATED="2026-07-20T17:15:54" ID="mc_0003" MIMETYPE="image/jp2" SEQ="2" SIZE="35692267"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="7c102b7b49fa544c5cc2ad80f2bed649" CHECKSUMTYPE="MD5" CREATED="2026-07-20T17:16:04" ID="mc_0004" MIMETYPE="image/jp2" SEQ="3" SIZE="36188920"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="d6512fc37c2f76e7e93188f1fa445b13" CHECKSUMTYPE="MD5" CREATED="2026-07-20T17:16:13" ID="mc_0005" MIMETYPE="image/jp2" SEQ="4" SIZE="35191351"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="a6e6416f0749850283f9f0b526704e15" CHECKSUMTYPE="MD5" CREATED="2026-07-20T17:16:23" ID="mc_0006" MIMETYPE="image/jp2" SEQ="5" SIZE="37398068"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.jp2"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="UC_IMGGRP" USE="Images"> 
+      <mets:file CHECKSUM="04c57beb7695b2cb157e058dfe5e8e31" CHECKSUMTYPE="MD5" CREATED="2026-07-20T22:56:41" ID="uc_0001" MIMETYPE="image/jp2" SEQ="0" SIZE="9937481"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="bd9afb75aa22ac80a9adb86d62ae3d17" CHECKSUMTYPE="MD5" CREATED="2026-07-20T22:56:50" ID="uc_0002" MIMETYPE="image/jp2" SEQ="1" SIZE="9932177"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="7315a0f1cbd5900b5a7c604a273a4b5e" CHECKSUMTYPE="MD5" CREATED="2026-07-20T22:56:59" ID="uc_0003" MIMETYPE="image/jp2" SEQ="2" SIZE="9930605"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="9287562eed5e6b667c06974c4dd96439" CHECKSUMTYPE="MD5" CREATED="2026-07-20T22:57:08" ID="uc_0004" MIMETYPE="image/jp2" SEQ="3" SIZE="9932451"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="72a99387ca50dc3cf4dfa218ef37f610" CHECKSUMTYPE="MD5" CREATED="2026-07-20T22:57:17" ID="uc_0005" MIMETYPE="image/jp2" SEQ="4" SIZE="9902510"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="347aea684ea90283624f12b357974aae" CHECKSUMTYPE="MD5" CREATED="2026-07-20T22:57:27" ID="uc_0006" MIMETYPE="image/jp2" SEQ="5" SIZE="9921970"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.jp2"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="ALTOGRP" USE="Layout"> 
+      <mets:file CHECKSUM="e7ccadeae0d370796fdb2eeebea00a46" CHECKSUMTYPE="MD5" CREATED="2026-07-27T17:21:56" ID="alto_0001" MIMETYPE="text/xml" SEQ="0" SIZE="232393"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="5c2f72c441536aa0baa2f798fa21ca82" CHECKSUMTYPE="MD5" CREATED="2026-07-27T17:21:56" ID="alto_0002" MIMETYPE="text/xml" SEQ="1" SIZE="249951"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="47e8488336681963898929b55afc1ba8" CHECKSUMTYPE="MD5" CREATED="2026-07-27T17:21:56" ID="alto_0003" MIMETYPE="text/xml" SEQ="2" SIZE="255664"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="b375db1d7b06288a8a53a006f40f73f6" CHECKSUMTYPE="MD5" CREATED="2026-07-27T17:21:56" ID="alto_0004" MIMETYPE="text/xml" SEQ="3" SIZE="256242"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="9e797a47338e8dbe0e16ddc7194b84e3" CHECKSUMTYPE="MD5" CREATED="2026-07-27T17:21:56" ID="alto_0005" MIMETYPE="text/xml" SEQ="4" SIZE="280173"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ab6e3faa44d19666226db9d164d35cd8" CHECKSUMTYPE="MD5" CREATED="2026-07-27T17:21:56" ID="alto_0006" MIMETYPE="text/xml" SEQ="5" SIZE="224731"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.xml"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="TXTGRP" USE="Text"> 
+      <mets:file CHECKSUM="44ed5920d917107543cbc65290ced947" CHECKSUMTYPE="MD5" CREATED="2026-07-27T13:56:53" ID="txt_0001" MIMETYPE="text/plain" SEQ="0" SIZE="10837"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="eb2ee1d489b21b2d8473afa2ae7429e2" CHECKSUMTYPE="MD5" CREATED="2026-07-27T13:56:14" ID="txt_0002" MIMETYPE="text/plain" SEQ="1" SIZE="13668"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="29fb79b81151696ceefc1be097fae187" CHECKSUMTYPE="MD5" CREATED="2026-07-27T13:58:08" ID="txt_0003" MIMETYPE="text/plain" SEQ="2" SIZE="13552"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ab10d0202a9a27d3318b27686ed087d8" CHECKSUMTYPE="MD5" CREATED="2026-07-27T13:57:05" ID="txt_0004" MIMETYPE="text/plain" SEQ="3" SIZE="13759"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="d567059ce814f6c79f445ff4d7b9a640" CHECKSUMTYPE="MD5" CREATED="2026-07-27T13:58:15" ID="txt_0005" MIMETYPE="text/plain" SEQ="4" SIZE="11489"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="f86c4385d97afbd299630d52336e5576" CHECKSUMTYPE="MD5" CREATED="2026-07-27T13:56:36" ID="txt_0006" MIMETYPE="text/plain" SEQ="5" SIZE="10064"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.txt"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="TECHMDGRP" USE="Technical Metadata"> 
+      <mets:file CHECKSUM="e917efb6145efa2387cd9fb61413ade5" CHECKSUMTYPE="MD5" CREATED="2026-07-31T06:02:53" ID="amd_0001" MIMETYPE="text/xml" SEQ="0" SIZE="40187"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="479125f7e1994f8c7e0084d052abd312" CHECKSUMTYPE="MD5" CREATED="2026-07-31T06:02:53" ID="amd_0002" MIMETYPE="text/xml" SEQ="1" SIZE="40185"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="b3acd3cd7649939a5c2697d32bee7a2c" CHECKSUMTYPE="MD5" CREATED="2026-07-31T06:02:54" ID="amd_0003" MIMETYPE="text/xml" SEQ="2" SIZE="40185"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="9046f449c57230f77eb9b5024e20a627" CHECKSUMTYPE="MD5" CREATED="2026-07-31T06:02:54" ID="amd_0004" MIMETYPE="text/xml" SEQ="3" SIZE="40185"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="9d1c05efc822f0df4e7c229d10254653" CHECKSUMTYPE="MD5" CREATED="2026-07-31T06:02:55" ID="amd_0005" MIMETYPE="text/xml" SEQ="4" SIZE="40186"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="a3e55cac59f720b35fdf2d4a4300615a" CHECKSUMTYPE="MD5" CREATED="2026-07-31T06:02:55" ID="amd_0006" MIMETYPE="text/xml" SEQ="5" SIZE="40187"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.xml"/> 
+      </mets:file> 
+    </mets:fileGrp> 
+  </mets:fileSec>  
+  <mets:structMap LABEL="Physical_Structure" TYPE="PHYSICAL"> 
+    <mets:div ADMID="AMD_ISSUE_0001" DMDID="MODSMD_TITLE_0001" ID="DIV_P_0000" LABEL="Troppauer Zeitung, 3, 04.01.1902" TYPE="Periodical"> 
+      <mets:div ID="DIV_P_PAGE_0000" ORDER="15" ORDERLABEL="[1]" TYPE="titlePage"> 
+        <mets:fptr FILEID="mc_0001"/>  
+        <mets:fptr FILEID="uc_0001"/>  
+        <mets:fptr FILEID="alto_0001"/>  
+        <mets:fptr FILEID="txt_0001"/>  
+        <mets:fptr FILEID="amd_0001"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0001" ORDER="16" ORDERLABEL="2" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0002"/>  
+        <mets:fptr FILEID="uc_0002"/>  
+        <mets:fptr FILEID="alto_0002"/>  
+        <mets:fptr FILEID="txt_0002"/>  
+        <mets:fptr FILEID="amd_0002"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0002" ORDER="17" ORDERLABEL="3" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0003"/>  
+        <mets:fptr FILEID="uc_0003"/>  
+        <mets:fptr FILEID="alto_0003"/>  
+        <mets:fptr FILEID="txt_0003"/>  
+        <mets:fptr FILEID="amd_0003"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0003" ORDER="18" ORDERLABEL="4" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0004"/>  
+        <mets:fptr FILEID="uc_0004"/>  
+        <mets:fptr FILEID="alto_0004"/>  
+        <mets:fptr FILEID="txt_0004"/>  
+        <mets:fptr FILEID="amd_0004"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0004" ORDER="19" ORDERLABEL="5" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0005"/>  
+        <mets:fptr FILEID="uc_0005"/>  
+        <mets:fptr FILEID="alto_0005"/>  
+        <mets:fptr FILEID="txt_0005"/>  
+        <mets:fptr FILEID="amd_0005"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0005" ORDER="20" ORDERLABEL="6" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0006"/>  
+        <mets:fptr FILEID="uc_0006"/>  
+        <mets:fptr FILEID="alto_0006"/>  
+        <mets:fptr FILEID="txt_0006"/>  
+        <mets:fptr FILEID="amd_0006"/> 
+      </mets:div> 
+    </mets:div> 
+  </mets:structMap>  
+  <mets:structMap LABEL="Logical_Structure" TYPE="LOGICAL"> 
+    <mets:div DMDID="MODSMD_TITLE_0001" ID="TITLE_0001" LABEL="Troppauer Zeitung, 3, 04.01.1902" TYPE="PERIODICAL_TITLE"> 
+      <mets:div DMDID="MODSMD_VOLUME_0001" ID="VOLUME_0001" LABEL="Troppauer Zeitung, 3, 04.01.1902" TYPE="PERIODICAL_VOLUME"> 
+        <mets:div DMDID="MODSMD_ISSUE_0001" ID="ISSUE_0001" LABEL="Troppauer Zeitung, 3, 04.01.1902" TYPE="ISSUE"/>
+         <mets:div DMDID="MODSMD_ART_0001" ID="ART_0001" LABEL="Nichtamtlicher Theil." TYPE="ARTICLE" ORDER="01"/>
+         <mets:div DMDID="MODSMD_ART_0002" ID="ART_0002" LABEL="Feuilleton." TYPE="ARTICLE" ORDER="02"/>
+         <mets:div DMDID="MODSMD_ART_0003" ID="ART_0003" LABEL="Unzeigeblatt." TYPE="ARTICLE" ORDER="03"/> 
+      </mets:div> 
+    </mets:div> 
+  </mets:structMap>  
+  <mets:structLink> 
+    <mets:smLink xlink:from="ISSUE_0001" xlink:to="DIV_P_PAGE_0000"/>  
+    <mets:smLink xlink:from="ISSUE_0001" xlink:to="DIV_P_PAGE_0001"/>  
+    <mets:smLink xlink:from="ISSUE_0001" xlink:to="DIV_P_PAGE_0002"/>  
+    <mets:smLink xlink:from="ISSUE_0001" xlink:to="DIV_P_PAGE_0003"/>  
+    <mets:smLink xlink:from="ISSUE_0001" xlink:to="DIV_P_PAGE_0004"/>  
+    <mets:smLink xlink:from="ISSUE_0001" xlink:to="DIV_P_PAGE_0005"/>
+<mets:smLink xlink:from="ART_0001" xlink:to="DIV_P_PAGE_0000"/>
+    <mets:smLink xlink:from="ART_0001" xlink:to="DIV_P_PAGE_0000"/>
+    <mets:smLink xlink:from="ART_0001" xlink:to="DIV_P_PAGE_0001"/>
+    <mets:smLink xlink:from="ART_0002" xlink:to="DIV_P_PAGE_0000"/>
+    <mets:smLink xlink:from="ART_0002" xlink:to="DIV_P_PAGE_0001"/>
+    <mets:smLink xlink:from="ART_0003" xlink:to="DIV_P_PAGE_0005"/>
+  </mets:structLink>  
+</mets:mets>

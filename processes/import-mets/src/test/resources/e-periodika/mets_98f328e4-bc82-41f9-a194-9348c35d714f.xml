@@ -1,0 +1,1754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:premis="info:lc/xmlns/premis-v2" xmlns:copyrightMD="http://www.cdlib.org/inside/diglib/copyrightMD" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" LABEL="A / Věda a výzkum, 2018" TYPE="electronic_periodical" xsi:schemaLocation="http://www.w3.org/2001/XMLSchema-instance http://www.w3.org/2001/XMLSchema.xsd http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-6.xsd http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd http://www.cdlib.org/inside/diglib/copyrightMD http://www.cdlib.org/groups/rmg/docs/copyrightMD.xsd"> 
+  <mets:metsHdr CREATEDATE="2018-06-21T21:39:56" LASTMODDATE="2018-07-09T10:39:56"> 
+    <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION"> 
+      <mets:name>ABA007</mets:name> 
+    </mets:agent>  
+    <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION"> 
+      <mets:name>ABA007</mets:name> 
+    </mets:agent> 
+  </mets:metsHdr> 
+  <mets:dmdSec ID="MODSMD_TITLE_0001"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+       <mods:mods ID="MODS_TITLE_0001"> 
+		<mods:titleInfo>
+			<mods:title>A / Věda a výzkum</mods:title>
+		</mods:titleInfo>
+		<mods:titleInfo type="alternative">
+			<mods:title>A: </mods:title>
+			<mods:subTitle>věda a výzkum</mods:subTitle>
+		</mods:titleInfo>
+		<mods:titleInfo type="alternative">
+			<mods:title>Magazín AV ČR</mods:title>
+		</mods:titleInfo>
+		<mods:titleInfo type="alternative">
+			<mods:title>Áčko</mods:title>
+		</mods:titleInfo>
+		<mods:name type="corporate">
+			<mods:namePart>Akademie věd České republiky</mods:namePart>
+			<mods:namePart>Středisko společných činností</mods:namePart>
+			<mods:nameIdentifier>ko2002159732</mods:nameIdentifier> 
+		</mods:name>
+		<mods:name type="corporate">
+			<mods:namePart>Akademie věd České republiky</mods:namePart>
+			<mods:nameIdentifier>kn20010709016</mods:nameIdentifier> 
+		</mods:name>
+		<mods:name type="personal">
+		    <mods:namePart type="family">Černoch</mods:namePart>
+			<mods:namePart type="given">Viktor</mods:namePart>
+			<mods:nameIdentifier>ola2017951731</mods:nameIdentifier>
+			<mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">pbd</mods:roleTerm>
+			</mods:role>
+		</mods:name>
+		<mods:typeOfResource>text</mods:typeOfResource>
+		<mods:genre>electronic title</mods:genre>
+		<mods:originInfo eventType="publication">
+			<mods:place>
+				<mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>
+			</mods:place>
+			<mods:place>
+			    <mods:placeTerm type="text">Praha</mods:placeTerm>
+			</mods:place>
+			<mods:publisher>Středisko společných činností AV ČR, v. v. i.,</mods:publisher>
+			<mods:dateIssued>2017-</mods:dateIssued>
+			<mods:dateIssued encoding="marc" point="start">2017</mods:dateIssued>
+			<mods:dateIssued encoding="marc" point="end">9999</mods:dateIssued>
+			<mods:issuance>continuing</mods:issuance>
+			<mods:frequency>4x ročně</mods:frequency>
+			<mods:frequency>Quarterly</mods:frequency>
+		</mods:originInfo>
+		<mods:language>
+			<mods:languageTerm type="code" authority="iso639-2b">cze</mods:languageTerm>
+		</mods:language>
+		<mods:physicalDescription>
+	        <mods:form authority="marcform">electronic</mods:form>
+			<mods:form authority="rdamedia" type="media">bez média</mods:form>
+			<mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+			<mods:digitalOrigin>born digital</mods:digitalOrigin>
+		</mods:physicalDescription>
+		<mods:identifier type="uuid">694b7069-9b46-46a9-8665-2b1ea226172c</mods:identifier>
+		<mods:identifier type="issn">2533-784X</mods:identifier>
+		<mods:identifier type="ccnb">cnb002883931</mods:identifier>
+		<mods:location>	
+			<mods:physicalLocation authority="siglaADR">ABA007</mods:physicalLocation>
+			<mods:shelfLocator>PD 642</mods:shelfLocator>
+			<mods:url>https://www.avcr.cz/cs/pro-verejnost/casopisy/</mods:url>	
+		</mods:location>
+		<mods:subject authority="Konspekt">
+			<mods:topic>Věda. Všeobecnosti. Základy vědy a kultury. Vědecká práce</mods:topic>
+		</mods:subject>
+		<mods:subject authority="czenas">
+			<mods:name type="corporate">
+				<mods:namePart>Akademie věd České republiky</mods:namePart>
+			</mods:name>
+		</mods:subject>
+		<mods:subject authority="czenas">
+			<mods:topic>akademie věd</mods:topic>
+		</mods:subject>
+		<mods:subject authority="czenas">
+			<mods:topic>vědecké ústavy</mods:topic>
+		</mods:subject>
+		<mods:subject authority="czenas">
+			<mods:topic>výzkum a vývoj</mods:topic>
+		</mods:subject>
+		<mods:subject authority="czenas">
+			<mods:topic>věda</mods:topic>
+		</mods:subject>
+		<mods:subject authority="eczenas">
+			<mods:topic>academies of science</mods:topic>
+		</mods:subject>
+		<mods:subject authority="eczenas">
+			<mods:topic>research institutions</mods:topic>
+		</mods:subject>
+		<mods:subject authority="eczenas">
+			<mods:topic>research and development</mods:topic>
+		</mods:subject>
+		<mods:subject authority="eczenas">
+			<mods:topic>science</mods:topic>
+		</mods:subject>
+		<mods:subject authority="czenas">
+			<mods:geographic>Česko</mods:geographic>
+		</mods:subject>
+		<mods:subject authority="eczenas">
+			<mods:geographic>Czechia</mods:geographic>
+		</mods:subject>
+		<mods:classification authority="udc" edition="Konspekt">001.32</mods:classification>
+		<mods:classification authority="udc" edition="Konspekt">001.89:061</mods:classification>
+		<mods:classification authority="udc" edition="Konspekt">001.89</mods:classification>
+		<mods:classification authority="udc" edition="Konspekt">001</mods:classification>
+		<mods:classification authority="udc" edition="Konspekt">(437.3)</mods:classification>
+		<mods:classification authority="udc" edition="Konspekt">(051)</mods:classification>
+		<mods:classification authority="Konspekt">12</mods:classification>
+		<mods:classification authority="udc" edition="Konspekt">00</mods:classification>
+        <mods:recordInfo>
+			<mods:recordContentSource authority="marcorg">ABA007</mods:recordContentSource>
+			<mods:recordCreationDate encoding="iso8601">20171006T090432</mods:recordCreationDate>
+			<mods:recordChangeDate encoding="iso8601">20171006T090621</mods:recordChangeDate>
+			<mods:recordIdentifier source="CZ-PrAS">002118668</mods:recordIdentifier>
+			<mods:languageOfCataloging>
+				<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+			</mods:languageOfCataloging>
+			<mods:recordOrigin>machine generated</mods:recordOrigin>
+			<mods:descriptionStandard>rda</mods:descriptionStandard>
+		</mods:recordInfo>
+	   </mods:mods>
+	  </mets:xmlData>
+	</mets:mdWrap>  
+  </mets:dmdSec> 
+<mets:dmdSec ID="DCMD_TITLE_0001">
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+	   <oai_dc:dc>
+		<dc:title>A / Věda a výzkum</dc:title>
+		<dc:title>A: věda a výzkum</dc:title>
+		<dc:title>Magazín AV ČR</dc:title>
+		<dc:title>Áčko</dc:title>
+		<dc:creator>Akademie věd České republiky, Středisko společných činností</dc:creator>
+        <dc:creator>ko2002159732</dc:creator>
+		<dc:creator>Akademie věd České republiky</dc:creator>
+        <dc:creator>kn20010709016</dc:creator>
+		<dc:creator>Černoch, Viktor</dc:creator>
+        <dc:creator>ola2017951731</dc:creator>
+        <dc:type>model:electronicperiodical</dc:type>
+		<dc:coverage>xr</dc:coverage>
+		<dc:coverage>Praha</dc:coverage>
+		<dc:publisher>Středisko společných činností AV ČR, v. v. i.,</dc:publisher>
+		<dc:date>2017-</dc:date>
+		<dc:date>2017</dc:date>
+		<dc:date>9999</dc:date>
+        <dc:language>cze</dc:language>
+        <dc:format>electronic</dc:format>
+		<dc:description>born digital</dc:description>
+		<dc:identifier>uuid:694b7069-9b46-46a9-8665-2b1ea226172c</dc:identifier>
+		<dc:identifier>issn:2533-784X</dc:identifier>
+		<dc:identifier>ccnb:cnb002883931</dc:identifier>
+		<dc:source>https://www.avcr.cz/cs/pro-verejnost/casopisy/</dc:source>
+		<dc:source>ABA007</dc:source>
+		<dc:source>PD 642</dc:source>
+		<dc:subject>Věda. Všeobecnosti. Základy vědy a kultury. Vědecká práce</dc:subject>
+		<dc:subject>Akademie věd České republiky</dc:subject>
+		<dc:subject>akademie věd</dc:subject>
+		<dc:subject>vědecké ústavy</dc:subject>
+		<dc:subject>výzkum a vývoj</dc:subject>
+		<dc:subject>věda</dc:subject>
+		<dc:subject>academies of science</dc:subject>
+		<dc:subject>research institutions</dc:subject>
+		<dc:subject>research and development</dc:subject>
+		<dc:subject>science</dc:subject>
+		<dc:subject>Česko</dc:subject>
+		<dc:subject>Czechia</dc:subject>
+		<dc:subject>001.32</dc:subject>
+		<dc:subject>001.89:061</dc:subject>
+		<dc:subject>001.89</dc:subject>
+		<dc:subject>001</dc:subject>
+		<dc:subject>(437.3)</dc:subject>
+		<dc:subject>(051)</dc:subject>
+		<dc:subject>12</dc:subject>
+		<dc:subject>00</dc:subject>
+	   </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+</mets:dmdSec> 
+<mets:dmdSec ID="MODSMD_VOLUME_0001">
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+      <mets:xmlData>
+		<mods:mods ID="MODS_VOLUME_0001">
+		    <mods:titleInfo>
+				<mods:partNumber>2</mods:partNumber>
+			</mods:titleInfo>
+			<mods:genre>electronic volume</mods:genre>
+			<mods:identifier type="uuid">46a88ca1-db5c-4091-93fe-9ad2a69ba014</mods:identifier>
+			<mods:originInfo>
+				<mods:dateIssued>2018</mods:dateIssued>
+			</mods:originInfo>
+            <mods:recordInfo>
+                <mods:recordCreationDate encoding="iso8601">20171006T090432</mods:recordCreationDate>
+                <mods:recordChangeDate encoding="iso8601">20171006T090621</mods:recordChangeDate>
+                <mods:recordOrigin>machine generated</mods:recordOrigin>
+            </mods:recordInfo>
+		</mods:mods>
+      </mets:xmlData>
+    </mets:mdWrap>
+ </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_VOLUME_0001">
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+        <oai_dc:dc>
+          <dc:description>2</dc:description>
+	      <dc:type>model:periodicalvolume</dc:type>
+	      <dc:identifier>uuid:46a88ca1-db5c-4091-93fe-9ad2a69ba014</dc:identifier>
+	      <dc:date>2018</dc:date>
+        </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ISSUE_0001">
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+      <mets:xmlData>
+        <mods:mods ID="MODS_ISSUE_0001">
+          <mods:titleInfo>
+            <mods:title>A / Věda a výzkum</mods:title>
+            <mods:partNumber>1</mods:partNumber>
+          </mods:titleInfo>		
+          <mods:genre type="normal">electronic issue</mods:genre>
+          <mods:originInfo>
+		      <mods:place>
+				<mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>
+			  </mods:place>
+			  <mods:place>
+			    <mods:placeTerm type="text">Praha</mods:placeTerm>
+		  	  </mods:place>
+		  	  <mods:publisher>Středisko společných činností AV ČR, v. v. i.,</mods:publisher>
+		      <mods:dateIssued>14.03.2018</mods:dateIssued>
+	      </mods:originInfo>
+          <mods:language>
+            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+          </mods:language>
+		  <mods:physicalDescription>
+			<mods:digitalOrigin>born digital</mods:digitalOrigin>
+	      </mods:physicalDescription>
+	      <mods:location>
+		    <mods:physicalLocation authority="siglaADR">ABA007</mods:physicalLocation>
+		    <mods:shelfLocator>PD 642</mods:shelfLocator>
+			<mods:url usage="primary">https://pdf.avcr.cz/A/2018-01/#page=1</mods:url>
+	      </mods:location>
+          <mods:identifier type="urnnbn">urn:nbn:cz:nk-02154a</mods:identifier>
+		  <mods:identifier type="uuid">98f328e4-bc82-41f9-a194-9348c35d714f</mods:identifier>
+		  <mods:recordInfo>
+			<mods:recordContentSource authority="marcorg">ABA007</mods:recordContentSource>
+			<mods:recordCreationDate encoding="iso8601">20171006T090432</mods:recordCreationDate>
+			<mods:recordChangeDate encoding="iso8601">20171006T090621</mods:recordChangeDate>
+			<mods:languageOfCataloging>
+				<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+			</mods:languageOfCataloging>
+			<mods:recordOrigin>machine generated</mods:recordOrigin>
+			<mods:descriptionStandard>rda</mods:descriptionStandard>
+		</mods:recordInfo>
+		</mods:mods>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_ISSUE_0001">
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+       <oai_dc:dc>
+     	<dc:title>A / Věda a výzkum</dc:title>
+		<dc:description>1</dc:description>
+		<dc:type>model:periodicalitem</dc:type>
+		<dc:date>14.03.2018</dc:date>
+		<dc:coverage>xr</dc:coverage>
+		<dc:coverage>Praha</dc:coverage>
+		<dc:publisher>Středisko společných činností AV ČR, v. v. i.,</dc:publisher>
+	    <dc:language>cze</dc:language>
+		<dc:identifier>urnnbn:urn:nbn:cz:nk-02154a</dc:identifier>
+		<dc:identifier>uuid:98f328e4-bc82-41f9-a194-9348c35d714f</dc:identifier>
+		<dc:description>born digital</dc:description>
+		<dc:source>https://pdf.avcr.cz/A/2018-01/#page=1</dc:source>
+		<dc:source>ABA007</dc:source>
+		<dc:source>PD 642</dc:source>
+       </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0001">        
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0001">
+			<mods:titleInfo>
+			  <mods:title>Editorial</mods:title>
+            </mods:titleInfo>
+			<mods:name type="personal">
+                <mods:namePart type="family">Zažímalová</mods:namePart>
+                <mods:namePart type="given">Eva</mods:namePart>
+                <mods:nameIdentifier>xx0173498</mods:nameIdentifier>
+                <mods:nameIdentifier type="orcid">0000-0002-8325-7092</mods:nameIdentifier>
+                <mods:affiliation>Akademie věd České republiky</mods:affiliation>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="editorial">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">049685a9-31ef-442f-8c33-4c825168a073</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Editorial</dc:title>
+          <dc:creator>Zažímalová, Eva</dc:creator>
+          <dc:creator>xx0173498</dc:creator>
+          <dc:creator>0000-0002-8325-7092</dc:creator>
+          <dc:creator>Akademie věd České republiky</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:049685a9-31ef-442f-8c33-4c825168a073</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0002">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0002">
+			<mods:titleInfo>
+			  <mods:title>Co prozradí kvalita vody v nádržích?</mods:title>
+              <mods:subTitle>Teplota vody na Slapech i Římově stoupá</mods:subTitle>
+            </mods:titleInfo>
+			<mods:name type="personal">
+                <mods:namePart type="family">Wernerová</mods:namePart>
+                <mods:namePart type="given">Markéta</mods:namePart>
+                <mods:nameIdentifier>xx0227439</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="news">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:subject authority="czenas">
+                <mods:topic>kvalita vody</mods:topic>
+            </mods:subject>
+            <mods:subject authority="eczenas">
+                <mods:topic>water quality</mods:topic>
+            </mods:subject>
+            <mods:classification authority="udc" edition="Konspekt">502.175:502.51</mods:classification>
+            <mods:classification authority="Konspekt">2</mods:classification>
+		    <mods:classification authority="udc" edition="Konspekt">502</mods:classification>
+		    <mods:identifier type="uuid">5664ce6f-5f79-4820-8627-985bf45637b7</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0002"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Co prozradí kvalita vody v nádržích?</dc:title>
+          <dc:title>Teplota vody na Slapech i Římově stoupá</dc:title>
+          <dc:creator>Wernerová, Markéta</dc:creator>
+          <dc:creator>xx0227439</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+          <dc:subject>kvalita vody</dc:subject>
+          <dc:subject>water quality</dc:subject>
+          <dc:subject>502.175:502.51</dc:subject>
+          <dc:subject>502</dc:subject>
+          <dc:subject>2</dc:subject>
+		  <dc:identifier>uuid:5664ce6f-5f79-4820-8627-985bf45637b7</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0003">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0003">
+			<mods:titleInfo>
+			  <mods:title>Ze světa</mods:title>
+              <mods:subTitle>Komentáře expertů Akademie věd ČR</mods:subTitle>
+            </mods:titleInfo>
+			<mods:name type="personal">
+                <mods:namePart type="family">Wernerová</mods:namePart>
+                <mods:namePart type="given">Markéta</mods:namePart>
+                <mods:nameIdentifier>xx0227439</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            	<mods:name type="personal">
+                <mods:namePart type="family">Olivová</mods:namePart>
+                <mods:namePart type="given">Jana</mods:namePart>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="news">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">ac5eff40-63da-4a27-9504-ab718575367f</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0003"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Ze světa</dc:title>
+          <dc:title>Komentáře expertů Akademie věd ČR</dc:title>
+          <dc:creator>Wernerová, Markéta</dc:creator>
+          <dc:creator>xx0227439</dc:creator>
+          <dc:creator>Olivová, Jana</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:ac5eff40-63da-4a27-9504-ab718575367f</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0004">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0004">
+			<mods:titleInfo>
+			  <mods:title>Budiž (laserové) světlo</mods:title>
+            </mods:titleInfo>
+            	<mods:name type="personal">
+                <mods:namePart type="family">Olivová</mods:namePart>
+                <mods:namePart type="given">Jana</mods:namePart>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:subject authority="czenas">
+			     <mods:topic>lasery</mods:topic>
+		    </mods:subject>
+		    <mods:subject authority="czenas">
+			     <mods:topic>laserová technika</mods:topic>
+		    </mods:subject>
+            <mods:subject authority="eczenas">
+			     <mods:topic>lasers</mods:topic>
+		    </mods:subject>
+		    <mods:subject authority="eczenas">
+			     <mods:topic>laser technology</mods:topic>
+		    </mods:subject>
+            <mods:classification authority="udc" edition="Konspekt">538.8</mods:classification>
+            <mods:classification authority="udc" edition="Konspekt">621.375.826</mods:classification>
+            <mods:classification authority="Konspekt">6</mods:classification>
+            <mods:classification authority="Konspekt">19</mods:classification>
+		    <mods:classification authority="udc" edition="Konspekt">535</mods:classification>
+            <mods:classification authority="udc" edition="Konspekt">621.3</mods:classification>
+            <mods:identifier type="uuid">58d255cf-a589-4fe2-81cc-152dc6a9417b</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0004"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Budiž (laserové) světlo</dc:title>
+          <dc:creator>Olivová, Jana</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+            <dc:subject>lasery</dc:subject>
+  		    <dc:subject>laserová technika</dc:subject>
+  		    <dc:subject>lasers</dc:subject>
+  		    <dc:subject>laser technology</dc:subject>
+  		    <dc:subject>538.8</dc:subject>
+  		    <dc:subject>621.375.826</dc:subject>
+  		    <dc:subject>6</dc:subject>
+  		    <dc:subject>19</dc:subject>
+  		    <dc:subject>535</dc:subject>
+  		    <dc:subject>621.3</dc:subject>
+		  <dc:identifier>uuid:58d255cf-a589-4fe2-81cc-152dc6a9417b</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0005">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0005">
+			<mods:titleInfo>
+			  <mods:title>Stravování v době dávné i nedávné</mods:title>
+            </mods:titleInfo>
+            	<mods:name type="personal">
+                <mods:namePart type="family">Černoch</mods:namePart>
+                <mods:namePart type="given">Viktor</mods:namePart>
+                <mods:nameIdentifier>ola2017951731</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:subject authority="czenas">
+                <mods:topic>dějiny gastronomie</mods:topic>
+            </mods:subject>
+            <mods:subject authority="eczenas">
+                <mods:topic>history of gastronomy</mods:topic>
+            </mods:subject>
+            <mods:identifier type="uuid">3de79ebe-e9be-4208-9ff2-06f78b4492c0</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0005"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Stravování v době dávné i nedávné</dc:title>
+          <dc:creator>Černoch, Viktor</dc:creator>
+          <dc:creator>ola2017951731</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+          <dc:subject>dějiny gastronomie</dc:subject>
+          <dc:subject>history of gastronomy</dc:subject>
+		  <dc:identifier>uuid:3de79ebe-e9be-4208-9ff2-06f78b4492c0</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0006">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0006">
+			<mods:titleInfo>
+			  <mods:title>Neviditelné sopky</mods:title>
+              <mods:subTitle>Jak se hledají sopky pod ledem a na Marsu?</mods:subTitle>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Matušková</mods:namePart>
+                <mods:namePart type="given">Leona</mods:namePart>
+                <mods:nameIdentifier>av2018996455</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">3679dc37-5c5a-406a-bc50-260ff43c69e5</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0006"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Neviditelné sopky</dc:title>
+          <dc:title>Jak se hledají sopky pod ledem a na Marsu?</dc:title>
+          <dc:creator>Matušková, Leona</dc:creator>
+          <dc:creator>av2018996455</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:3679dc37-5c5a-406a-bc50-260ff43c69e5</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+   <mets:dmdSec ID="MODSMD_ART_0007">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0007">
+			<mods:titleInfo>
+			  <mods:title>Na neplodnost nevymřeme</mods:title>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Matušková</mods:namePart>
+                <mods:namePart type="given">Leona</mods:namePart>
+                <mods:nameIdentifier>av2018996455</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="interview">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">d72f92c7-09f4-4294-b2f3-8950a5ac215e</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0007"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Na neplodnost nevymřeme</dc:title>
+          <dc:creator>Matušková, Leona</dc:creator>
+          <dc:creator>av2018996455</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:d72f92c7-09f4-4294-b2f3-8950a5ac215e</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0008">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0008">
+			<mods:titleInfo>
+			  <mods:title>Tančím? Agituji!</mods:title>
+            </mods:titleInfo>
+			<mods:name type="personal">
+                <mods:namePart type="family">Wernerová</mods:namePart>
+                <mods:namePart type="given">Markéta</mods:namePart>
+                <mods:nameIdentifier>xx0227439</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">5c65f382-2c18-4f38-a5e6-31029ee50dff</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0008"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Tančím? Agituji!</dc:title>
+          <dc:creator>Wernerová, Markéta</dc:creator>
+          <dc:creator>xx0227439</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:5c65f382-2c18-4f38-a5e6-31029ee50dff</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0009">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0009">
+			<mods:titleInfo>
+			  <mods:title>Jak získat milion dolarů?</mods:title>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Černoch</mods:namePart>
+                <mods:namePart type="given">Viktor</mods:namePart>
+                <mods:nameIdentifier>ola2017951731</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">56a466e3-f2f4-47d2-ad6d-988644a26dd3</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0009"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Jak získat milion dolarů?</dc:title>
+          <dc:creator>Černoch, Viktor</dc:creator>
+          <dc:creator>ola2017951731</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:56a466e3-f2f4-47d2-ad6d-988644a26dd3</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0010">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0010">
+			<mods:titleInfo>
+			  <mods:title>Zapomeňte na Adélu, skutečné masožravky jsou zajímavější</mods:title>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Matušková</mods:namePart>
+                <mods:namePart type="given">Leona</mods:namePart>
+                <mods:nameIdentifier>av2018996455</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">cb922831-f4bf-49d2-88d3-b290f29ae6e6</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0010"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Zapomeňte na Adélu, skutečné masožravky jsou zajímavější</dc:title>
+          <dc:creator>Matušková, Leona</dc:creator>
+          <dc:creator>av2018996455</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:cb922831-f4bf-49d2-88d3-b290f29ae6e6</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0011">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0011">
+			<mods:titleInfo>
+			  <mods:title>Voda jako nástroj</mods:title>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Olivová</mods:namePart>
+                <mods:namePart type="given">Jana</mods:namePart>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">1ab82e5b-9919-4a2c-9f49-a95b169b54b5</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0011"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Voda jako nástroj</dc:title>
+          <dc:creator>Olivová, Jana</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:1ab82e5b-9919-4a2c-9f49-a95b169b54b5</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0012">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0012">
+			<mods:titleInfo>
+			  <mods:title>Když se příroda zlobí</mods:title>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Svoboda</mods:namePart>
+                <mods:namePart type="given">Luděk</mods:namePart>
+                <mods:nameIdentifier>xx0227438</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">30e563c5-2f6f-4e46-bfbc-644f60649f31</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0012"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Když se příroda zlobí</dc:title>
+          <dc:creator>Svoboda, Luděk</dc:creator>
+          <dc:creator>xx0227438</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:30e563c5-2f6f-4e46-bfbc-644f60649f31</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0013">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0013">
+			<mods:titleInfo>
+			  <mods:title>Academia</mods:title>
+              <mods:subTitle>Značka, která má tradici</mods:subTitle>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Svoboda</mods:namePart>
+                <mods:namePart type="given">Luděk</mods:namePart>
+                <mods:nameIdentifier>xx0227438</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="mainArticle">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">601789ec-1e79-480c-836f-31ae27fd11e1</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0013"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Academia</dc:title>
+          <dc:title>Značka, která má tradici</dc:title>
+          <dc:creator>Svoboda, Luděk</dc:creator>
+          <dc:creator>xx0227438</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:601789ec-1e79-480c-836f-31ae27fd11e1</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_ART_0014">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_ART_0014">
+			<mods:titleInfo>
+			  <mods:title>Krátce z Akademie</mods:title>
+            </mods:titleInfo>
+			<mods:name type="personal">
+                <mods:namePart type="family">Wernerová</mods:namePart>
+                <mods:namePart type="given">Markéta</mods:namePart>
+                <mods:nameIdentifier>xx0227439</mods:nameIdentifier>
+                <mods:role>
+				<mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+			</mods:role>
+            </mods:name>
+            <mods:genre type="news">electronic article</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">4cfd31ff-4e61-49ee-a7a6-216926162e54</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_ART_0014"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Krátce z Akademie</dc:title>
+          <dc:creator>Wernerová, Markéta</dc:creator>
+          <dc:creator>xx0227439</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:4cfd31ff-4e61-49ee-a7a6-216926162e54</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:amdSec ID="AMD_ISSUE_0001">
+   <mets:techMD ID="OBJ_001"> 
+      <mets:mdWrap MDTYPE="PREMIS" MIMETYPE="text/xml"> 
+        <mets:xmlData> 
+          <premis:object xsi:type="premis:file">
+            <premis:objectIdentifier> 
+              <premis:objectIdentifierType>ObjectID</premis:objectIdentifierType>  
+              <premis:objectIdentifierValue>original_01</premis:objectIdentifierValue>
+            </premis:objectIdentifier>  
+            <premis:preservationLevel> 
+              <premis:preservationLevelValue>logical preservation</premis:preservationLevelValue>  
+              <premis:preservationLevelDateAssigned>2023-10-21</premis:preservationLevelDateAssigned> 
+            </premis:preservationLevel>  
+            <premis:objectCharacteristics> 
+              <premis:compositionLevel>0</premis:compositionLevel>  
+              <premis:fixity> 
+                <premis:messageDigestAlgorithm>MD5</premis:messageDigestAlgorithm>   
+                <premis:messageDigest>725bd4c062ab2cbbca76c85d83bedbd2</premis:messageDigest>
+                <premis:messageDigestOriginator>MD5Summer</premis:messageDigestOriginator>
+              </premis:fixity>  
+              <premis:size>9171726</premis:size>
+              <premis:format> 
+                <premis:formatDesignation>      
+                  <premis:formatName>ePub format</premis:formatName> 
+                  <premis:formatVersion>2.0.1</premis:formatVersion> 
+                </premis:formatDesignation>  
+                <premis:formatRegistry> 
+                  <premis:formatRegistryName>PRONOM</premis:formatRegistryName>  
+                  <premis:formatRegistryKey>fmt/483</premis:formatRegistryKey>
+                </premis:formatRegistry> 
+              </premis:format>  
+              <premis:creatingApplication> 
+                <premis:creatingApplicationName>calibre</premis:creatingApplicationName>
+                <premis:creatingApplicationVersion>6.13.0</premis:creatingApplicationVersion>
+                <premis:dateCreatedByApplication>2021-10-30T06:36:11</premis:dateCreatedByApplication> 
+              </premis:creatingApplication> 
+            </premis:objectCharacteristics>
+            <objectCharacteristicsExtension> 
+                <docmd:document xsi:schemaLocation="http://www.fcla.edu/docmd http://www.fcla.edu/dls/md/docmd.xsd" xmlns:docmd="http://www.fcla.edu/docmd">
+                    <docmd:CharacterCount>201133</docmd:CharacterCount>
+                    <docmd:Language>cze</docmd:Language>
+                    <docmd:Font FontName="Maitree-Medium" isEmbedded="true"/>
+                    <docmd:Font FontName="Maitree-Bold" isEmbedded="true"/>
+                    <docmd:Font FontName="Maitree" isEmbedded="true"/>
+                    <docmd:Font FontName="ArialMT" isEmbedded="true"/>
+                    <docmd:Font FontName="Maitree-Light" isEmbedded="true"/>
+                    <docmd:Font FontName="MotivaSans-Regular" isEmbedded="true"/>
+                    <docmd:Font FontName="MotivaSans-Light" isEmbedded="true"/>
+                    <docmd:Font FontName="MotivaSans-Bold" isEmbedded="true"/>
+                    <docmd:Font FontName="MotivaSans-LightItalic" isEmbedded="true"/>
+                    <docmd:Font FontName="MotivaSans-RegularItalic" isEmbedded="true"/>
+                    <docmd:Font FontName="Adagio_Serif-Thin" isEmbedded="true"/>
+                    <docmd:Font FontName="Adagio_Serif-Thin_italic" isEmbedded="true"/>
+                    <docmd:Font FontName="Adagio_Serif-Regular_italic" isEmbedded="true"/>
+					<docmd:features>hasEmbededResources</docmd:features> 
+                    <docmd:documentMetadataExtensions> 
+                        <ndktech:ndktech xmlns:ndktech="http://www.ndk.cz/standardydigitalizace/ndktech/1.1" xsi:schemaLocation="http://www.ndk.cz/standardydigitalizace/ndktech/1.1 http://www.ndk.cz/standardydigitalizace/ndktech/ndktech-v1-1.xsd"> 
+                            <ndktech:mediatypes>
+                                <ndktech:mediatype>application/x-dtbncx+xml</ndktech:mediatype>
+                                <ndktech:mediatype>application/xhtml+xml</ndktech:mediatype>
+                                <ndktech:mediatype>image/jpeg</ndktech:mediatype>
+                                <ndktech:mediatype>image/png</ndktech:mediatype>
+                                <ndktech:mediatype>text/css</ndktech:mediatype>
+                            <ndktech:entries> 
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\META-INF\container.xml</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\content.opf</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index_split_000.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index_split_0001.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index_split_0002.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index_split_0003.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index_split_0004.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index_split_0005.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index_split_0006.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-10_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-11_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-11_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-12_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-12_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-13_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-14_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-15_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-16_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-17_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_11.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_13.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_14.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_15.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_16.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_17.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_18.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_19.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_20.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_21.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_22.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_23.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_4.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_6.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_7.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_8.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-18_9.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_13.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_14.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_15.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_16.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_17.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_18.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_19.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_20.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_21.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_22.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_23.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_24.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_25.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_26.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_27.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_28.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_29.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_30.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_31.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_32.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_33.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_34.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_35.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_36.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_37.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_38.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_39.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_40.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_41.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_42.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_43.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_44.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_45.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_46.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_5.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-19_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_10.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_12.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_13.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_14.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_15.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_16.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_17.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_18.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_19.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_20.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_21.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_22.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_23.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_24.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-1_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-20_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-21_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-21_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-21_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-22_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-23_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-23_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-23_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-23_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-23_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_10.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_13.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_14.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_15.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_16.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_17.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_18.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_19.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_20.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_21.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-24_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_10.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_13.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_14.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_15.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_16.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-25_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-27_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-27_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-27_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-28_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-29_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_10.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_11.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_12.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_3.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-2_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-30_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-31_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-31_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-31_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_1.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_10.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_13.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_14.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_15.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_16.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_17.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_18.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_19.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_20.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_21.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_22.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_23.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_24.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_25.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_3.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-32_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-33_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-34_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-36_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-36_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-36_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-36_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-37_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-38_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-38_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_11.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_7.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_8.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-39_9.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-3_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-40_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-40_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-40_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-41_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-42_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-43_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-43_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_11.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_12.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_13.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_14.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_15.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_16.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_8.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-44_9.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_11.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_8.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-45_9.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-47_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-48_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-49_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-49_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-49_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-49_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-4_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_13.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_14.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_15.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_16.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_17.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_18.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_19.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_20.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_21.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_8.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-50_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-51_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-52_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-53_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-54_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-55_1.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-56_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-57_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_10.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_13.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_14.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-58_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_10.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_13.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_14.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-59_9.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-5_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-5_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-5_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-5_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-60_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-61_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_11.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_12.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_13.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_14.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_15.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_16.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_17.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_18.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_19.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_20.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_21.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_22.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_23.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_24.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_25.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_26.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_5.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_6.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_7.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-62_9.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-63_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-63_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-64_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-65_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-66_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-67_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-68_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-68_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-68_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-68_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-68_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-69_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-69_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-69_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-69_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-69_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-6_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_5.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_6.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_7.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-70_8.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-71_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-71_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-71_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-71_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-72_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-72_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-72_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-72_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_11.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_12.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_13.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_14.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_15.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_5.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_6.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_7.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_8.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-73_9.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-74_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-74_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-74_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-75_1.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-75_2.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-75_3.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-75_4.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_1.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_10.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_11.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_2.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_3.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_4.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_5.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_6.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_7.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_8.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-76_9.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-7_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-7_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-7_3.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-7_4.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-8_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-8_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-9_1.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\index-9_2.jpg</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\mimetype</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\page_styles.css</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub\stylesheet.css</ndktech:entry>
+                                <ndktech:entry>\original\oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub.epub\toc.ncx</ndktech:entry>
+                            </ndktech:entries>
+                            </ndktech:mediatypes>
+                        </ndktech:ndktech>   
+                    </docmd:documentMetadataExtensions>
+                </docmd:document>
+            </objectCharacteristicsExtension>  
+            <premis:originalName>oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub</premis:originalName>
+            <premis:linkingEventIdentifier>    
+              <premis:linkingEventIdentifierType>EventID</premis:linkingEventIdentifierType>  
+              <premis:linkingEventIdentifierValue>event_001</premis:linkingEventIdentifierValue> 
+            </premis:linkingEventIdentifier>
+            <premis:linkingEventIdentifier>
+              <premis:linkingEventIdentifierType>EventID</premis:linkingEventIdentifierType>  
+              <premis:linkingEventIdentifierValue>event_002</premis:linkingEventIdentifierValue> 
+            </premis:linkingEventIdentifier>
+            <premis:linkingEventIdentifier>
+              <premis:linkingEventIdentifierType>EventID</premis:linkingEventIdentifierType>  
+              <premis:linkingEventIdentifierValue>event_003</premis:linkingEventIdentifierValue> 
+            </premis:linkingEventIdentifier> 
+          </premis:object> 
+        </mets:xmlData> 
+      </mets:mdWrap> 
+    </mets:techMD>
+        <mets:digiprovMD ID="EVT_001">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>event_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>creation</premis:eventType>
+                        <premis:eventDateTime>2017-06-09T08:58:55</premis:eventDateTime>
+                        <premis:eventDetail>EPUB_creation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>agent_001</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ObjectID</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>original_01</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+		<mets:digiprovMD ID="AGENT_001">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>agent_001</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>calibre 6.13.0</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_002">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>event_002</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>validation</premis:eventType>
+                        <premis:eventDateTime>2021-03-09T19:56:15</premis:eventDateTime>
+                        <premis:eventDetail>validation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                            <premis:eventOutcomeDetail>
+                                <premis:eventOutcomeDetailNote>Well-Formed and valid</premis:eventOutcomeDetailNote>
+                            </premis:eventOutcomeDetail>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>agent_002</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ObjectID</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>original_01</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="AGENT_002">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>agent_002</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>EPUBCheck</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_003">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>event_003</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>metadata extraction</premis:eventType>
+                        <premis:eventDateTime>2021-03-09T19:56:15</premis:eventDateTime>
+                        <premis:eventDetail>metadata extraction</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>agent_003</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ObjectID</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>original_01</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+         <mets:digiprovMD ID="AGENT_003">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>agent_003</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>JHOVE</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>        
+  </mets:amdSec>
+  <mets:amdSec ID="AMD_ISSUE_0001" xmlns:xsi="http://www.cdlib.org/groups/rmg/docs/copyrightMD.xsd">
+	<mets:rightsMD ID="RIGHTS_0001"> 
+      <mets:mdWrap MDTYPE="OTHER" MIMETYPE="text/xml" OTHERMDTYPE="CopyrightMD"> 
+        <mets:xmlData> 
+          <copyright copyright.status="copyrighted" publication.status="unknown"/> 
+        </mets:xmlData> 
+      </mets:mdWrap> 
+    </mets:rightsMD> 
+  </mets:amdSec>
+  <mets:fileSec>
+    <mets:fileGrp ID="OC_EBGRP" USE="master">
+	  <mets:file ID="oc_98f328e4-bc82-41f9-a194-9348c35d714f" MIMETYPE="application/epub+zip" SIZE="9171726" CHECKSUMTYPE="MD5" CHECKSUM="725bd4c062ab2cbbca76c85d83bedbd2" SEQ="1" CREATED="2018-07-09T10:44:30Z">
+	    <mets:FLocat xlink:href="original/oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub" LOCTYPE="URL"/>
+	  </mets:file>
+	</mets:fileGrp>
+  </mets:fileSec>
+  <mets:structMap>
+	<mets:div ID="TITLE_0001" DMDID="MODSMD_TITLE_0001" TYPE="TITLE" ADMID="RIGHTS_0001">
+		<mets:div ID="VOLUME_0001" DMDID="MODSMD_VOLUME_0001" TYPE="VOLUME" ADMID="RIGHTS_0001">
+		  <mets:div ID="DOCUMENT_0001" LABEL="oc_98f328e4-bc82-41f9-a194-9348c35d714f" TYPE="DOCUMENT">
+            <mets:div ID="FILE_0001" LABEL="oc_98f328e4-bc82-41f9-a194-9348c35d714f" ADMID="RIGHTS_0001" TYPE="FILE">
+			  <mets:fptr FILEID="oc_98f328e4-bc82-41f9-a194-9348c35d714f"/>
+			</mets:div>
+		  </mets:div>	
+		</mets:div>
+	</mets:div> 
+  </mets:structMap>
+</mets:mets>

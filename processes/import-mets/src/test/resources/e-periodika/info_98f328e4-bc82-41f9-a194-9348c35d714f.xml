@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<info>
+	<created>2018-07-09T09:18:43</created>
+	<metadataversion>2.5</metadataversion>
+	<packageid>98f328e4-bc82-41f9-a194-9348c35d714f</packageid>
+	<mainmets>mets_98f328e4-bc82-41f9-a194-9348c35d714f.xml</mainmets>
+	<validation version="2.0">Valid</validation>
+	<titleid type="uuid">98f328e4-bc82-41f9-a194-9348c35d714f</titleid>
+	<titleid type="urnnbn">urn:nbn:cz:nk-02154-447a</titleid>
+	<titleid type="issn">2533-784X</titleid>
+	<titleid type="ccnb">cnb002883931</titleid>
+	<institution>ABA007</institution>
+	<creator>ABA007</creator>    
+	<size>9298</size> 
+	<itemlist itemtotal="4">
+		<item>/original/oc_98f328e4-bc82-41f9-a194-9348c35d714f.epub</item>
+		<item>/info_98f328e4-bc82-41f9-a194-9348c35d714f.xml</item>
+		<item>/md5_98f328e4-bc82-41f9-a194-9348c35d714f.md5</item>
+		<item>/mets_98f328e4-bc82-41f9-a194-9348c35d714f.xml</item>
+	</itemlist>
+	<checksum type="md5" checksum="734ebb55fcdbdf3326d47559b970c644">md5_98f328e4-bc82-41f9-a194-9348c35d714f.md5</checksum>
+</info>

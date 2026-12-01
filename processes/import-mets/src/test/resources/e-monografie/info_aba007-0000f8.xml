@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<info>
+    <created>2021-03-09T19:56:16.478+01:00</created>
+    <metadataversion>3.0</metadataversion>
+    <packageid>aba007-0000f8</packageid>
+    <mainmets>mets_aba007-0000f8.xml</mainmets>
+    <validation version="2.0">Valid</validation>
+    <titleid type="isbn">80-7330-090-7</titleid>
+    <titleid type="urnnbn">urn:nbn:cz:aba007-0000f8</titleid>
+    <titleid type="ccnb">cnb001659304</titleid>
+    <titleid type="uuid">3b9cdfd9-94b9-4228-ba14-7906d27f17f7</titleid>
+    <creator>ABA007</creator>
+    <size>275</size>
+    <itemlist itemtotal="4">
+        <item>/original/oc_aba007-0000f8.epub</item>
+        <item>/mets_aba007-0000f8.xml</item>
+        <item>/md5_aba007-0000f8.md5</item>
+        <item>/info_aba007-0000f8.xml</item>
+    </itemlist>
+    <checksum type="md5" checksum="951ab4f1a6f88f1bec49789740884d1e">md5_aba007-0000f8.md5</checksum>
+</info>

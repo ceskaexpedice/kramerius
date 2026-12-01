@@ -1,0 +1,1 @@
+generated-1	model:hasModel -> info:fedora/model:page	oai:itemID = generated-1	kramerius:policy = policy:public

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ndk.cz/standardy-digitalizace/info11.xsd">
+        
+    <created>2026-06-29T13:48:13</created>
+        
+    <metadataversion>2.3</metadataversion>
+        
+    <packageid>75faba8d-c629-11f0-8950-12e8557df20e</packageid>
+        
+    <mainmets>mets_75faba8d-c629-11f0-8950-12e8557df20e.xml</mainmets>
+        
+    <validation version="all_pages:1.0">Valid</validation>
+        
+    <titleid type="urnnbn">urn:nbn:cz:nk-008m3g</titleid>
+        
+    <titleid type="ccnb">cnb002129761</titleid>
+        
+    <titleid type="uuid">75faba8d-c629-11f0-8950-12e8557df20e</titleid>
+        
+    <collection>+EOD (NKČR)</collection>
+        
+    <institution>Národní knihovna České republiky</institution>
+        
+    <creator>ABA001</creator>
+        
+    <size>81691</size>
+        
+    <itemlist itemtotal="83">
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0001.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0002.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0003.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0004.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0005.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0006.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0007.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0008.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0009.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0010.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0011.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0012.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0013.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0014.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0015.jp2</item>
+                
+        <item>/usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0016.jp2</item>
+                
+        <item>/md5_75faba8d-c629-11f0-8950-12e8557df20e.md5</item>
+                
+        <item>/info_75faba8d-c629-11f0-8950-12e8557df20e.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0001.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0002.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0003.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0004.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0005.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0006.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0007.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0008.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0009.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0010.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0011.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0012.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0013.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0014.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0015.xml</item>
+                
+        <item>/alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0016.xml</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0001.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0002.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0003.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0004.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0005.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0006.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0007.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0008.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0009.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0010.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0011.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0012.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0013.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0014.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0015.jp2</item>
+                
+        <item>/mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0016.jp2</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0001.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0002.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0003.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0004.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0005.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0006.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0007.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0008.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0009.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0010.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0011.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0012.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0013.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0014.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0015.xml</item>
+                
+        <item>/amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0016.xml</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0001.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0002.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0003.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0004.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0005.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0006.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0007.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0008.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0009.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0010.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0011.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0012.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0013.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0014.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0015.txt</item>
+                
+        <item>/txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0016.txt</item>
+                
+        <item>/mets_75faba8d-c629-11f0-8950-12e8557df20e.xml</item>
+            
+    </itemlist>
+        
+    <checksum checksum="a55fd2ff701d35b383d796daf7203cbd" type="md5">md5_75faba8d-c629-11f0-8950-12e8557df20e.md5</checksum>
+    
+</info>

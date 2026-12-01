@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ndk.cz/standardy-digitalizace/info11.xsd">
+    <created>2017-07-12T10:39:23</created>
+    <metadataversion>0.5</metadataversion>
+    <packageid>1234567890</packageid>
+    <mainmets>main_mets_1234567890.xml</mainmets>
+    <validation version="file_sec:1.0;amd_sec_mix:1.0;physical_map_amd:1.0;amd_file_sec:1.0;monographic_volume:1.0;amd_sec:1.0;monographic_logical_map:1.0;physical_map:1.0">Valid</validation>
+	<titleid type="urnnbn">urn:nbn:cz:nk-0002s1</titleid>
+    <titleid type="uuid">123e4567-e89b-12d3-a456-426655440000</titleid>
+    <collection>Digitalizace národní knihovny</collection>
+    <institution>Česká národní knihovna</institution>
+    <creator>ABA001</creator>
+    <size>999898</size>
+    <itemlist itemtotal="19">
+	    <item>\source_audio\sa_1234567890_0001.wav</item>
+		<item>\source_audio\sa_1234567890_0002.wav</item>
+		<item>\usercopy_audio\uca_1234567890_0001.mp3</item>
+		<item>\usercopy_audio\uca_1234567890_0002.mp3</item>
+		<item>\mastercopy\mc_1234567890_0001.jp2</item>
+		<item>\mastercopy\mc_1234567890_0002.jp2</item>
+		<item>\usercopy\uc_1234567890_0001.jp2</item>
+		<item>\usercopy\uc_1234567890_0002.jp2</item>
+        <item>\amdsec\amd_mets_1234567890_0001.xml</item>
+		<item>\amdsec\amd_mets_1234567890_0002.xml</item>
+		<item>\amdsec\amd_mets_audio_1234567890_0001.xml</item>
+		<item>\amdsec\amd_mets_audio_1234567890_0002.xml</item>
+		<item>\alto\alto_1234567890_0001.xml</item>
+		<item>\alto\alto_1234567890_0002.xml</item>
+        <item>\txt\txt_1234567890_0001.txt</item>
+		<item>\txt\txt_1234567890_0002.txt</item>
+		<item>\main_mets_1234567890.xml</item>
+        <item>\info_1234567890.xml</item>
+		<item>\md5_1234567890.md5</item>
+    </itemlist>
+    <checksum checksum="6746497c847972ed989a3a07dd87dbf0" type="md5">md5_1234567890.md5</checksum>
+</info>
