@@ -51,69 +51,67 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 import java.util.Objects;
+
 import org.apache.commons.io.IOUtils;
-
-
 
 
 public class SolrAccessImplNewIndex implements SolrAccess {
 
     public static final Logger LOGGER = Logger.getLogger(SolrAccessImplNewIndex.class.getName());
-    
-    private SolrUtils utils = new SolrUtils( KConfiguration.getInstance().getSolrSearchHost(), SolrAccessImplNewIndex.this);
+
+    private SolrUtils utils = new SolrUtils(KConfiguration.getInstance().getSolrSearchHost(), SolrAccessImplNewIndex.this);
 
     @Inject
     @Named("solr-client")
     Provider<CloseableHttpClient> provider;
 
     @Override
-	public List<String> getExistingPids(List<String> pids) throws IOException {
-    	List<String> pp = pids.stream().map(p->{
-			String rp = "pid:\"" + p+"\"";
-			return rp;
-    	}).filter(Objects::nonNull).collect(Collectors.toList());
-    	if (!pp.isEmpty()) {
-    		String collect = pp.stream().collect(Collectors.joining(" OR "));
-    		String query = "q=(" + URLEncoder.encode(collect,"UTF-8")+")&fl=pid";
-        	Document document = utils.requestWithSelectReturningXml(query, null);
-        	List<Element> docs = XMLUtils.getElementsRecursive(document.getDocumentElement(), new XMLUtils.ElementsFilter() {
-				@Override
-				public boolean acceptElement(Element element) {
-					if (element.getNodeName().equals("doc")) {
-            			return true;
-            		}
-					return false;
-				}
-			});
+    public List<String> getExistingPids(List<String> pids) throws IOException {
+        List<String> pp = pids.stream().map(p -> {
+            String rp = "pid:\"" + p + "\"";
+            return rp;
+        }).filter(Objects::nonNull).collect(Collectors.toList());
+        if (!pp.isEmpty()) {
+            String collect = pp.stream().collect(Collectors.joining(" OR "));
+            String query = "q=(" + URLEncoder.encode(collect, "UTF-8") + ")&fl=pid";
+            Document document = utils.requestWithSelectReturningXml(query, null);
+            List<Element> docs = XMLUtils.getElementsRecursive(document.getDocumentElement(), new XMLUtils.ElementsFilter() {
+                @Override
+                public boolean acceptElement(Element element) {
+                    if (element.getNodeName().equals("doc")) {
+                        return true;
+                    }
+                    return false;
+                }
+            });
 
-            
-            List<String> existingPids = docs.stream().map(e-> {
-            	Element strElm = XMLUtils.findElement(e, "str");
-            	return strElm != null ? strElm.getTextContent() : null;
+
+            List<String> existingPids = docs.stream().map(e -> {
+                Element strElm = XMLUtils.findElement(e, "str");
+                return strElm != null ? strElm.getTextContent() : null;
             }).filter(Objects::nonNull).collect(Collectors.toList());
-            
+
             return existingPids;
-    	}
-    	return null;
-	}
+        }
+        return null;
+    }
 
 
-	@Override
-	public boolean documentExist(String pid) throws IOException {
-    	String query = "q=" + URLEncoder.encode("pid:" + pid.replace(":", "\\:"), "UTF-8")+"&fl=pid";
+    @Override
+    public boolean documentExist(String pid) throws IOException {
+        String query = "q=" + URLEncoder.encode("pid:" + pid.replace(":", "\\:"), "UTF-8") + "&fl=pid";
         Document document = utils.requestWithSelectReturningXml(query, null);
         Element foundElement = XMLUtils.findElement(document.getDocumentElement(), "result");
         if (foundElement != null) {
-        	String numFound = foundElement.getAttribute("numFound");
-        	int parsed = Integer.parseInt(numFound);
-        	return parsed > 0;
+            String numFound = foundElement.getAttribute("numFound");
+            int parsed = Integer.parseInt(numFound);
+            return parsed > 0;
         }
-		return false;
-	}
+        return false;
+    }
 
 
-
-	@Override
+    @Override
     public Document getSolrDataByPid(String pid) throws IOException {
         //TODO: allow special object pids?
         //TODO: allow datastreams pids?
@@ -121,16 +119,15 @@ public class SolrAccessImplNewIndex implements SolrAccess {
         return utils.requestWithSelectReturningXml(query, null);
     }
 
-	
 
     @Override
-	public Document getSolrDataByPid(String pid, String fl) throws IOException {
-        String query = "q=" + URLEncoder.encode("pid:" + pid.replace(":", "\\:"), "UTF-8")+"&fl="+fl;
-        return utils.requestWithSelectReturningXml(query,null);
-	}
+    public Document getSolrDataByPid(String pid, String fl) throws IOException {
+        String query = "q=" + URLEncoder.encode("pid:" + pid.replace(":", "\\:"), "UTF-8") + "&fl=" + fl;
+        return utils.requestWithSelectReturningXml(query, null);
+    }
 
 
-	public SolrUtils getUtils() {
+    public SolrUtils getUtils() {
         return utils;
     }
 
@@ -148,25 +145,25 @@ public class SolrAccessImplNewIndex implements SolrAccess {
     public ObjectPidsPath[] getPidPaths(Document solrDataDoc) throws IOException {
         try {
             List<String> disected = cz.incad.kramerius.utils.solr.SolrUtils.disectPidPaths(solrDataDoc);
-            List<ObjectPidsPath> collected = disected.stream().map(p-> {
+            List<ObjectPidsPath> collected = disected.stream().map(p -> {
                 return new ObjectPidsPath(p.split("/"));
             }).collect(Collectors.toList());
-            
+
             return collected.toArray(new ObjectPidsPath[collected.size()]);
         } catch (XPathExpressionException e) {
             throw new IOException(e);
         }
     }
-    
-    
+
+
     @Override
     public ObjectPidsPath[] getOwnPidPaths(Document solrDataDoc) throws IOException {
         try {
             List<String> disected = cz.incad.kramerius.utils.solr.SolrUtils.disectOwnPidPaths(solrDataDoc);
-            List<ObjectPidsPath> collected = disected.stream().map(p-> {
+            List<ObjectPidsPath> collected = disected.stream().map(p -> {
                 return new ObjectPidsPath(p.split("/"));
             }).collect(Collectors.toList());
-            
+
             return collected.toArray(new ObjectPidsPath[collected.size()]);
         } catch (XPathExpressionException e) {
             throw new IOException(e);
@@ -178,7 +175,7 @@ public class SolrAccessImplNewIndex implements SolrAccess {
         //TODO: allow special object pids?
         //TODO: allow datastream pids
         if (pid.equals(SpecialObjects.REPOSITORY.getPid())) {
-            return new ObjectPidsPath[] {ObjectPidsPath.REPOSITORY_PATH};
+            return new ObjectPidsPath[]{ObjectPidsPath.REPOSITORY_PATH};
         }
         try {
             List<ObjectPidsPath> paths = new ArrayList<>();
@@ -193,7 +190,7 @@ public class SolrAccessImplNewIndex implements SolrAccess {
             }
             return paths.toArray(new ObjectPidsPath[0]);
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE,e.getMessage(),e);
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
             throw new IOException(e);
         }
     }
@@ -304,11 +301,11 @@ public class SolrAccessImplNewIndex implements SolrAccess {
 
     @Override
     public Document requestWithSelectReturningXml(String query, ApiCallEvent event) throws IOException {
-        return utils.requestWithSelectReturningXml(query,event);
+        return utils.requestWithSelectReturningXml(query, event);
     }
 
     @Override
-    public JSONObject requestWithSelectReturningJson(String query,ApiCallEvent event) throws IOException {
+    public JSONObject requestWithSelectReturningJson(String query, ApiCallEvent event) throws IOException {
         return utils.requestWithSelectReturningJson(query, event);
     }
 
@@ -320,17 +317,86 @@ public class SolrAccessImplNewIndex implements SolrAccess {
 
     @Override
     public String requestWithSelectReturningString(String query, String type, ApiCallEvent event) throws IOException {
-        return cz.incad.kramerius.utils.solr.SolrUtils.requestWithSelectReturningString(this.provider.get(),KConfiguration.getInstance().getSolrSearchHost(), query, type, event);
+        return cz.incad.kramerius.utils.solr.SolrUtils.requestWithSelectReturningString(this.provider.get(), KConfiguration.getInstance().getSolrSearchHost(), query, type, event);
     }
 
     @Override
     public InputStream requestWithTerms(String query, String type) throws IOException {
-        return cz.incad.kramerius.utils.solr.SolrUtils.requestWithTermsReturningStream(this.provider.get(),KConfiguration.getInstance().getSolrSearchHost(),query, type);
+        return cz.incad.kramerius.utils.solr.SolrUtils.requestWithTermsReturningStream(this.provider.get(), KConfiguration.getInstance().getSolrSearchHost(), query, type);
     }
 
     @Override
     public Document getSolrDataByParentPid(String parentPid, String offset) throws IOException {
         throw new UnsupportedOperationException("not implemented");
+    }
+
+
+    @Override
+    public Map<String, Document> getSolrDataByPids(List<String> pids) throws IOException {
+        Map<String, Document> documentsByPid = new java.util.LinkedHashMap<>();
+        if (pids == null || pids.isEmpty()) {
+            return documentsByPid;
+        }
+        // Sestavení jednoho dotazu pro všechny PID.
+        String solrQuery = pids.stream()
+                .map(pid -> "pid:\"" + pid + "\"")
+                .collect(Collectors.joining(" OR "));
+
+        String query = "q=" + URLEncoder.encode(solrQuery, "UTF-8") + "&start=0&rows=" + pids.size();
+        // Jediný HTTP požadavek do Solru.
+        Document response = utils.requestWithSelectReturningXml(query, null);
+        // Získání jednotlivých dokumentů z odpovědi.
+        List<Element> solrDocs = XMLUtils.getElementsRecursive(
+                response.getDocumentElement(),
+                new XMLUtils.ElementsFilter() {
+                    @Override
+                    public boolean acceptElement(Element element) {
+                        return element.getNodeName().equals("doc");
+                    }
+                }
+        );
+        for (Element solrDoc : solrDocs) {
+            // PID hledáme přímo mezi potomky daného doc.
+            String pid = null;
+            org.w3c.dom.NodeList children = solrDoc.getChildNodes();
+            for (int i = 0; i < children.getLength(); i++) {
+                org.w3c.dom.Node child = children.item(i);
+                if (child instanceof Element) {
+                    Element element = (Element) child;
+                    if ("str".equals(element.getNodeName()) && "pid".equals(element.getAttribute("name"))) {
+                        pid = element.getTextContent();
+                        break;
+                    }
+                }
+            }
+            if (pid == null) {
+                continue;
+            }
+            // Vytvoříme samostatný XML dokument se stejnou
+            // obálkou, jakou očekávají stávající metody SolrAccess.
+            try {
+                Document singleDocument =
+                        javax.xml.parsers.DocumentBuilderFactory
+                                .newInstance()
+                                .newDocumentBuilder()
+                                .newDocument();
+                Element responseElement = singleDocument.createElement("response");
+                Element resultElement = singleDocument.createElement("result");
+                resultElement.setAttribute("name", "response");
+                Element importedDoc = (Element) singleDocument.importNode(solrDoc, true);
+
+                resultElement.appendChild(importedDoc);
+                responseElement.appendChild(resultElement);
+                singleDocument.appendChild(responseElement);
+
+                documentsByPid.put(pid, singleDocument);
+
+            } catch (javax.xml.parsers.ParserConfigurationException e) {
+                throw new IOException("Cannot create XML document for PID: " + pid, e
+                );
+            }
+        }
+        return documentsByPid;
     }
 
     /**
@@ -342,7 +408,7 @@ public class SolrAccessImplNewIndex implements SolrAccess {
         //private final CloseableHttpClient client;
         private SolrAccessImplNewIndex solrAccessImplNewIndex;
 
-        public SolrUtils(String solrHost, SolrAccessImplNewIndex index ) {
+        public SolrUtils(String solrHost, SolrAccessImplNewIndex index) {
             this.solrAccessImplNewIndex = index;
             this.solrHost = solrHost;
         }
@@ -367,14 +433,14 @@ public class SolrAccessImplNewIndex implements SolrAccess {
          *              i.e. url encoded and without query param wt
          */
         JSONObject requestWithSelectReturningJson(String query, ApiCallEvent event) throws IOException {
-            String jsonStr = cz.incad.kramerius.utils.solr.SolrUtils.requestWithSelectReturningString(this.solrAccessImplNewIndex.provider.get(),this.solrHost,  query, "json", event);
+            String jsonStr = cz.incad.kramerius.utils.solr.SolrUtils.requestWithSelectReturningString(this.solrAccessImplNewIndex.provider.get(), this.solrHost, query, "json", event);
             JSONObject jsonObject = new JSONObject(jsonStr);
             return jsonObject;
         }
 
         Document requestWithSelectReturningXml(String query, ApiCallEvent event) throws IOException {
             try {
-                InputStream in = cz.incad.kramerius.utils.solr.SolrUtils.requestWithSelectReturningStream(this.solrAccessImplNewIndex.provider.get(),this.solrHost,query, "xml", event);
+                InputStream in = cz.incad.kramerius.utils.solr.SolrUtils.requestWithSelectReturningStream(this.solrAccessImplNewIndex.provider.get(), this.solrHost, query, "xml", event);
                 return XMLUtils.parseDocument(in);
             } catch (ParserConfigurationException e) {
                 throw new IOException(e);
@@ -410,7 +476,7 @@ public class SolrAccessImplNewIndex implements SolrAccess {
                     if (entity != null) {
                         InputStream stream = readContentAndProvideThroughBufferedStream(entity);
                         String strEntity = IOUtils.toString(stream, "UTF-8");
-                        LOGGER.log(Level.SEVERE,  String.format("Error entity %s", strEntity));
+                        LOGGER.log(Level.SEVERE, String.format("Error entity %s", strEntity));
                     }
                     throw new HttpResponseException(response.getCode(), response.getReasonPhrase());
                 }
