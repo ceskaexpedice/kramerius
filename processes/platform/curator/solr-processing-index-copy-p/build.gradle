@@ -3,12 +3,12 @@ plugins {
     id 'org.ceskaexpedice.processplatform.process' version '1.0.6'
 }
 
-description "Copy the processing Solr index"
+description "Copy the processing Solr index to a destination URL"
 
 processPlugin {
     spiImplementation = 'org.kramerius.plugin.SolrProcessingIndexCopySPI'
     profiles = [
-            [profileId: "solr-processing-index-copy", description: "Copy the processing index", jvmArgs: ["-Xms512m", "-Xmx4g"]]
+            [profileId: "solr-processing-index-copy", description: "Copy the processing Solr index to a destination URL", jvmArgs: ["-Xms512m", "-Xmx4g"]]
     ]
     excludeDependencies = ['com.sun.jersey', 'javax.ws.rs']
 }

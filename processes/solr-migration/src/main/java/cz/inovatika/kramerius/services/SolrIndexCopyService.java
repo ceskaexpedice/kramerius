@@ -181,13 +181,13 @@ public final class SolrIndexCopyService {
             int start = 0;
             int verified = 0;
             while (true) {
-                String sourceQuery = "?q=*:*&" + (filterQuery.isBlank() ? "" : "fq=" + encode(filterQuery) + "&")
+                String sourceQuery = "q=*:*&" + (filterQuery.isBlank() ? "" : "fq=" + encode(filterQuery) + "&")
                         + "fl=" + encode(idField) + "&sort=" + encode(idField + " asc")
                         + "&rows=" + batchSize + "&start=" + start + "&wt=xml";
                 List<String> sourceIds = readIds(client, sourceUrl, sourceQuery, idField);
                 if (sourceIds.isEmpty()) break;
 
-                String destinationQuery = "?q=" + encode(idField + ":(" + sourceIds.stream()
+                String destinationQuery = "q=" + encode(idField + ":(" + sourceIds.stream()
                         .map(SolrIndexCopyService::quoteSolrValue)
                         .reduce((left, right) -> left + " OR " + right).orElse("") + ")")
                         + "&fl=" + encode(idField) + "&rows=" + sourceIds.size() + "&wt=xml";
@@ -209,7 +209,7 @@ public final class SolrIndexCopyService {
 
     private static List<String> readIds(CloseableHttpClient client, String solrUrl, String query, String idField) {
         String endpoint = solrUrl.endsWith("/") ? solrUrl + "select" : solrUrl + "/select";
-        Element response = HTTPSolrUtils.executeQueryApache(client, null, endpoint, query);
+        Element response = HTTPSolrUtils.executeQueryApachePost(client, null, endpoint, query);
         Element result = XMLUtils.findElement(response, "result");
         List<String> ids = new ArrayList<>();
         for (Element doc : XMLUtils.getElements(result)) {

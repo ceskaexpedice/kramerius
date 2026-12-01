@@ -16,6 +16,7 @@ import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
 import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.HttpHeaders;
 import org.apache.hc.core5.http.HttpStatus;
+import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 //import org.jetbrains.annotations.NotNull;
 import org.w3c.dom.Document;
@@ -221,6 +222,27 @@ public class HTTPSolrUtils {
         }
     }
 
+    /** Executes a Solr query using POST so large queries do not exceed URL limits. */
+    public static Element executeQueryApachePost(CloseableHttpClient apacheClient, ApacheHTTPRequestEnricher enricher, String url, String formQuery) {
+        LOGGER.fine(String.format("Executing POST url,query: %s, %s", url, formQuery));
+        try {
+            String response = executeSolrPostApache(apacheClient, url, formQuery, enricher);
+            try {
+                return getElement(response);
+            } catch (SAXException e) {
+                LOGGER.log(Level.SEVERE, String.format(
+                        "Could not parse Solr POST response as XML. URL: %s; response start (max 500 chars): %s",
+                        url, responseStart(response)), e);
+                throw e;
+            }
+        } catch (ParserConfigurationException | SAXException | IOException e) {
+            if (!(e instanceof SAXException)) {
+                LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            }
+            throw new RuntimeException(e);
+        }
+    }
+
     private static String responseStart(String response) {
         if (response == null) {
             return "<null>";
@@ -276,10 +298,34 @@ public class HTTPSolrUtils {
         try(CloseableHttpResponse response = client.execute(get)) {
             InputStream is = response.getEntity().getContent();
             String content = org.apache.commons.io.IOUtils.toString(is, "UTF-8");
+            ensureSuccessfulResponse(response.getCode(), content, u);
             return content;
         } catch (IOException ex) {
             LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
             throw new RuntimeException(ex);
+        }
+    }
+
+    private static String executeSolrPostApache(CloseableHttpClient client, String url, String formQuery, ApacheHTTPRequestEnricher enricher) throws IOException {
+        String u = url;
+        HttpPost post = new HttpPost(u);
+        post.setHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_XML);
+        post.setEntity(new StringEntity(formQuery, ContentType.APPLICATION_FORM_URLENCODED.withCharset(StandardCharsets.UTF_8)));
+        if (enricher != null) {
+            enricher.enrich(post);
+        }
+        try (CloseableHttpResponse response = client.execute(post)) {
+            HttpEntity entity = response.getEntity();
+            String content = entity == null ? "" : org.apache.commons.io.IOUtils.toString(entity.getContent(), StandardCharsets.UTF_8);
+            ensureSuccessfulResponse(response.getCode(), content, u);
+            return content;
+        }
+    }
+
+    private static void ensureSuccessfulResponse(int statusCode, String body, String url) throws IOException {
+        if (statusCode < HttpStatus.SC_OK || statusCode >= HttpStatus.SC_MULTIPLE_CHOICES) {
+            throw new IOException("Solr request failed with HTTP " + statusCode + " for " + url
+                    + "; response start (max 500 chars): " + responseStart(body));
         }
     }
 

@@ -84,6 +84,7 @@ public class CollectionsResource extends AdminApiResource {
 
     // Stream name 
     private static final String COLLECTION_CLIPS = "COLLECTION_CLIPS";
+    private static final String COLLECTION_PRIVATE_NOTES = "COLLECTION_PRIVATE_NOTES";
     private static final String CONTAINS_LICENSE_RELATION = "containsLicense";
     private static final List<String> CONTAINS_LICENSE_RELATIONS = Arrays.asList(
             "containsLicense",
@@ -160,6 +161,9 @@ public class CollectionsResource extends AdminApiResource {
             collection.pid = "uuid:" + UUID.randomUUID().toString();
             Document foxml = foxmlBuilder.buildFoxml(collection, null);
             akubraRepository.ingest(Dom4jUtils.foxmlDocToDigitalObject(foxml, akubraRepository));
+            if (collection.privateNotes != null) {
+                savePrivateNotes(collection.pid, collection.privateNotes);
+            }
             //schedule reindexation - new collection (only object)
             // schedule
 
@@ -209,6 +213,9 @@ public class CollectionsResource extends AdminApiResource {
 
             checkObjectExists(pid);
             Collection collection = fetchCollectionFromRepository(pid, true, true);
+            if (permitCollectionEdit(this.rightsResolver, user1, pid)) {
+                loadPrivateNotes(pid, collection);
+            }
             return Response.ok(collection.toJson()).build();
         } catch (WebApplicationException e) {
             throw e;
@@ -291,6 +298,8 @@ public class CollectionsResource extends AdminApiResource {
                 try {
                     Collection collection = fetchCollectionFromRepository(pid.source(), false, false);
                     collections.put(collection.toJson());
+                } catch (IllegalStateException e) {
+                    LOGGER.log(Level.WARNING, "Skipping incomplete collection " + pid.source() + ": " + e.getMessage());
                 } catch (RepositoryException e) {
                     //ignoring broken collection and still returning other collections (instead of error response)
                     LOGGER.log(Level.SEVERE, e.getMessage(), e);
@@ -394,6 +403,7 @@ public class CollectionsResource extends AdminApiResource {
                 Collection current = null;
                 try {
                     current = fetchCollectionFromRepository(pid, true, false);
+                    loadPrivateNotes(pid, current);
                 } catch (IOException | SolrServerException e) {
                     throw new RuntimeException(e);
                 }
@@ -419,14 +429,19 @@ public class CollectionsResource extends AdminApiResource {
                     //schedule reindexation - (only collection object)
                     scheduleReindexationPar[0] = getScheduleReindexationPar(pid, user1.getLoginname(), "OBJECT", false, "sbírka " + pid);
                 }
+                if (!Objects.equals(current.privateNotes, updated.privateNotes)) {
+                    savePrivateNotes(pid, updated.privateNotes);
+                }
                 return null;
             });
             JSONObject result = new JSONObject();
 
-            JSONObject scheduled = APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar[0]);
+            JSONObject scheduled = scheduleReindexationPar[0] == null ? null
+                    : APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar[0]);
 
-            //result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS, scheduleReindexationPar[0]);
-            result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduled);
+            if (scheduled != null) {
+                result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduled);
+            }
 
             return Response.status(Status.OK).entity(result.toString()).build();
         } catch (WebApplicationException e) {
@@ -1424,7 +1439,11 @@ public class CollectionsResource extends AdminApiResource {
         }
 
         //data from MODS
-        Document mods = akubraRepository.getDatastreamContent(pid, KnownDatastreams.BIBLIO_MODS).asDom4j(false);
+        DatastreamContentWrapper modsContent = akubraRepository.getDatastreamContent(pid, KnownDatastreams.BIBLIO_MODS);
+        if (modsContent == null) {
+            throw new IllegalStateException("Collection " + pid + " has no BIBLIO_MODS datastream");
+        }
+        Document mods = modsContent.asDom4j(false);
         collection.nameUndefined = Dom4jUtils.stringOrNullFromFirstElementByXpath(mods.getRootElement(), "//mods/titleInfo[not(@lang)]/title");
 
         Iso639Converter converter = new Iso639Converter();
@@ -1550,6 +1569,30 @@ public class CollectionsResource extends AdminApiResource {
         } catch (JSONException e) {
             throw new BadRequestException("error parsing json: " + e);
         }
+    }
+
+    private void loadPrivateNotes(String pid, Collection collection) throws IOException {
+        collection.privateNotes = new ArrayList<>();
+        if (!akubraRepository.datastreamExists(pid, COLLECTION_PRIVATE_NOTES)) {
+            return;
+        }
+        try (InputStream stream = akubraRepository.getDatastreamContent(pid, COLLECTION_PRIVATE_NOTES).asInputStream()) {
+            JSONArray notes = new JSONArray(IOUtils.toString(stream, "UTF-8"));
+            for (int i = 0; i < notes.length(); i++) {
+                collection.privateNotes.add(Collection.PrivateNote.fromJson(notes.getJSONObject(i)));
+            }
+        } catch (JSONException e) {
+            throw new IOException("Could not read private notes for collection " + pid, e);
+        }
+    }
+
+    private void savePrivateNotes(String pid, List<Collection.PrivateNote> privateNotes) {
+        JSONArray notes = new JSONArray();
+        if (privateNotes != null) {
+            privateNotes.forEach(note -> notes.put(note.toJson()));
+        }
+        ByteArrayInputStream stream = new ByteArrayInputStream(notes.toString().getBytes(Charset.forName("UTF-8")));
+        akubraRepository.updateManagedDatastream(pid, COLLECTION_PRIVATE_NOTES, "application/json", stream);
     }
 
     public boolean permitCollectionEdit(RightsResolver rightsResolver, User user, String collectionPid) throws IOException {

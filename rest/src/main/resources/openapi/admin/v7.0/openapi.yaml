@@ -678,7 +678,7 @@ paths:
 
       summary: Získání plného popisu sbírky
       description: |
-        Získání plného popisu sbírky 
+        Získání plného popisu sbírky. Uživatel s oprávněním editovat sbírku obdrží také pole privateNotes.
 
       operationId: getCollection
       parameters:
@@ -695,7 +695,20 @@ paths:
           content:
             application/json:
               schema:
-                type: string
+                type: object
+                properties:
+                  privateNotes:
+                    type: array
+                    items:
+                      type: object
+                      required: [user, date, text]
+                      properties:
+                        user:
+                          type: string
+                        date:
+                          type: string
+                        text:
+                          type: string
               example: {
                   "thumbnail": "content",
                   "names": {
@@ -715,6 +728,13 @@ paths:
                   "contents": {
                       "cze": "<p>Dlouhy popis sbirky<\\/p>"
                   },
+                  "privateNotes": [
+                      {
+                          "user": "pavel",
+                          "date": "2026-12-01T10:15:00",
+                          "text": "Interní poznámka ke sbírce"
+                      }
+                  ],
                   "author": "Pavel Stastny",
                   "created": "2024-08-02T19:40:11.243",
                   "standalone": false,
@@ -770,12 +790,28 @@ paths:
           required: true
 
       requestBody:
-        description: JSON reprezentace sbírky
+        description: |
+          JSON reprezentace sbírky. Volitelné pole privateNotes obsahuje interní poznámky jako seznam objektů
+          {user, date, text}. Pokud pole při aktualizaci chybí, uložené poznámky zůstanou beze změny;
+          prázdný seznam je smaže.
         required: true
         content:
           application/json:
             schema:
-              type: string
+              type: object
+              properties:
+                privateNotes:
+                  type: array
+                  items:
+                    type: object
+                    required: [user, date, text]
+                    properties:
+                      user:
+                        type: string
+                      date:
+                        type: string
+                      text:
+                        type: string
             example: {
                   "names": {
                     "cze": "Cesky nazev",
@@ -800,6 +836,13 @@ paths:
                   "contents": {
                       "cze": "<p>Dlouhy popis sbirky<\\/p>"
                   },
+                  "privateNotes": [
+                      {
+                          "user": "pavel",
+                          "date": "2026-12-01T10:15:00",
+                          "text": "Interní poznámka ke sbírce"
+                      }
+                  ],
                   "standalone": true
                 }
 

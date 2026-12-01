@@ -439,9 +439,10 @@ public class ItemsResource extends AdminApiResource {
             });
 
             if (reindex) {
-                JSONObject scheduleReindexationPar = getScheduleReindexationPar(
-                        pid, user.getLoginname(), "OBJECT_AND_CHILDREN", false, pid);
+
+                JSONObject scheduleReindexationPar = getScheduleReindexationPar(pid, user.getLoginname(), "TREE_AND_FOSTER_TREES", true, pid);
                 APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar);
+
             }
             return Response.ok().build();
         } catch (WebApplicationException e) {

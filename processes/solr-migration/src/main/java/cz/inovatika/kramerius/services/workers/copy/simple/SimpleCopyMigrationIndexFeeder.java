@@ -153,15 +153,14 @@ public class SimpleCopyMigrationIndexFeeder extends CopyMigrationIndexFeeder<Wor
                         }
                     }
                 } catch (Exception e) {
-                    LOGGER.log(Level.SEVERE, "Informing about exception");
-                    finisher.exceptionDuringCrawl(e);
-                    LOGGER.log(Level.SEVERE, e.getMessage(), e);
+                    LOGGER.log(Level.SEVERE, "Copy batch failed; aborting migration", e);
+                    throw new RuntimeException("Copy batch failed; aborting migration", e);
                 }
             }
         } catch (Exception ex) {
-            LOGGER.log(Level.SEVERE, "Informing about exception");
             finisher.exceptionDuringCrawl(ex);
-            LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
+            LOGGER.log(Level.SEVERE, "Copy feeder failed; aborting migration", ex);
+            throw new RuntimeException("Copy feeder failed; aborting migration", ex);
         }
     }
 }

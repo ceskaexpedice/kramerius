@@ -3,12 +3,12 @@ plugins {
     id 'org.ceskaexpedice.processplatform.process' version '1.0.6'
 }
 
-description "Copy the search Solr index"
+description "Copy the search Solr index to a destination URL"
 
 processPlugin {
     spiImplementation = 'org.kramerius.plugin.SolrSearchIndexCopySPI'
     profiles = [
-            [profileId: "solr-search-index-copy", description: "Copy the search index", jvmArgs: ["-Xms512m", "-Xmx4g"]]
+            [profileId: "solr-search-index-copy", description: "Copy the search Solr index to a destination URL", jvmArgs: ["-Xms512m", "-Xmx4g"]]
     ]
     excludeDependencies = ['com.sun.jersey', 'javax.ws.rs']
 }

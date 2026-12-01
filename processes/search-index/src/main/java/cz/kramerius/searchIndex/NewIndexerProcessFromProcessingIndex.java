@@ -32,6 +32,7 @@ import java.util.stream.Collectors;
 public final class NewIndexerProcessFromProcessingIndex {
     private static final Logger LOGGER = Logger.getLogger(NewIndexerProcessFromProcessingIndex.class.getName());
     private static final String TOP_MODELS_CONFIG_KEY = "search.index.topModels";
+    private static final String FEDORA_TOP_MODELS_CONFIG_KEY = "fedora.topLevelModels";
     private static final int DEFAULT_BATCH_SIZE = 1000;
     private static final int MAX_BATCH_SIZE = 10000;
 
@@ -111,7 +112,12 @@ public final class NewIndexerProcessFromProcessingIndex {
         String source = requestedTopModels != null && !requestedTopModels.trim().isEmpty()
                 ? requestedTopModels : configuredTopModels;
         if (source == null || source.trim().isEmpty()) {
-            throw new IllegalArgumentException("topModels is required as a process parameter or " + TOP_MODELS_CONFIG_KEY + " configuration value");
+            String[] fedoraTopModels = KConfiguration.getInstance().getPropertyList(FEDORA_TOP_MODELS_CONFIG_KEY);
+            source = fedoraTopModels == null ? "" : String.join(",", fedoraTopModels);
+        }
+        if (source == null || source.trim().isEmpty()) {
+            throw new IllegalArgumentException("topModels is required as a process parameter or "
+                    + TOP_MODELS_CONFIG_KEY + " or " + FEDORA_TOP_MODELS_CONFIG_KEY + " configuration value");
         }
 
         Set<String> models = Arrays.stream(source.split(","))
