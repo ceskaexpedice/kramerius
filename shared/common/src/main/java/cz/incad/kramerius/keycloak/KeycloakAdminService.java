@@ -23,6 +23,10 @@ public interface KeycloakAdminService {
 
     EventRepresentation getLastUserEvent(String userId);
 
+    UserRepresentation getUser(String userId);
+
+    List<KeycloakInactiveUser> inactiveUsers(long inactiveSince, int first, int max);
+
     void deleteUser(String userId);
 
     List<String> userRoles(String userId);

@@ -202,6 +202,35 @@ public class FolderDatabase {
         }
     }
 
+    public int detachUser(String userId, String placeholderUserId) {
+        String reassign = "UPDATE folder_user SET user_id = ? WHERE user_id = ? AND user_role = 'owner' "
+                + "AND NOT EXISTS (SELECT 1 FROM folder_user other "
+                + "WHERE other.folder_uuid = folder_user.folder_uuid AND other.user_id = ?)";
+        String unlinkRest = "DELETE FROM folder_user WHERE user_id = ?";
+        try (Connection conn = this.provider.get()) {
+            boolean autoCommit = conn.getAutoCommit();
+            conn.setAutoCommit(false);
+            try (PreparedStatement update = conn.prepareStatement(reassign);
+                 PreparedStatement delete = conn.prepareStatement(unlinkRest)) {
+                update.setString(1, placeholderUserId);
+                update.setString(2, userId);
+                update.setString(3, placeholderUserId);
+                int reassigned = update.executeUpdate();
+                delete.setString(1, userId);
+                delete.executeUpdate();
+                conn.commit();
+                return reassigned;
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(autoCommit);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public static final class Folder {
         public String uuid;
         public String name;

@@ -3234,6 +3234,17 @@ paths:
             minimum: 1
             maximum: 10080
             example: 5
+        - name: inactiveSince
+          in: query
+          description: >
+            Vrátí uživatele bez úspěšné události `LOGIN` od zadaného data (a založené před ním), pro hledání neaktivních účtů.
+            Odpověď obsahuje `lastLogin` (ms, nebo `null`, když Keycloak žádné přihlášení nemá).
+            Nesmí se kombinovat s jinými filtry. Vrací 409, když Keycloak neukládá události LOGIN nebo je nedrží tak dlouho
+            (Realm settings → Events → Expiration). Vyžaduje roli servisního účtu `view-events`.
+          schema:
+            type: string
+            format: date
+            example: "2025-12-01"
         - name: exact
           in: query
           description: Přesná shoda u uživatelského jména, jmen, e-mailu a hodnot atributů. Bez něj se hledá podřetězec.
@@ -3295,18 +3306,55 @@ paths:
                         lastLogin:
                           type: integer
                           format: int64
-                          description: Čas poslední události LOGIN v epoch milisekundách; vrací se při použití lastLoginWithinMinutes.
+                          nullable: true
+                          description: Čas poslední události LOGIN v epoch milisekundách; vrací se při použití lastLoginWithinMinutes nebo inactiveSince (u inactiveSince `null`, když Keycloak žádné přihlášení nemá).
                         loginCount:
                           type: integer
                           format: int64
                           description: Počet událostí LOGIN uživatele v daném okně; vrací se při použití lastLoginWithinMinutes.
               example: {"first":0,"max":20,"hasMore":false,"users":[{"id":"0ff993c7-98c7-41fb-9627-3519127ba360","username":"jan.novak","firstName":"Jan","lastName":"Novák","email":"jan.novak@example.cz","enabled":true,"createdTimestamp":1730620000000,"lastLogin":1730620000000,"loginCount":1}]}
         '400':
-          description: Neplatné `first`/`max`, chybné `attr`, neplatný časový interval nebo kombinace `lastLoginWithinMinutes` s jiným filtrem.
+          description: Neplatné `first`/`max`, chybné `attr`, neplatný časový interval, neplatné nebo budoucí `inactiveSince` nebo kombinace `lastLoginWithinMinutes`/`inactiveSince` s jiným filtrem.
         '403':
           description: Uživatel nemá oprávnění k požadované akci
+        '409':
+          description: Keycloak neukládá události LOGIN dost dlouho zpět pro zadané `inactiveSince`.
         '502':
           description: Keycloak odmítl servisní účet jádra nebo vrátil chybu.
+
+  /keycloak/users/delete:
+    post:
+      tags:
+        - Keycloak
+      summary: Hromadné smazání uživatelů v Keycloaku
+      operationId: keycloakDeleteUsers
+      description: >
+        Smaže uživatele podle Keycloak ID (nejvýše 500). Každé ID má vlastní výsledek, chyba u jednoho nezastaví ostatní.
+        Seznamy smazaných uživatelů zůstávají (viz `DELETE /keycloak/users/{id}`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  maxItems: 500
+                  items:
+                    type: string
+            example: {"ids":["0ff993c7-98c7-41fb-9627-3519127ba360"]}
+      responses:
+        '200':
+          description: Výsledek pro každé ID. `status` je `deleted`, `deleted_folders_not_detached`, `not_found` nebo `error`.
+          content:
+            application/json:
+              example: {"requested":2,"deleted":1,"results":[{"id":"0ff993c7-98c7-41fb-9627-3519127ba360","username":"jan.novak","status":"deleted","foldersReassigned":0},{"id":"9c1d2e3f-0000-4000-8000-000000000000","status":"not_found","message":"Keycloak status 404"}]}
+        '400':
+          description: Chybí `ids` nebo jich je víc než 500.
+        '403':
+          description: Uživatel nemá oprávnění k požadované akci
 
   /keycloak/users/{id}:
     get:
@@ -3409,7 +3457,9 @@ paths:
         - Keycloak
       summary: Smazání uživatele v Keycloaku
       operationId: keycloakDeleteUser
-      description: Smaže uživatele v Keycloaku podle jeho Keycloak ID.
+      description: >
+        Smaže uživatele v Keycloaku podle jeho Keycloak ID. Jeho seznamy (folders) zůstávají: vlastněné se převedou
+        na zástupného uživatele (`folders.deletedUserPlaceholder`), sledované se odpojí.
       parameters:
         - name: id
           in: path
@@ -3419,8 +3469,11 @@ paths:
             type: string
             example: 0ff993c7-98c7-41fb-9627-3519127ba360
       responses:
-        '204':
-          description: Uživatel byl smazán.
+        '200':
+          description: Uživatel byl smazán. `status` je `deleted`, nebo `deleted_folders_not_detached`, když se nepodařilo odpojit seznamy.
+          content:
+            application/json:
+              example: {"id":"0ff993c7-98c7-41fb-9627-3519127ba360","username":"jan.novak","status":"deleted","foldersReassigned":2}
         '403':
           description: Uživatel nemá oprávnění k požadované akci
         '404':

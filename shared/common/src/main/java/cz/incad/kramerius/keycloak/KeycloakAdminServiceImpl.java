@@ -15,6 +15,8 @@ import java.util.function.BiFunction;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
+import java.util.Set;
 
 import javax.ws.rs.WebApplicationException;
 import javax.ws.rs.core.Response;
@@ -30,6 +32,7 @@ import org.keycloak.representations.idm.EventRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.representations.idm.FederatedIdentityRepresentation;
+import org.keycloak.representations.idm.RealmEventsConfigRepresentation;
 
 import com.google.inject.Singleton;
 
@@ -41,6 +44,7 @@ public class KeycloakAdminServiceImpl implements KeycloakAdminService {
 
     private static final int IDP_PAGE = 100;
     private static final int EVENTS_PAGE_SIZE = 100;
+    private static final int USERS_PAGE_SIZE = 100;
     private static final DateTimeFormatter EVENT_DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE;
     private static final String DEFAULT_USER_DETAILS_EVENT_TYPES = "LOGIN";
 
@@ -189,6 +193,103 @@ public class KeycloakAdminServiceImpl implements KeycloakAdminService {
             }
             return latest;
         });
+    }
+
+    @Override
+    public UserRepresentation getUser(String userId) {
+        return withRealm(realm -> realm.users().get(userId).toRepresentation());
+    }
+
+    @Override
+    public List<KeycloakInactiveUser> inactiveUsers(long inactiveSince, int first, int max) {
+        long now = System.currentTimeMillis();
+        if (inactiveSince >= now) {
+            throw new IllegalArgumentException("inactiveSince must be in the past");
+        }
+        return withKeycloak((keycloak, realmName) ->{
+            RealmResource realm = keycloak.realm(realmName);
+            checkLoginEventsCover(realm.getRealmEventsConfig(), inactiveSince, now);
+
+            KeycloakUserEventsQuery eventsQuery = keycloak.proxy(KeycloakUserEventsQuery.class,
+                    URI.create(adminServerUrl() + "/admin/realms/" + realmName + "/events"));
+
+            String dateFrom = Instant.ofEpochMilli(inactiveSince).atZone(ZoneOffset.UTC).toLocalDate()
+                    .minusDays(1).format(EVENT_DATE_FORMAT);
+            Set<String> activeUserIds = new HashSet<>();
+            for (int offset = 0; ; offset += EVENTS_PAGE_SIZE) {
+                List<EventRepresentation> events = eventsQuery.search(Collections.singletonList("LOGIN"),
+                        null, dateFrom, null, offset, EVENTS_PAGE_SIZE);
+
+                for (EventRepresentation event : events) {
+                    if (event.getUserId() != null && event.getTime() >= inactiveSince) {
+                        activeUserIds.add(event.getUserId());
+                    }
+                }
+                if (events.size() < EVENTS_PAGE_SIZE) {
+                    break;
+                }
+            }
+
+            List<KeycloakInactiveUser> result = new ArrayList<>();
+            int skipped = 0;
+            for (int offset = 0; result.size() < max; offset += USERS_PAGE_SIZE) {
+                List<UserRepresentation> users = realm.users().list(offset, USERS_PAGE_SIZE);
+                for (UserRepresentation user : users) {
+                    if (!isInactiveCandidate(user, activeUserIds, inactiveSince)) {
+                        continue;
+                    }
+                    if (skipped < first) {
+                        skipped++;
+                        continue;
+                    }
+                    result.add(new KeycloakInactiveUser(user, lastLoginTime(eventsQuery, user.getId())));
+                    if (result.size() >= max) {
+                        break;
+                    }
+                }
+                if (users.size() < USERS_PAGE_SIZE) {
+                    break;
+                }
+            }
+            return result;
+        });
+
+    }
+
+    static boolean isInactiveCandidate(UserRepresentation user, Set<String> activeUserIds, long inactiveSince) {
+        if (user.getId() == null || activeUserIds.contains(user.getId())) {
+            return false;
+        }
+
+        if (user.getServiceAccountClientId() != null
+        || (user.getUsername() != null && user.getUsername().startsWith("service-account-"))) {
+            return false;
+        }
+
+        return user.getCreatedTimestamp() == null || user.getCreatedTimestamp() < inactiveSince;
+    }
+
+    private static Long lastLoginTime(KeycloakUserEventsQuery eventsQuery, String userId) {
+        List<EventRepresentation> latest = eventsQuery.search(Collections.singletonList("LOGIN"), userId, null, null, 0, 1);
+        return latest.isEmpty() ? null : latest.get(0).getTime();
+    }
+
+    static void checkLoginEventsCover(RealmEventsConfigRepresentation realm, long inactiveSince, long now) {
+        if (!Boolean.TRUE.equals((realm.isEventsEnabled()))) {
+            throw new IllegalStateException("Keycloak realm does not store user events (Realm settings > Events > User events settings)");
+        }
+
+        List<String> enabledTypes = realm.getEnabledEventTypes();
+        if (enabledTypes != null && !enabledTypes.isEmpty() && !enabledTypes.contains("LOGIN")) {
+            throw new IllegalStateException("Keycloak realm does not store LOGIN events");
+        }
+
+        Long expirationSeconds = realm.getEventsExpiration();
+        if (expirationSeconds != null && expirationSeconds > 0
+                && inactiveSince < now - expirationSeconds * 1000L) {
+            throw new IllegalStateException("Keycloak keeps user events only " + (expirationSeconds / 86400)
+                    + " days, choose a later date");
+        }
     }
 
     @Override

@@ -9,6 +9,10 @@ import java.util.logging.Logger;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeParseException;
+import java.util.logging.Level;
 
 import javax.ws.rs.DefaultValue;
 
@@ -64,6 +68,10 @@ import cz.incad.kramerius.security.utils.UserUtils;
 import cz.incad.kramerius.rest.apiNew.client.v70.ClientUserResource;
 import cz.incad.kramerius.keycloak.KeycloakUserFilter;
 
+import cz.incad.kramerius.keycloak.KeycloakInactiveUser;
+import cz.incad.kramerius.utils.conf.KConfiguration;
+import cz.inovatika.folders.db.FolderDatabase;
+
 @Path("/admin/v7.0/keycloak")
 public class KeycloakAdminResource {
 
@@ -71,6 +79,8 @@ public class KeycloakAdminResource {
 
     private static final List<String> PROTECTED_ROLES = Arrays.asList("offline_access", "uma_authorization");
     private static final String PROTECTED_ROLE_PREFIX = "default-roles-";
+    private static final int MAX_BULK_DELETE = 500;
+    private static final String DEFAULT_DELETED_USER_PLACEHOLDER = "[deleted-user]";
 
     @Inject
     KeycloakAdminService keycloakAdminService;
@@ -98,6 +108,9 @@ public class KeycloakAdminResource {
 
     @Inject
     ExclusiveLockMaps exclusiveMaps;
+
+    @Inject
+    FolderDatabase folderDatabase;
 
     // ------------- roles -------------
 
@@ -255,11 +268,48 @@ public class KeycloakAdminResource {
     public Response deleteUser(@PathParam("id") String id) {
         checkPermission();
         try {
-            this.keycloakAdminService.deleteUser(id);
-            return Response.status(204).build();
+            JSONObject result = deleteUserAndDetachFolders(id);
+            return Response.ok().entity(result.toString()).build();
         }  catch (WebApplicationException e) {
             return keycloakError(e, "delete user " +  id);
         }
+    }
+
+    @POST
+    @Path("users/delete")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
+    public Response deleteUsers(JSONObject body) {
+        checkPermission();
+        JSONArray ids = body == null ? null : body.optJSONArray("ids");
+        if (ids == null || ids.length() == 0 || ids.length() > MAX_BULK_DELETE) {
+            return error(400, "'ids' must be a non-empty array of at most " + MAX_BULK_DELETE + " Keycloak user ids");
+        }
+        Set<String> uniqueIds = new LinkedHashSet<>();
+        for (int i = 0; i < ids.length(); i++) {
+            String id = ids.optString(i, "").trim();
+            if (!id.isEmpty()) uniqueIds.add(id);
+        }
+        JSONArray results = new JSONArray();
+        int deleted = 0;
+        for (String id : uniqueIds) {
+            try {
+                JSONObject result = deleteUserAndDetachFolders(id);
+                if (result.getString("status").startsWith("deleted")) deleted++;
+                results.put(result);
+            } catch (WebApplicationException e) {
+                int status = e.getResponse() != null ? e.getResponse().getStatus() : 500;
+                LOGGER.warning("Bulk delete: Keycloak refused to delete user " + id + ", status " + status);
+                results.put(new JSONObject()
+                        .put("id", id)
+                        .put("status", status == 404 ? "not_found" : "error")
+                        .put("message", "Keycloak status " + status));
+            }
+        }
+        return Response.ok().entity(new JSONObject()
+                .put("requested", uniqueIds.size())
+                .put("deleted", deleted)
+                .put("results", results).toString()).build();
     }
 
     @GET
@@ -274,6 +324,7 @@ public class KeycloakAdminResource {
                                 @QueryParam("idp") String idp,
                                 @QueryParam("attr") List<String> attrs,
                                 @QueryParam("lastLoginWithinMinutes") Integer lastLoginWithinMinutes,
+                                @QueryParam("inactiveSince") String inactiveSince,
                                 @QueryParam("exact") @DefaultValue("false") boolean exact,
                                 @QueryParam("first") @DefaultValue("0") int first,
                                 @QueryParam("max") @DefaultValue("20") int max) {
@@ -317,11 +368,34 @@ public class KeycloakAdminResource {
             return error(400, "'lastLoginWithinMinutes' cannot be combined with other user filters");
         }
 
+        Long inactiveSinceMillis = null;
+        if (notBlank(inactiveSince)) {
+            try {
+                inactiveSinceMillis = LocalDate.parse(inactiveSince.trim())
+                        .atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+            } catch (DateTimeParseException e) {
+                return error(400, "inactiveSince must be a date yyyy-MM-dd");
+            }
+            if (inactiveSinceMillis >= System.currentTimeMillis()) {
+                return error(400, "inactiveSince must be in the past");
+            }
+            if (lastLoginWithinMinutes != null || notBlank(search) || enabled != null || otherFilters) {
+                return error(400, "'inactiveSince' cannot be combined with other user filters");
+            }
+        }
+
         try {
             // one extra record tells us whether there is a next page
             JSONArray users = new JSONArray();
             boolean hasMore;
-            if (lastLoginWithinMinutes != null) {
+            if (inactiveSinceMillis != null) {
+                List<KeycloakInactiveUser> found = this.keycloakAdminService.inactiveUsers(inactiveSinceMillis, first, max + 1);
+                hasMore = found.size() > max;
+                for (KeycloakInactiveUser inactive : found.subList(0, Math.min(found.size(), max))) {
+                    users.put(userJson(inactive.getUser())
+                            .put("lastLogin", inactive.getLastLogin() == null ? JSONObject.NULL : inactive.getLastLogin()));
+                }
+            } else if (lastLoginWithinMinutes != null) {
                 List<KeycloakUserLoginActivity> found = this.keycloakAdminService.usersLoggedInWithinMinutes(
                         lastLoginWithinMinutes, first, max + 1);
                 hasMore = found.size() > max;
@@ -346,6 +420,10 @@ public class KeycloakAdminResource {
             return keycloakError(e, lastLoginWithinMinutes != null
                     ? "search login events"
                     : "search users");
+        }
+        catch (IllegalStateException e) {
+            // Keycloak does not keep LOGIN events far enough back for this date
+            return error(409, e.getMessage());
         }
     }
 
@@ -630,5 +708,34 @@ public class KeycloakAdminResource {
 
     private static String blankToNull(String value) {
         return value == null || value.trim().isEmpty() ? null : value;
+    }
+
+    private JSONObject deleteUserAndDetachFolders(String id) {
+        UserRepresentation user = this.keycloakAdminService.getUser(id);
+        String uid = calculatedUid(user);
+        this.keycloakAdminService.deleteUser(id);
+
+        User admin = this.userProvider.get();
+        JSONObject result = new JSONObject()
+                .put("id", id)
+                .put("username", user.getUsername())
+                .put("status", "deleted");
+        try {
+            int reassigned = this.folderDatabase.detachUser(uid, deletedUserPlaceholder());
+            result.put("foldersReassigned", reassigned);
+            LOGGER.info(String.format("Keycloak user %s (%s, uid %s) deleted by %s, %d folders reassigned to %s",
+                    id, user.getUsername(), uid, admin == null ? "?" : admin.getLoginname(), reassigned, deletedUserPlaceholder()));
+        } catch (RuntimeException e) {
+            LOGGER.log(Level.SEVERE, "Keycloak user " + id + " deleted, but folders of '" + uid + "' were not detached", e);
+            result.put("status", "deleted_folders_not_detached")
+                    .put("message", "User deleted in Keycloak, but his folders could not be detached");
+        }
+        return result;
+    }
+
+    private static String deletedUserPlaceholder() {
+        String configured = KConfiguration.getInstance().getConfiguration()
+                .getString("folders.deletedUserPlaceholder", DEFAULT_DELETED_USER_PLACEHOLDER);
+        return configured == null || configured.trim().isEmpty() ? DEFAULT_DELETED_USER_PLACEHOLDER : configured.trim();
     }
 }
