@@ -6,8 +6,19 @@ import org.junit.Test;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.kramerius.importer.inventory.ScheduleStrategy;
+import org.kramerius.importmets.convertor.MetsCollectionUnitConvertor;
+import org.kramerius.importmets.convertor.MetsElectronicConvertor;
+import org.kramerius.importmets.convertor.MetsMonographConvertor;
+import org.kramerius.importmets.convertor.MetsPeriodicalConvertor;
+import org.kramerius.importmets.convertor.MetsSoundConvertor;
+import org.kramerius.importmets.valueobj.ConvertorConfig;
 import org.kramerius.importmets.valueobj.ServiceException;
+import org.kramerius.mets.DivType;
+import org.kramerius.mets.MdSecType;
+import org.kramerius.mets.Mets;
+import org.kramerius.mets.StructMapType;
 
+import javax.xml.bind.JAXBContext;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -27,6 +38,107 @@ public class MetsStructureTest {
     private static final String RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
     private static final String FEDORA = "info:fedora/";
     private static final Path RESOURCES = Path.of("src/test/resources");
+
+    @Test
+    public void routesRecognizedPackagesAndRejectsMixedMaps() throws Exception {
+        var unmarshaller = JAXBContext.newInstance(Mets.class).createUnmarshaller();
+        Map<String, Class<?>> routes = Map.of(
+                "monografie", MetsMonographConvertor.class,
+                "vicesvazek", MetsMonographConvertor.class,
+                "periodika", MetsPeriodicalConvertor.class,
+                "image-server-monograph", MetsMonographConvertor.class,
+                "e-monografie", MetsElectronicConvertor.class,
+                "e-periodika", MetsElectronicConvertor.class,
+                "gramodesky", MetsSoundConvertor.class,
+                "fonograficke_valecky", MetsSoundConvertor.class,
+                "mets", MetsPeriodicalConvertor.class,
+                "vystrizky", MetsCollectionUnitConvertor.class);
+        for (var entry : routes.entrySet()) {
+            Mets mets;
+            try (var files = Files.list(RESOURCES.resolve(entry.getKey()))) {
+                Path metsFile = files.filter(path -> {
+                    String name = path.getFileName().toString();
+                    return (name.startsWith("mets") || name.startsWith("main_mets")) && name.endsWith(".xml");
+                }).findFirst().orElseThrow();
+                mets = (Mets) unmarshaller.unmarshal(metsFile.toFile());
+            }
+            assertEquals(entry.getKey(), entry.getValue(),
+                    MetsConvertor.selectConvertor(mets, new ConvertorConfig(), unmarshaller).getClass());
+
+            mets.getStructMap().add(new StructMapType());
+            assertUnsupported(mets, "untyped");
+        }
+    }
+
+    @Test
+    public void rejectsUnknownLogicalRoot() {
+        Mets mets = new Mets();
+        StructMapType map = new StructMapType();
+        map.setTYPE("LOGICAL");
+        DivType root = new DivType();
+        root.setTYPE("UNSUPPORTED_ROOT");
+        map.setDiv(root);
+        mets.getStructMap().add(map);
+        assertUnsupported(mets, "UNSUPPORTED_ROOT");
+    }
+
+    @Test
+    public void routesStandaloneLegacyRoots() {
+        Map<String, Class<?>> routes = Map.of(
+                "VOLUME", MetsMonographConvertor.class,
+                "CHAPTER", MetsMonographConvertor.class,
+                "PERIODICAL_VOLUME", MetsPeriodicalConvertor.class,
+                "ISSUE", MetsPeriodicalConvertor.class,
+                "SOUNDRECORDING", MetsSoundConvertor.class,
+                "SOUNDPART", MetsSoundConvertor.class);
+        for (var entry : routes.entrySet()) {
+            DivType root = new DivType();
+            root.setTYPE(entry.getKey());
+            root.getDMDID().add(new MdSecType());
+            Mets mets = new Mets();
+            StructMapType map = new StructMapType();
+            map.setTYPE("LOGICAL");
+            map.setDiv(root);
+            mets.getStructMap().add(map);
+            assertEquals(entry.getKey(), entry.getValue(), MetsConvertor.selectConvertor(mets, new ConvertorConfig(), null).getClass());
+        }
+    }
+
+    @Test
+    public void routesElectronicDocumentWrapperAndRejectsMultipleChildren() {
+        DivType wrapper = new DivType();
+        wrapper.setTYPE("DOCUMENT");
+        DivType volume = new DivType();
+        volume.setTYPE("VOLUME");
+        volume.getDMDID().add(new MdSecType());
+        wrapper.getDiv().add(volume);
+        DivType document = new DivType();
+        document.setTYPE("DOCUMENT");
+        volume.getDiv().add(document);
+        DivType file = new DivType();
+        file.setTYPE("FILE");
+        document.getDiv().add(file);
+        Mets mets = new Mets();
+        StructMapType map = new StructMapType();
+        map.setDiv(wrapper);
+        mets.getStructMap().add(map);
+        assertEquals(MetsElectronicConvertor.class, MetsConvertor.selectConvertor(mets, new ConvertorConfig(), null).getClass());
+
+        DivType secondFile = new DivType();
+        secondFile.setTYPE("FILE");
+        document.getDiv().add(secondFile);
+        assertUnsupported(mets, "one FILE child per DOCUMENT");
+    }
+
+    private static void assertUnsupported(Mets mets, String detail) {
+        try {
+            MetsConvertor.selectConvertor(mets, new ConvertorConfig(), null);
+            fail("Expected an unsupported METS structure error");
+        } catch (ServiceException e) {
+            assertTrue(e.getMessage(), e.getMessage().startsWith("Unsupported METS structure"));
+            assertTrue(e.getMessage(), e.getMessage().contains(detail));
+        }
+    }
 
     @Test
     public void scannedMonograph() throws Exception {
@@ -64,19 +176,22 @@ public class MetsStructureTest {
     }
 
     @Test
-    public void physicalMapOnly() throws Exception {
-        assertStructure("mets", "physical-map-only");
+    public void rejectsPhysicalOnlyPackage() throws Exception {
+        var unmarshaller = JAXBContext.newInstance(Mets.class).createUnmarshaller();
+        Mets mets = (Mets) unmarshaller.unmarshal(RESOURCES.resolve("mets/metsDoc.xml").toFile());
+        mets.getStructMap().removeIf(map -> "LOGICAL".equals(map.getTYPE()));
+        mets.setStructLink(null);
+        assertUnsupported(mets, "missing LOGICAL map");
     }
 
     @Test
-    public void clippingsAreUnsupported() throws Exception {
-        try {
-            convertFixture("vystrizky");
-            fail("Expected the current converter to reject the clippings structure");
-        } catch (ServiceException e) {
-            assertNotNull(e.getCause());
-            assertEquals("Unsupported div type in logical structure: UNITCOLLECTION", e.getCause().getMessage());
-        }
+    public void clippings() throws Exception {
+        assertStructure("vystrizky", "clippings");
+    }
+
+    @Test
+    public void clippingsWithDirectory() throws Exception {
+        assertStructure("vystrizky-directory", "clippings-with-directory");
     }
 
     private static void assertStructure(String fixture, String baseline) throws Exception {

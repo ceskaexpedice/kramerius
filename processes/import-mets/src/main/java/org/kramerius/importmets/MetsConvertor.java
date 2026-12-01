@@ -23,11 +23,19 @@ import org.ceskaexpedice.processplatform.api.context.PluginContext;
 import org.ceskaexpedice.processplatform.api.context.PluginContextHolder;
 import org.kramerius.Import;
 import org.kramerius.ImportModule;
+import org.kramerius.importmets.convertor.BaseConvertor;
+import org.kramerius.importmets.convertor.MetsCollectionUnitConvertor;
+import org.kramerius.importmets.convertor.MetsElectronicConvertor;
+import org.kramerius.importmets.convertor.MetsMonographConvertor;
 import org.kramerius.importmets.convertor.MetsPeriodicalConvertor;
+import org.kramerius.importmets.convertor.MetsSoundConvertor;
 import org.kramerius.importmets.valueobj.ConvertorConfig;
 import org.kramerius.importmets.valueobj.ServiceException;
 import org.kramerius.importer.inventory.ScheduleStrategy;
+import org.kramerius.mets.DivType;
 import org.kramerius.mets.Mets;
+import org.kramerius.mets.StructLinkType.SmLink;
+import org.kramerius.mets.StructMapType;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.xml.sax.EntityResolver;
@@ -414,15 +422,82 @@ public class MetsConvertor {
             e.printStackTrace();
         }
 */
-        int objectCounter = 0;
-        MetsPeriodicalConvertor pc = new MetsPeriodicalConvertor(config, unmarshaller);
-        pc.convert((Mets) source, convertedURI);
-        objectCounter = pc.getObjectCounter();
+        Mets mets = (Mets) source;
+        BaseConvertor convertor = selectConvertor(mets, config, unmarshaller);
+        convertor.convert(mets);
+        int objectCounter = convertor.getObjectCounter();
 
         long timeFinish = System.currentTimeMillis();
         if (log.isInfoEnabled()) {
             log.info("Elapsed time: " + ((timeFinish - timeStart) / 1000.0) + " seconds. " + objectCounter + " digital objects (files) written.");
         }
+    }
+
+    static BaseConvertor selectConvertor(Mets mets, ConvertorConfig config, Unmarshaller unmarshaller) {
+        if (mets == null || mets.getStructMap().isEmpty()) {
+            throw new ServiceException("Unsupported METS structure: no structure maps");
+        }
+        if (MetsElectronicConvertor.supports(mets)) {
+            return new MetsElectronicConvertor(config, unmarshaller);
+        }
+        DivType logicalRoot = null;
+        DivType physicalRoot = null;
+        for (StructMapType map : mets.getStructMap()) {
+            if (map.getDiv() == null) {
+                throw unsupportedStructure(mets, "each structure map needs a root div");
+            }
+            if ("LOGICAL".equalsIgnoreCase(map.getTYPE()) && logicalRoot == null) {
+                logicalRoot = map.getDiv();
+            } else if ("PHYSICAL".equalsIgnoreCase(map.getTYPE()) && physicalRoot == null) {
+                physicalRoot = map.getDiv();
+            } else {
+                throw unsupportedStructure(mets, "expected at most one PHYSICAL and one LOGICAL map, or a single untyped electronic map with one FILE child per DOCUMENT");
+            }
+        }
+
+        if (logicalRoot == null) {
+            throw unsupportedStructure(mets, "missing LOGICAL map");
+        }
+        boolean soundPages = physicalRoot != null && physicalRoot.getDiv().stream()
+                .anyMatch(div -> "SOUND".equalsIgnoreCase(div.getTYPE()) || "SOUNDPART".equalsIgnoreCase(div.getTYPE()));
+        var links = mets.getStructLink();
+        if (physicalRoot != null && links == null) {
+            throw unsupportedStructure(mets, "packages with physical and logical maps need a structLink section");
+        }
+        if (physicalRoot != null && MetsCollectionUnitConvertor.supports(logicalRoot, physicalRoot)) {
+            return new MetsCollectionUnitConvertor(config, unmarshaller);
+        }
+        if (MetsSoundConvertor.supports(logicalRoot)) {
+            return new MetsSoundConvertor(config, unmarshaller);
+        }
+        if (!soundPages && (links == null || links.getSmLinkOrSmLinkGrp().stream().noneMatch(MetsConvertor::isSoundLink))) {
+            if (MetsMonographConvertor.supports(logicalRoot)) {
+                return new MetsMonographConvertor(config, unmarshaller);
+            }
+            if (MetsPeriodicalConvertor.supports(logicalRoot)) {
+                return new MetsPeriodicalConvertor(config, unmarshaller);
+            }
+        }
+        throw unsupportedStructure(mets, "no supported profile matches the logical hierarchy");
+    }
+
+    private static ServiceException unsupportedStructure(Mets mets, String reason) {
+        var maps = mets.getStructMap().stream().map(map -> {
+            String type = map.getTYPE() == null ? "untyped" : map.getTYPE();
+            String root = map.getDiv() == null ? "missing" : map.getDiv().getTYPE();
+            return type + " (root " + root + ")";
+        }).toList();
+        return new ServiceException("Unsupported METS structure: " + reason + ". Maps: " + String.join(", ", maps));
+    }
+
+    private static boolean isSoundLink(Object link) {
+        if (!(link instanceof SmLink smLink)) {
+            return false;
+        }
+        String from = smLink.getFrom();
+        String to = smLink.getTo();
+        return (from != null && (from.startsWith("SOUNDCOLLECTION") || from.startsWith("SOUNDRECORDING") || from.startsWith("SOUNDPART")))
+                || (to != null && (to.startsWith("DIV_STOPA") || to.startsWith("DIV_AUDIO")));
     }
 
     /**

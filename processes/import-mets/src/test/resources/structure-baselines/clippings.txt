@@ -1,0 +1,3 @@
+uuid:5ea7f538-b013-4187-aad3-8a8c88946746	model:hasModel -> info:fedora/model:unitcollection	oai:itemID = uuid:5ea7f538-b013-4187-aad3-8a8c88946746	kramerius:policy = policy:public	kramerius:hasUnit -> info:fedora/uuid:ac6ad3f6-9c1c-443c-8712-b62463b91110
+uuid:ac6ad3f6-9c1c-443c-8712-b62463b91110	model:hasModel -> info:fedora/model:unit	oai:itemID = uuid:ac6ad3f6-9c1c-443c-8712-b62463b91110	kramerius:hasPage -> info:fedora/uuid:dc0aaa7b-d86c-44e0-b451-68a1a193b830	kramerius:policy = policy:public
+uuid:dc0aaa7b-d86c-44e0-b451-68a1a193b830	model:hasModel -> info:fedora/model:page	oai:itemID = uuid:dc0aaa7b-d86c-44e0-b451-68a1a193b830	kramerius:policy = policy:public
