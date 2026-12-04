@@ -89,7 +89,6 @@ public class StartupServlet extends GuiceServlet {
 
     @Override
     public void init() throws ServletException {
-        verifySolrSchemas();
         super.init();
 
         /**
@@ -104,6 +103,7 @@ public class StartupServlet extends GuiceServlet {
         // optional connection
         Connection cdkCacheConnection = null;
         try {
+            verifySolrSchemas();
             // system db connection
             k7dbConnection = this.systemConnectionProvider.get();
             usersConnection = this.usersConnectionProvider.get();
