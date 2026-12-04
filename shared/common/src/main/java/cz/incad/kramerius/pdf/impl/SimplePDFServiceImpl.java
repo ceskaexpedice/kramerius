@@ -49,6 +49,7 @@ import cz.incad.kramerius.service.TextsService;
 import cz.incad.kramerius.utils.IOUtils;
 import cz.incad.kramerius.utils.XMLUtils;
 import cz.incad.kramerius.utils.imgs.KrameriusImageSupport;
+import cz.knav.pdf.alto.AltoTextLayerService;
 
 public class SimplePDFServiceImpl implements SimplePDFService {
 
@@ -60,19 +61,22 @@ public class SimplePDFServiceImpl implements SimplePDFService {
     private ResourceBundleService resourceBundleService;
     private SolrAccess solrAccess;
     private DocumentService documentService;
+    private AltoTextLayerService altoTextLayerService;
 
     @Inject
     public SimplePDFServiceImpl(
             SecuredAkubraRepository akubraRepository,
             @Named("new-index") SolrAccess solrAccess,
             Provider<Locale> localeProvider, TextsService textsService,
-            ResourceBundleService resourceBundleService) {
+            ResourceBundleService resourceBundleService,
+            AltoTextLayerService altoTextLayerService) {
         super();
         this.akubraRepository = akubraRepository;
         this.localeProvider = localeProvider;
         this.textsService = textsService;
         this.resourceBundleService = resourceBundleService;
         this.solrAccess = solrAccess;
+        this.altoTextLayerService = altoTextLayerService;
 
     }
 
@@ -92,7 +96,7 @@ public class SimplePDFServiceImpl implements SimplePDFService {
             PdfWriter pdfWriter = PdfWriter.getInstance(doc, os);
             doc.open(); // open
 
-            RenderPDF render = new RenderPDF(fontMap, akubraRepository);
+            RenderPDF render = new RenderPDF(fontMap, akubraRepository, altoTextLayerService);
             //render.setUseAlto(rdoc.);
             render.render(doc, pdfWriter, cmnds);
 
@@ -124,6 +128,10 @@ public class SimplePDFServiceImpl implements SimplePDFService {
                 if (file != null) {
                     File toDelete = new File(file);
                     toDelete.delete();
+                }
+                String altoFile = cmdImage.getAltoFile();
+                if (altoFile != null) {
+                    new File(altoFile).delete();
                 }
             }
         }
@@ -199,8 +207,11 @@ public class SimplePDFServiceImpl implements SimplePDFService {
                     template.setAttribute("imgpath", imgPath);
                     template.setAttribute("pid", pid);
                     if (imagePage.getAltoXML() != null) {
-                        template.setAttribute("altoFile", writeXML(imagePage.getAltoXML()));
-
+                        try {
+                            template.setAttribute("altoFile", writeXML(imagePage.getAltoXML()));
+                        } catch (Exception e) {
+                            LOGGER.log(Level.WARNING, "Unable to serialize ALTO for " + pid + "; generating the page with its image only", e);
+                        }
                     }
 
                     Map<String,String> scaleAttrs = new HashMap<String,String>();
@@ -221,13 +232,6 @@ public class SimplePDFServiceImpl implements SimplePDFService {
                     if (!scaleAttrs.isEmpty()) {
                         template.setAttribute("scaleAttrs", scaleAttrs);
                     }
-
-
-                    if (imagePage.getAltoXML() != null) {
-                        String xmlPath = writeXML(imagePage.getAltoXML());
-
-                    }
-
                     strWriter.write(template.toString());
 
                 } catch (XPathExpressionException e) {
@@ -241,8 +245,6 @@ public class SimplePDFServiceImpl implements SimplePDFService {
                     template.setAttribute("securityfail", text);
 
                     strWriter.write(template.toString());
-                } catch (TransformerException e) {
-                    LOGGER.log(Level.SEVERE,e.getMessage(),e);
                 }
             }
         }

@@ -40,13 +40,24 @@ public class GenerationNotificationDispatcher {
             LocalMailConfiguration mailConfiguration,
             MailSender mailSender
     ) {
+        Configuration config = KConfiguration.getInstance().getConfiguration();
+        if (!config.getBoolean("generate.notification.completed.enabled", true)) {
+            LOGGER.info("Completed generation notification is disabled by configuration");
+            return;
+        }
         if (!StringUtils.isAnyString(notification.getEmail())) {
             return;
         }
-        if (MODE_CDK.equalsIgnoreCase(mode)) {
-            notifyCdk(notification, callbackUrl);
-        } else {
-            notifyLocal(notification, mailConfiguration, mailSender);
+        try {
+            if (MODE_CDK.equalsIgnoreCase(mode)) {
+                notifyCdk(notification, callbackUrl);
+            } else {
+                notifyLocal(notification, mailConfiguration, mailSender);
+            }
+        } catch (RuntimeException e) {
+            // Generation already succeeded; a notification transport failure
+            // must not turn a successful export into a failed worker process.
+            LOGGER.warning("Completed generation notification could not be sent: " + e.getMessage());
         }
     }
 
@@ -57,7 +68,8 @@ public class GenerationNotificationDispatcher {
     ) {
         String mailPropertiesFile = System.getProperty("user.home") + File.separator + ".kramerius4" + File.separator + "mail.properties";
         if (!new File(mailPropertiesFile).exists()) {
-            throw new IllegalArgumentException("Mail properties file not found");
+            LOGGER.warning("Completion email skipped: mail properties file not found at " + mailPropertiesFile);
+            return;
         }
 
         Configuration config = KConfiguration.getInstance().getConfiguration();

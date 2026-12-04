@@ -33,7 +33,6 @@ import cz.incad.kramerius.pdf.commands.List;
 import cz.incad.kramerius.pdf.commands.ListItem;
 import cz.incad.kramerius.pdf.commands.Paragraph;
 import cz.incad.kramerius.utils.StringUtils;
-import cz.incad.kramerius.utils.XMLUtils;
 import org.apache.commons.io.IOUtils;
 import org.ceskaexpedice.akubra.AkubraRepository;
 
@@ -50,24 +49,28 @@ import cz.incad.kramerius.pdf.commands.lists.RomanList;
 import cz.incad.kramerius.pdf.impl.AbstractPDFRenderSupport.ScaledImageOptions;
 import cz.incad.kramerius.pdf.utils.pdf.FontMap;
 import cz.incad.kramerius.utils.conf.KConfiguration;
-import cz.knav.pdf.PdfTextUnderImage;
-import org.ceskaexpedice.akubra.KnownDatastreams;
-import org.xml.sax.SAXException;
-
-import javax.xml.parsers.ParserConfigurationException;
-
+import cz.knav.pdf.alto.AltoTextLayer;
+import cz.knav.pdf.alto.AltoTextLayerService;
+import cz.knav.pdf.alto.AltoTextLayerServiceImpl;
 public class RenderPDF {
 
     static java.util.logging.Logger LOGGER = java.util.logging.Logger.getLogger(RenderPDF.class.getName());
 
     private FontMap fontMap;
     private AkubraRepository akubraRepository;
+    private AltoTextLayerService altoTextLayerService;
 
 
     public RenderPDF(FontMap fontMap, AkubraRepository akubraRepository) {
+        this(fontMap, akubraRepository, new AltoTextLayerServiceImpl());
+    }
+
+    public RenderPDF(FontMap fontMap, AkubraRepository akubraRepository,
+                     AltoTextLayerService altoTextLayerService) {
         super();
         this.fontMap = fontMap;
         this.akubraRepository = akubraRepository;
+        this.altoTextLayerService = altoTextLayerService;
     }
 
 
@@ -379,61 +382,45 @@ public class RenderPDF {
 
                 if (pid != null) {
                     if (cmdImage.getAltoFile() != null) {
+                        com.lowagie.text.Image img;
                         try {
-                            Path path = Path.of(cmdImage.getAltoFile());
-                            FileInputStream fis = new FileInputStream( path.toFile());
-
-                            org.w3c.dom.Document alto = XMLUtils.parseDocument(fis); //akubraRepository.getDatastreamContent(pid, KnownDatastreams.OCR_ALTO).asDom(false);
-
-                            //HEIGHT="3434" WIDTH="2250" // alto - px
-                            //int height=xxx, int width=yyy - px
-                            // doc height, doc width - point
-
-
                             String file = cmdImage.getFile();
-                            com.lowagie.text.Image img = com.lowagie.text.Image.getInstance(file);
-                            ITextCommands root = cmdImage.getRoot();
-
+                            img = com.lowagie.text.Image.getInstance(file);
                             img.scaleToFit(pdfDoc.getPageSize().getWidth(), pdfDoc.getPageSize().getHeight());
                             img.setAbsolutePosition(0,0);
+                        } catch (Exception e) {
+                            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+                            return new NullElement();
+                        }
 
-                            float origPixelWidth = img.getWidth();
-                            float origPixelHeight = img.getHeight();
+                        // ALTO is an optional text layer: failure to parse or render it
+                        // must not prevent the page image from appearing in the PDF.
+                        try {
+                            Path path = Path.of(cmdImage.getAltoFile());
+                            AltoTextLayer alto;
+                            try (InputStream altoStream = new FileInputStream(path.toFile())) {
+                                alto = altoTextLayerService.parse(altoStream);
+                            }
 
-                            float scaledPointWidth = img.getScaledWidth();
-                            float scaledPointHeight = img.getScaledHeight();
-
-                            float scaleFactorX = scaledPointWidth / origPixelWidth;
-                            float scaleFactorY = scaledPointHeight / origPixelHeight;
-
-
+                            float scaleFactorX = img.getScaledWidth() / img.getWidth();
+                            float scaleFactorY = img.getScaledHeight() / img.getHeight();
                             ScaledImageOptions options = new ScaledImageOptions();
                             options.setXdpi(img.getDpiX());
                             options.setYdpi(img.getDpiY());
-
                             options.setXoffset(0);
                             options.setYoffset(0);
-
-                            options.setWidth((int)scaledPointWidth);
-                            options.setHeight((int)scaledPointHeight);
+                            options.setWidth((int) img.getScaledWidth());
+                            options.setHeight((int) img.getScaledHeight());
+                            options.setSourceWidth((int) img.getWidth());
+                            options.setSourceHeight((int) img.getHeight());
                             options.setScaleFactor(scaleFactorX);
+                            options.setScaleFactorY(scaleFactorY);
 
-                            PdfTextUnderImage textUnderImage = new PdfTextUnderImage();
-                            textUnderImage.imageWithAlto(pdfDoc, pdfWriter, alto, options);
-                            return img;
-
-                        } catch (BadElementException e) {
-                            LOGGER.log(Level.SEVERE, e.getMessage(), e);
-                        } catch (MalformedURLException e) {
-                            LOGGER.log(Level.SEVERE, e.getMessage(), e);
-                        } catch (IOException e) {
-                            LOGGER.log(Level.SEVERE, e.getMessage(), e);
-                        } catch (ParserConfigurationException e) {
-                            LOGGER.log(Level.SEVERE, e.getMessage(), e);
-                        } catch (SAXException e) {
-                            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+                            altoTextLayerService.render(pdfDoc, pdfWriter, alto, options, false);
+                        } catch (Exception e) {
+                            LOGGER.log(Level.WARNING, "Unable to render ALTO text layer for " + pid + "; keeping image only", e);
                         }
-                        return new NullElement();
+                        return img;
                     } else {
                         try {
 

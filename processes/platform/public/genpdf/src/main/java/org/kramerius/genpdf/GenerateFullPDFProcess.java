@@ -91,6 +91,14 @@ public class GenerateFullPDFProcess {
 
             String api = KConfiguration.getInstance().getConfiguration().getString("api.client.point");
             String link = String.format("%s/%s/%s/pdf", api, "userrequests/userspace", token);
+            String title;
+            try {
+                title = getTitle(injector, pid);
+            } catch (IOException e) {
+                LOGGER.warning("Generated PDF is ready, but its title could not be loaded for the completion notification: "
+                        + e.getMessage());
+                title = pid;
+            }
             GenerationNotificationDispatcher.notify(
                     new GenerationNotification.Builder()
                             .pid(pid)
@@ -100,7 +108,7 @@ public class GenerateFullPDFProcess {
                             .filename(pid + ".pdf")
                             .downloadToken(token)
                             .downloadUrl(link)
-                            .title(getTitle(injector, pid))
+                            .title(title)
                             .source(notificationSource != null ? notificationSource : "genpdf")
                             .build(),
                     notificationMode,

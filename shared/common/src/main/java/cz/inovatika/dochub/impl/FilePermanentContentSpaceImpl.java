@@ -5,6 +5,7 @@ import cz.inovatika.dochub.CleanableSpace;
 import cz.inovatika.dochub.CleanupStrategy;
 import cz.inovatika.dochub.DocumentType;
 import cz.inovatika.dochub.PermanentContentSpace;
+import cz.inovatika.dochub.PermanentContentSpaceLock;
 import cz.inovatika.dochub.utils.ResolvePathUtils;
 
 import java.io.IOException;
@@ -19,6 +20,7 @@ public class FilePermanentContentSpaceImpl implements PermanentContentSpace, Cle
     //dochub.root=${sys:user.home}/.kramerius4/docs
     //dochub.storage.permanent=${dochub.root}/permanent
     //dochub.storage.user=${dochub.root}/user-out
+    //dochub.permanent.min.free.gb=1.0 (reserve for generated PDF output and work files)
 
     private final Path rootPath;
 
@@ -30,6 +32,11 @@ public class FilePermanentContentSpaceImpl implements PermanentContentSpace, Cle
         this.rootPath = Paths.get(permanentRoot);
         try {
             Files.createDirectories(this.rootPath);
+            try {
+                Files.createFile(this.rootPath.resolve(PermanentContentSpaceLock.LOCK_FILE_NAME));
+            } catch (FileAlreadyExistsException ignored) {
+                // Lock file is shared by all Kramerius worker processes.
+            }
         } catch (IOException e) {
             throw new RuntimeException("Failed to create root storage directory: " + permanentRoot, e);
         }
@@ -89,11 +96,18 @@ public class FilePermanentContentSpaceImpl implements PermanentContentSpace, Cle
 
     @Override
     public void cleanup(CleanupStrategy strategy) throws IOException {
+        try (PermanentContentSpaceLock ignored = PermanentContentSpaceLock.acquire(rootPath)) {
+            cleanupUnlocked(strategy);
+        }
+    }
+
+    private void cleanupUnlocked(CleanupStrategy strategy) throws IOException {
         if (!Files.exists(rootPath)) return;
         Files.walkFileTree(rootPath, new SimpleFileVisitor<Path>() {
             @Override
             public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-                if (strategy.shouldDelete(file, attrs)) {
+                if (!file.getFileName().toString().equals(PermanentContentSpaceLock.LOCK_FILE_NAME)
+                        && strategy.shouldDelete(file, attrs)) {
                     Files.delete(file);
                 }
                 return FileVisitResult.CONTINUE;

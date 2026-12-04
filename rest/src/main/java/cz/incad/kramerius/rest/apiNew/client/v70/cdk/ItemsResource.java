@@ -1809,7 +1809,10 @@ public class ItemsResource extends AbstractItemsResource {
     }
 
     private void sendQueuedExportEmail(String profileId, String pid, JSONObject request, Response response) {
-        if (!isPublicWorkerExport(profileId) || response == null || response.getStatus() < 200
+        org.apache.commons.configuration.Configuration config = KConfiguration.getInstance().getConfiguration();
+        if (!config.getBoolean("generate.notification.queued.email.enabled", false)
+                || "cdk".equalsIgnoreCase(request.optString("notificationMode", null))
+                || !isPublicWorkerExport(profileId) || response == null || response.getStatus() < 200
                 || response.getStatus() >= 300) return;
         Object entity = response.getEntity();
         if (!(entity instanceof String)) return;
@@ -1831,7 +1834,6 @@ public class ItemsResource extends AbstractItemsResource {
         }
         if (!StringUtils.isAnyString(email)) return;
 
-        org.apache.commons.configuration.Configuration config = KConfiguration.getInstance().getConfiguration();
         String sender = config.getString("generate.notification.queued.email.sender",
                 config.getString("administrator.email", null));
         if (!StringUtils.isAnyString(sender)) {
@@ -1851,8 +1853,7 @@ public class ItemsResource extends AbstractItemsResource {
                         + " byl zařazen do fronty. Stav požadavku můžete sledovat zde:\n" + statusUrl
                         + "\n\nPo dokončení exportu Vám zašleme další zprávu.")
                 .replace("$pid$", pid).replace("$statusUrl$", statusUrl)
-                .replace("$clientUrl$", documentUrl)
-                + "\n\n---\nOznámení o zařazení do fronty · verze 2";
+                .replace("$clientUrl$", documentUrl);
         try {
             Session session = new MailerImpl().getSession(null, null);
             MimeMessage message = new MimeMessage(session);

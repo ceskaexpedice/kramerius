@@ -18,7 +18,9 @@ import cz.incad.kramerius.service.Mailer;
 import cz.incad.kramerius.service.impl.MailerImpl;
 import cz.inovatika.dochub.DocumentType;
 import cz.inovatika.dochub.PermanentContentSpace;
+import cz.inovatika.dochub.PermanentContentSpaceLock;
 import cz.inovatika.dochub.UserContentSpace;
+import cz.incad.kramerius.utils.conf.KConfiguration;
 import org.apache.pdfbox.multipdf.PDFMergerUtility;
 import org.ceskaexpedice.processplatform.api.context.PluginContext;
 import org.ceskaexpedice.processplatform.api.context.PluginContextHolder;
@@ -30,8 +32,9 @@ import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 import java.io.*;
+import java.nio.file.Path;
+import java.nio.file.Files;
 import java.util.List;
-import java.util.Optional;
 import java.util.logging.Logger;
 
 public class GenerateFullPDFServiceImpl implements GenerateFullPDFService {
@@ -65,7 +68,34 @@ public class GenerateFullPDFServiceImpl implements GenerateFullPDFService {
 
 
     public String generate(String pid, String user, String providedByLicense) throws DocumentException, IOException, OutOfRangeException {
-        this.documentService.setUseAlto(false); // no alto in the process
+        Path permanentRoot = permanentContentSpace.getRootPath();
+        long reserveBytes = permanentCacheReserveBytes();
+        try (PermanentContentSpaceLock ignored = PermanentContentSpaceLock.acquire(permanentRoot)) {
+            new PermanentPdfCacheMaintenance().ensureFreeSpace(
+                    permanentRoot,
+                    reserveBytes,
+                    permanentContentSpace.getConfiguredMaxAge()
+            );
+            return generateWithCacheLock(pid, user, providedByLicense);
+        }
+    }
+
+    private long permanentCacheReserveBytes() {
+        double reserveGb = KConfiguration.getInstance().getConfiguration()
+                .getDouble("dochub.permanent.min.free.gb", 1.0);
+        if (Double.isNaN(reserveGb) || Double.isInfinite(reserveGb) || reserveGb < 0) {
+            throw new IllegalArgumentException("dochub.permanent.min.free.gb must be a non-negative number");
+        }
+        double reserveBytes = reserveGb * 1024d * 1024d * 1024d;
+        if (reserveBytes > Long.MAX_VALUE) {
+            throw new IllegalArgumentException("dochub.permanent.min.free.gb is too large");
+        }
+        return (long) Math.ceil(reserveBytes);
+    }
+
+    private String generateWithCacheLock(String pid, String user, String providedByLicense)
+            throws DocumentException, IOException, OutOfRangeException {
+        this.documentService.setUseAlto(true); // include searchable text from ALTO in generated PDFs
 
         FontMap fmap = new FontMap(deprectedService.fontsFolder());
 
@@ -75,6 +105,7 @@ public class GenerateFullPDFServiceImpl implements GenerateFullPDFService {
         Rectangle rect = PageSize.A4;
 
         File firstPageFile = null;
+        File generatedPDF = null;
         try {
             AkubraDocument rdoc = null;
             String token = userContentSpace.getToken(pid, user);
@@ -95,19 +126,37 @@ public class GenerateFullPDFServiceImpl implements GenerateFullPDFService {
             }
 
             firstPageFile = File.createTempFile("head", ".pdf");
-            FileOutputStream fpageFos = new FileOutputStream(firstPageFile);
-            this.textFirstPage.parent(rdoc, fpageFos, path, fmap, providedByLicense);
+            try (OutputStream fpageFos = new FileOutputStream(firstPageFile)) {
+                this.textFirstPage.parent(rdoc, fpageFos, path, fmap, providedByLicense);
+            }
 
-            File generatedPDF = File.createTempFile("rendered", ".pdf");
-            FileOutputStream fos = new FileOutputStream(generatedPDF);
+            generatedPDF = File.createTempFile("rendered", ".pdf");
 
-            if (permanentContentSpace.exists(pid, DocumentType.PDF)) {
-                mergeToOutput(fos, permanentContentSpace.getContent(pid, DocumentType.PDF), firstPageFile);
-                userContentSpace.storeBundle(new FileInputStream(generatedPDF), user, pid, DocumentType.PDF, "{audit}");
-                return userContentSpace.getToken(pid, user);
-            } else throw new RuntimeException("Persistent store doesn't contain data for pid '" + pid + "'");
+            if (!permanentContentSpace.exists(pid, DocumentType.PDF)) {
+                throw new RuntimeException("Persistent store doesn't contain data for pid '" + pid + "'");
+            }
+            try (InputStream bodyStream = permanentContentSpace.getContent(pid, DocumentType.PDF);
+                 OutputStream fos = new FileOutputStream(generatedPDF)) {
+                mergeToOutput(fos, bodyStream, firstPageFile);
+            }
+            try (InputStream generatedStream = new FileInputStream(generatedPDF)) {
+                userContentSpace.storeBundle(generatedStream, user, pid, DocumentType.PDF, "{audit}");
+            }
+            return userContentSpace.getToken(pid, user);
         } catch (OutOfRangeException e) {
             throw new RuntimeException(e);
+        } finally {
+            deleteTemporaryFile(generatedPDF);
+            deleteTemporaryFile(firstPageFile);
+        }
+    }
+
+    private static void deleteTemporaryFile(File file) {
+        if (file == null) return;
+        try {
+            Files.deleteIfExists(file.toPath());
+        } catch (IOException e) {
+            LOGGER.warning("Unable to delete temporary PDF " + file + ": " + e.getMessage());
         }
     }
 

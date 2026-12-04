@@ -1886,10 +1886,11 @@ public class ItemsResource extends AbstractItemsResource {
 
     private static void sendQueuedExportEmail(String profileId, String pid, String email, String processId,
                                                String notificationMode) {
-        if (!isPublicWorkerExport(profileId) || !StringUtils.isAnyString(email)
+        org.apache.commons.configuration.Configuration config = KConfiguration.getInstance().getConfiguration();
+        if (!config.getBoolean("generate.notification.queued.email.enabled", false)
+                || !isPublicWorkerExport(profileId) || !StringUtils.isAnyString(email)
                 || "cdk".equalsIgnoreCase(notificationMode)) return;
 
-        org.apache.commons.configuration.Configuration config = KConfiguration.getInstance().getConfiguration();
         String sender = config.getString("generate.notification.queued.email.sender",
                 config.getString("administrator.email", null));
         if (!StringUtils.isAnyString(sender)) {
@@ -1906,13 +1907,12 @@ public class ItemsResource extends AbstractItemsResource {
         String subject = config.getString("generate.notification.queued.email.subject",
                 "Potvrzení zařazení exportu");
         String body = config.getString("generate.notification.queued.email.body",
-                "Dobrý den,\n\nVáš požadavek na export díla " + pid
-                        + (StringUtils.isAnyString(documentUrl) ? "\nDílo: " + documentUrl : "")
-                        + " byl zařazen do fronty. Stav požadavku můžete sledovat zde:\n" + statusUrl
+                "Dobrý den,\n\nVáš požadavek na export díla $pid$"
+                        + (StringUtils.isAnyString(documentUrl) ? "\nDílo: $clientUrl$" : "")
+                        + " byl zařazen do fronty. Stav požadavku můžete sledovat zde:\n$statusUrl$"
                         + "\n\nPo dokončení exportu Vám zašleme další zprávu.");
         body = body.replace("$pid$", pid).replace("$statusUrl$", statusUrl)
-                .replace("$clientUrl$", documentUrl)
-                + "\n\n---\nOznámení o zařazení do fronty · verze 2";
+                .replace("$clientUrl$", documentUrl);
 
         try {
             Session session = new MailerImpl().getSession(null, null);
