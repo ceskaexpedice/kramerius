@@ -734,9 +734,12 @@ public class SolrInputBuilder {
         if (countTrack > 0) {
             addSolrField(solrInput, "count_track", Integer.toString(countTrack));
         }
-        int countMonographUnit = Dom4jUtils.buildXpath("Description/hasUnit").selectNodes(relsExtRootEl).size();
-        if (countMonographUnit > 0) {
-            addSolrField(solrInput, "count_monograph_unit", Integer.toString(countMonographUnit));
+        // Clippings use hasUnit for ownership of directories and units.
+        if (!"unitcollection".equals(model) && !"directory".equals(model) && !"unit".equals(model)) {
+            int countMonographUnit = Dom4jUtils.buildXpath("Description/hasUnit").selectNodes(relsExtRootEl).size();
+            if (countMonographUnit > 0) {
+                addSolrField(solrInput, "count_monograph_unit", Integer.toString(countMonographUnit));
+            }
         }
         int countSoundUnit = Dom4jUtils.buildXpath("Description/hasSoundUnit").selectNodes(relsExtRootEl).size();
         if (countSoundUnit > 0) {

@@ -12,6 +12,7 @@ import org.kramerius.mets.Mets;
 import org.kramerius.mets.StructMapType;
 
 import javax.xml.bind.Unmarshaller;
+import java.util.Locale;
 
 public class MetsElectronicConvertor extends BaseConvertor {
 
@@ -37,12 +38,25 @@ public class MetsElectronicConvertor extends BaseConvertor {
             return root.getDiv().stream().map(MetsElectronicConvertor::unwrapDocument)
                     .allMatch(child -> isVolume(child) || isFile(child));
         }
-        return isVolume(root);
+        return isVolume(root) || isPeriodicalTree(root, "PERIODICAL_TITLE");
     }
 
     private static boolean isVolume(DivType div) {
         return "VOLUME".equalsIgnoreCase(div.getTYPE()) && !div.getDMDID().isEmpty()
                 && div.getDiv().stream().map(MetsElectronicConvertor::unwrapDocument).allMatch(MetsElectronicConvertor::isFile);
+    }
+
+    private static boolean isPeriodicalTree(DivType div, String type) {
+        if (!type.equalsIgnoreCase(div.getTYPE()) || div.getDMDID().isEmpty()) {
+            return false;
+        }
+        return div.getDiv().stream().allMatch(child -> switch (type) {
+            case "PERIODICAL_TITLE" -> isPeriodicalTree(child, "PERIODICAL_VOLUME");
+            case "PERIODICAL_VOLUME" -> isPeriodicalTree(child, "ISSUE");
+            case "ISSUE" -> isFile(unwrapDocument(child)) || isPeriodicalTree(child, "SUPPLEMENT");
+            case "SUPPLEMENT" -> isFile(unwrapDocument(child));
+            default -> false;
+        });
     }
 
     private static DivType unwrapDocument(DivType div) {
@@ -78,10 +92,22 @@ public class MetsElectronicConvertor extends BaseConvertor {
         }
 
         MdSecType mods = (MdSecType) firstItem(div.getDMDID());
-        String model = parent == null ? MODEL_MONOGRAPH : MODEL_MONOGRAPH_UNIT;
+        String model = switch (type.toUpperCase(Locale.ROOT)) {
+            case "PERIODICAL_TITLE" -> MODEL_PERIODICAL;
+            case "PERIODICAL_VOLUME" -> MODEL_PERIODICAL_VOLUME;
+            case "ISSUE" -> MODEL_PERIODICAL_ITEM;
+            case "SUPPLEMENT" -> MODEL_SUPPLEMENT;
+            default -> parent == null ? MODEL_MONOGRAPH : MODEL_MONOGRAPH_UNIT;
+        };
         Foxml object = createMetadataObject(mods.getID(), model);
         if (parent != null) {
-            parent.getRe().addRelation(RelsExt.HAS_UNIT, object.getPid(), false);
+            String relation = switch (model) {
+                case MODEL_PERIODICAL_VOLUME -> RelsExt.HAS_VOLUME;
+                case MODEL_PERIODICAL_ITEM -> RelsExt.HAS_ITEM;
+                case MODEL_SUPPLEMENT -> RelsExt.HAS_INT_COMP_PART;
+                default -> RelsExt.HAS_UNIT;
+            };
+            parent.getRe().addRelation(relation, object.getPid(), false);
         }
         objects.put(div.getID(), object);
         for (DivType child : div.getDiv()) {

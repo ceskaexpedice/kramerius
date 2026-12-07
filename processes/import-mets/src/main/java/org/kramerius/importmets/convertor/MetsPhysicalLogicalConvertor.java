@@ -15,9 +15,9 @@ import javax.xml.bind.Unmarshaller;
 import java.util.Locale;
 import java.util.function.Predicate;
 
-abstract class MetsScannedConvertor extends BaseConvertor {
+abstract class MetsPhysicalLogicalConvertor extends BaseConvertor {
 
-    MetsScannedConvertor(ConvertorConfig config, Unmarshaller unmarshaller) {
+    MetsPhysicalLogicalConvertor(ConvertorConfig config, Unmarshaller unmarshaller) {
         super(config, unmarshaller);
     }
 

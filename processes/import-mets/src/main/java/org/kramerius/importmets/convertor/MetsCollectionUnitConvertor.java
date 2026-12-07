@@ -8,7 +8,7 @@ import org.kramerius.mets.MdSecType;
 
 import javax.xml.bind.Unmarshaller;
 
-public class MetsCollectionUnitConvertor extends MetsScannedConvertor {
+public class MetsCollectionUnitConvertor extends MetsPhysicalLogicalConvertor {
 
     private static final String MODEL_UNITCOLLECTION = "model:unitcollection";
     private static final String MODEL_DIRECTORY = "model:directory";
@@ -47,8 +47,8 @@ public class MetsCollectionUnitConvertor extends MetsScannedConvertor {
     @Override
     protected String parentRelation(String model) {
         return switch (model) {
-            case MODEL_DIRECTORY -> RelsExt.HAS_PART;
-            case MODEL_UNIT -> RelsExt.HAS_UNIT;
+            // Use an ownership predicate supported by Akubra's processing index.
+            case MODEL_DIRECTORY, MODEL_UNIT -> RelsExt.HAS_UNIT;
             default -> componentRelation(model);
         };
     }

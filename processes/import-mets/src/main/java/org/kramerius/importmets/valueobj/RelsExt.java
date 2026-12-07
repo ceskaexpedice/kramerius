@@ -19,8 +19,6 @@ public class RelsExt {
 
     public static final String HAS_UNIT = "hasUnit";
 
-    public static final String HAS_PART = "hasPart";
-
     public static final String HAS_PAGE = "hasPage";
 
     public static final String HAS_ITEM = "hasItem";

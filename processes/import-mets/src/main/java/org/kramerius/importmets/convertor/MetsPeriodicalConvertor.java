@@ -7,7 +7,7 @@ import org.kramerius.mets.DivType;
 import javax.xml.bind.Unmarshaller;
 import java.util.Map;
 
-public class MetsPeriodicalConvertor extends MetsScannedConvertor {
+public class MetsPeriodicalConvertor extends MetsPhysicalLogicalConvertor {
     private static final Map<String, String> MODELS = Map.of(
             "PERIODICAL_TITLE", MODEL_PERIODICAL,
             "PERIODICAL_VOLUME", MODEL_PERIODICAL_VOLUME,

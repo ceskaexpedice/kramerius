@@ -19,7 +19,7 @@ import org.kramerius.mets.StructMapType;
 
 import javax.xml.bind.Unmarshaller;
 
-public class MetsSoundConvertor extends MetsScannedConvertor {
+public class MetsSoundConvertor extends MetsPhysicalLogicalConvertor {
 
     private final Multimap<String, FileDescriptor> audioFiles = ArrayListMultimap.create();
     private String soundCollectionId;

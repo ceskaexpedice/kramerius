@@ -181,6 +181,16 @@ public class MetsStructureTest {
     }
 
     @Test
+    public void electronicPeriodicalWithPdfSupplements() throws Exception {
+        assertStructure("electronic-periodical-supplements", "electronic-periodical-supplements");
+    }
+
+    @Test
+    public void electronicPeriodicalKeepsVolumeWhenIssuePdfIsMissing() throws Exception {
+        assertStructure("electronic-periodical-supplements", "electronic-periodical-supplements-missing-pdf", "original/oc_hka001-00158c_issue_0001.pdf");
+    }
+
+    @Test
     public void gramophoneRecords() throws Exception {
         assertStructure("gramodesky", "gramophone-records");
     }
@@ -210,7 +220,11 @@ public class MetsStructureTest {
     }
 
     private static void assertStructure(String fixture, String baseline) throws Exception {
-        String actual = convertFixture(fixture);
+        assertStructure(fixture, baseline, null);
+    }
+
+    private static void assertStructure(String fixture, String baseline, String missingFile) throws Exception {
+        String actual = convertFixture(fixture, missingFile);
         String filename = baseline + ".txt";
         String capture = System.getProperty("mets.baseline.output");
         if (capture != null) {
@@ -222,7 +236,7 @@ public class MetsStructureTest {
         }
     }
 
-    private static String convertFixture(String fixture) throws Exception {
+    private static String convertFixture(String fixture, String missingFile) throws Exception {
         Path work = Files.createTempDirectory("mets-" + fixture + "-");
         var config = KConfiguration.getInstance().getConfiguration();
         boolean originalIgnoreMissing = config.getBoolean("convert.ignoreMissingFiles", false);
@@ -235,9 +249,16 @@ public class MetsStructureTest {
                 }
             }
             Path output = Files.createDirectory(work.resolve("output"));
-            config.setProperty("convert.ignoreMissingFiles", true);
+            config.setProperty("convert.ignoreMissingFiles", missingFile == null);
             MetsConvertor.CONVERT_ONLY = true;
-            new MetsConvertor().run(input.toString(), output.toString(), true, false, null, null, null, ScheduleStrategy.indexRoots);
+            try {
+                new MetsConvertor().run(input.toString(), output.toString(), true, false, null, null, null, ScheduleStrategy.indexRoots);
+                assertNull("Expected conversion to fail for missing file", missingFile);
+            } catch (ServiceException e) {
+                if (missingFile == null || !e.getMessage().contains("Referenced file not found: " + missingFile)) {
+                    throw e;
+                }
+            }
             return snapshot(readObjects(output));
         } finally {
             MetsConvertor.CONVERT_ONLY = originalConvertOnly;

@@ -11,7 +11,7 @@ import org.kramerius.mods.ModsDefinition;
 import javax.xml.bind.Unmarshaller;
 import java.util.List;
 
-public class MetsMonographConvertor extends MetsScannedConvertor {
+public class MetsMonographConvertor extends MetsPhysicalLogicalConvertor {
     private static final String MODEL_MAP_UNIT = "model:mapunit";
     private static final String MODEL_SHEETMUSIC_UNIT = "model:sheetmusicunit";
     private static final String MODEL_GRAPHIC_UNIT = "model:graphicunit";
