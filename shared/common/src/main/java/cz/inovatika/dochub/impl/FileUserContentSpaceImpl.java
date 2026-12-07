@@ -30,6 +30,7 @@ import java.util.stream.Stream;
  * <p>
  * dochub.storage.user=
  * dochub.user.expiration.hours=96
+ * dochub.user.delete.after.download=false
  * dochub.user.download.daily_limit=100
  */
 public class FileUserContentSpaceImpl implements UserContentSpace, CleanableSpace {
@@ -169,7 +170,7 @@ public class FileUserContentSpaceImpl implements UserContentSpace, CleanableSpac
                             String token = infoJson.getString("token");
                             DocumentType type = DocumentType.valueOf(infoJson.getString("type"));
                             Path contentPath = resolveTokenPath(token, type).resolve("content." + type.name().toLowerCase());
-                            boolean available = Files.exists(contentPath);
+                            boolean available = Files.isRegularFile(contentPath);
                             bundles.add(new UserContentBundle(
                                     token,
                                     infoJson.getString("pid"),
@@ -193,17 +194,26 @@ public class FileUserContentSpaceImpl implements UserContentSpace, CleanableSpac
         LOGGER.fine("Getting bundle for token: " + token + ", user: " + user + ", type: " + type);
         Path filePath = resolveTokenPath(token, type).resolve(filename);
         LOGGER.fine("Resolved file path: " + filePath);
-        if (Files.exists(filePath)) {
+        if (Files.isRegularFile(filePath)) {
+            if (user != null && !user.trim().isEmpty()) {
+                Path infoPath = resolveTokenPath(token, type).resolve("info.json");
+                if (!Files.isRegularFile(infoPath)) return Optional.empty();
+                JSONObject info = new JSONObject(Files.readString(infoPath, StandardCharsets.UTF_8));
+                if (!user.equals(info.optString("user", null))) return Optional.empty();
+            }
             return Optional.of(Files.newInputStream(filePath));
         }
-        checkAndIncrementDailyLimit(user);
+        if (user != null && !user.trim().isEmpty()) {
+            checkAndIncrementDailyLimit(user);
+        }
         return Optional.empty();
     }
 
     @Override
     public boolean exists(String token, DocumentType type) {
-        Path path = resolveTokenPath(token, type);
-        return Files.exists(path);
+        Path contentPath = resolveTokenPath(token, type)
+                .resolve("content." + type.name().toLowerCase());
+        return Files.isRegularFile(contentPath);
     }
 
     @Override

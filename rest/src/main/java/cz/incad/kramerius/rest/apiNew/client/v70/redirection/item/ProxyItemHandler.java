@@ -112,6 +112,14 @@
 
      public abstract Response requestsUserSpace(String token, String docType) throws ProxyHandlerException;
 
+     public Response requestsUserSpace(String token, String docType, String owner) throws ProxyHandlerException {
+         return requestsUserSpace(token, docType);
+     }
+
+     public Response requestsUserSpaceHead(String token, String docType) throws ProxyHandlerException {
+         throw new UnsupportedOperationException("Checking user-space availability is not supported by this handler");
+     }
+
      public abstract Response requestsUserSpace() throws ProxyHandlerException;
 
      public abstract Response pdfSelection(String pidsParam, String firstPageType, String format, String language) throws ProxyHandlerException;

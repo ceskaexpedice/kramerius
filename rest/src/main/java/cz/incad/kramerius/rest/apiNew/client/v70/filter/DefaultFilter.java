@@ -16,7 +16,6 @@ import java.util.stream.Collectors;
 
 import javax.inject.Named;
 
-import cz.incad.kramerius.utils.StringUtils;
 import cz.inovatika.cdk.cache.CDKRequestCacheSupport;
 import cz.inovatika.cdk.cache.CDKRequestItem;
 import cz.inovatika.cdk.cache.impl.CDKRequestItemFactory;
@@ -31,7 +30,6 @@ import com.google.inject.Inject;
 
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.Instances;
-import cz.incad.kramerius.rest.apiNew.client.v70.libs.OneInstance;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.PhysicalLocationMap;
 import cz.incad.kramerius.utils.XMLUtils;
 import cz.incad.kramerius.utils.conf.KConfiguration;
@@ -56,36 +54,13 @@ public class DefaultFilter implements ProxyFilter{
 
     @Override
     public String newFilter() {
-        if (this.libraries.isAnyDisabled()) {
-            return filter();
-        } else
-            return null;
-    }
-
-    private String filter() {
-        if (this.libraries.isAnyDisabled()) {
-            List<String> eInsts = libraries.enabledInstances().stream().map(OneInstance::getName)
-                    .collect(Collectors.toList());
-            String enabled = eInsts.stream().collect(Collectors.joining(" OR "));
-            String created =  "cdk.collection:(" + enabled + ")";
-            LOGGER.fine(String.format("Created filter %s", enabled));
-            return created;
-        } else {
-            return null;
-        }
+        // Connection state is informational and must not change search results.
+        return null;
     }
 
     @Override
     public String enhancedFilter(String f) {
-        if (this.libraries.isAnyDisabled()) {
-            String filter = filter();
-            if (StringUtils.isAnyString(filter)) {
-                String retval = f + " AND "  + filter;
-                LOGGER.fine(String.format("Enhanced filter %s", retval));
-                return retval;
-            } else return f;
-        } else
-            return f;
+        return f;
     }
 
 
@@ -94,8 +69,6 @@ public class DefaultFilter implements ProxyFilter{
     public void filterValue(Element rawDoc, ApiCallEvent event) {
         // find all acronyms translated from physical locations
         List<String> acronymsByPhysicalLocations =  acronymsSortedByPhysicalLocation(rawDoc, libraries, event);
-        // list of disabled instances 
-        List<String> disabledInstance = libraries.disabledInstances().stream().map(OneInstance::getName).collect(Collectors.toList());
         // cdk leader element
         Element cdkLeaderElement = XMLUtils.findElement(rawDoc, new XMLUtils.ElementsFilter() {
             @Override
@@ -155,9 +128,7 @@ public class DefaultFilter implements ProxyFilter{
                         acronymsByPhysicalLocations.forEach(sortedAc-> {
                             Element rElem = map.get(sortedAc);
                             if (rElem != null) {
-                                if (!disabledInstance.contains(sortedAc)) {
-                                    cdkElement.appendChild(rElem);
-                                }
+                                cdkElement.appendChild(rElem);
                                 realCollectionNames.remove(sortedAc);
                             }
                         });
@@ -166,9 +137,7 @@ public class DefaultFilter implements ProxyFilter{
                             realCollectionNames.forEach(rc-> {
                                 Element rElem = map.get(rc);
                                 if (rElem != null) {
-                                    if (!disabledInstance.contains(rc)) {
-                                        cdkElement.appendChild(rElem);
-                                    }
+                                    cdkElement.appendChild(rElem);
                                 }
                             });
                         }
@@ -193,12 +162,21 @@ public class DefaultFilter implements ProxyFilter{
                 synchronized(rawDoc.getOwnerDocument()) {
                     elements.forEach(e-> {
                         String content = e.getTextContent().trim();
-                            if (!disabledInstance.contains(content)) {
-                                cdkElement.appendChild(e);
-                            }
+                            cdkElement.appendChild(e);
                     });
                 }
             }
+
+            Element statuses = rawDoc.getOwnerDocument().createElement("lst");
+            statuses.setAttribute("name", "cdk.collection.enabled");
+            for (Element collection : XMLUtils.getElements(cdkElement)) {
+                String source = collection.getTextContent().trim();
+                Element enabled = rawDoc.getOwnerDocument().createElement("bool");
+                enabled.setAttribute("name", source);
+                enabled.setTextContent(Boolean.toString(libraries.isEnabledInstance(source)));
+                statuses.appendChild(enabled);
+            }
+            rawDoc.appendChild(statuses);
         }
 	}
 
@@ -219,16 +197,6 @@ public class DefaultFilter implements ProxyFilter{
         
         return  textLocations.stream().map(sigla-> {
             return physMap.findBySigla(sigla);
-        }).map(acronym-> {
-            if (acronym != null) {
-                if (instances.isEnabledInstance(acronym)) {
-                    return acronym;
-                } else {
-                    return null;
-                }
-            } else {
-                return null;
-            }
         }).filter(acronym -> acronym != null).collect(Collectors.toList());
         
     }
@@ -289,22 +257,11 @@ public class DefaultFilter implements ProxyFilter{
         }
         return  textLocations.stream().map(sigla-> {
             return physMap.findBySigla(sigla);
-        }).map(acronym-> {
-            if (acronym != null) {
-                if (instances.isEnabledInstance(acronym)) {
-                    return acronym;
-                } else {
-                    return null;
-                }
-            } else {
-                return null;
-            }
         }).filter(acronym -> acronym != null).collect(Collectors.toList());
     }
 
     @Override
     public void filterValue(JSONObject rawDoc, ApiCallEvent event) {
-        List<String> dInsts = libraries.disabledInstances().stream().map(OneInstance::getName).collect(Collectors.toList());
         if (rawDoc.has("cdk.collection")) {
             // resort acronyms by physical location
             List<String> acronymsSortedByPhysicalLocation = acronymsSortedByPhysicalLocation(rawDoc, libraries, event);
@@ -329,7 +286,7 @@ public class DefaultFilter implements ProxyFilter{
                 }
 
                 for (int i = 0; i < processCollectionFromIndex.size(); i++) { 
-                    if (!dInsts.contains(processCollectionFromIndex.get(i))) nCol.put(processCollectionFromIndex.get(i)); 
+                        nCol.put(processCollectionFromIndex.get(i));
                 }
                 
                 if (leader != null) {
@@ -341,20 +298,22 @@ public class DefaultFilter implements ProxyFilter{
 
                 for (int i = 0; i < col.length(); i++) {
                     String lib = col.getString(i);
-                    if (!dInsts.contains(lib)) { nCol.put(lib); }
+                    nCol.put(lib);
                 }
             }
             rawDoc.put("cdk.collection", nCol);
+            JSONObject sourceStatuses = new JSONObject();
+            for (int i = 0; i < nCol.length(); i++) {
+                String source = nCol.getString(i);
+                sourceStatuses.put(source, libraries.isEnabledInstance(source));
+            }
+            rawDoc.put("cdk.collection.enabled", sourceStatuses);
         }
     }
 
 	@Override
 	public String enhanceFacetsTerms() {
-		List<String> dInsts = libraries.disabledInstances().stream().map(OneInstance::getName).collect(Collectors.toList());
-		if (!dInsts.isEmpty()) {
-			String excludedTerms = dInsts.stream().collect(Collectors.joining(","));
-			return excludedTerms;
-		} else return null;
+		return null;
 	}
 
 

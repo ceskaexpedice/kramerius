@@ -260,9 +260,22 @@ public class V7ForwardHandler extends V7RedirectHandler {
 
     @Override
     public Response requestsUserSpace(String token, String docType) throws ProxyHandlerException {
+        return requestsUserSpace(token, docType, null);
+    }
+
+    @Override
+    public Response requestsUserSpace(String token, String docType, String owner) throws ProxyHandlerException {
         String baseurl = this.forwardUrl();
         String url = baseurl + (baseurl.endsWith("/") ? "" : "/") + "api/cdk/v7.0/forward/userspace/" + token + "/" + docType;
+        if (owner != null) url += "?owner=" + java.net.URLEncoder.encode(owner, java.nio.charset.StandardCharsets.UTF_8);
         return buildForwardApacheResponseGET(url, apiKey(), null, this.pid, true, true, null, null);
+    }
+
+    @Override
+    public Response requestsUserSpaceHead(String token, String docType) throws ProxyHandlerException {
+        String baseurl = this.forwardUrl();
+        String url = baseurl + (baseurl.endsWith("/") ? "" : "/") + "api/cdk/v7.0/forward/userspace/" + token + "/" + docType;
+        return buildForwardApacheResponseHEAD(apiKey(), url, null, this.pid, true, true);
     }
 
     @Override

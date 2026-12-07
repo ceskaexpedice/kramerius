@@ -14,28 +14,15 @@
 
     <break></break>
 
-    <paragraph  spacing-after="10">
+    $if(title.documentTitle)$
+    <paragraph spacing-before="18" spacing-after="8">
         <textsarray>
-            <text font-formal-name="normal">  </text>
+            <text font-formal-name="header1">$title.documentTitle$</text>
         </textsarray>
     </paragraph>
+    $endif$
 
-
-    <paragraph  spacing-after="3">
-        <textsarray>
-            <text font-formal-name="normal">$title.conditionUsage$  </text>
-        </textsarray>
-    </paragraph>
-
-    <paragraph  spacing-after="20">
-        <textsarray>
-            <text font-formal-name="normal" hyph-country="$title.hyphCountry$" hyph-lang="$title.hyphLang$">
-$title.conditionUsageText$
-            </text>
-        </textsarray>
-    </paragraph>
-
-    <!-- detail knihy; periodika -->
+    <!-- Bibliografické údaje díla -->
     $if(title.moreGeneratedItems)$
     <list list-type="unordered">
         $title.generatedItems:{generatedItem|
@@ -52,4 +39,20 @@ $title.conditionUsageText$
         }$
     </list>
     $endif$
+
+    <break></break>
+
+    <paragraph spacing-after="3">
+        <textsarray>
+            <text font-formal-name="normal">$title.conditionUsage$</text>
+        </textsarray>
+    </paragraph>
+
+    <paragraph spacing-after="20">
+        <textsarray>
+            <text font-formal-name="normal" hyph-country="$title.hyphCountry$" hyph-lang="$title.hyphLang$">
+$title.conditionUsageText$
+            </text>
+        </textsarray>
+    </paragraph>
 </commands>

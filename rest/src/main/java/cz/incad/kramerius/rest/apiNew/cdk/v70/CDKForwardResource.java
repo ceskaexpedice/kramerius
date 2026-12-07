@@ -113,9 +113,20 @@ public class CDKForwardResource {
 
     @GET
     @Path("userspace/{spacetoken}/{docType}")
-    public Response userspace(@PathParam("spacetoken") String token, @PathParam("docType") String docTypeStr) {
+    public Response userspace(@PathParam("spacetoken") String token, @PathParam("docType") String docTypeStr,
+                              @QueryParam("owner") String owner) {
         if (isAllowedByApiKey() || isAllowedByChannel()) {
-            return usersRequestsResource.get().userspace(token, docTypeStr);
+            return usersRequestsResource.get().userspaceTrusted(token, docTypeStr, owner);
+        } else {
+            throw new ForbiddenException("Access denied: Valid API key or secured channel required.");
+        }
+    }
+
+    @HEAD
+    @Path("userspace/{spacetoken}/{docType}")
+    public Response userspaceHead(@PathParam("spacetoken") String token, @PathParam("docType") String docTypeStr) {
+        if (isAllowedByApiKey() || isAllowedByChannel()) {
+            return usersRequestsResource.get().userspaceHead(token, docTypeStr);
         } else {
             throw new ForbiddenException("Access denied: Valid API key or secured channel required.");
         }

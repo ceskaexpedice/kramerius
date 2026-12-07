@@ -38,6 +38,10 @@ public class ClientKeycloakConfig {
     }
 
     public String loginKeycloak(String redirectUrl, String type) {
+        return loginKeycloak(redirectUrl, type, null);
+    }
+
+    public String loginKeycloak(String redirectUrl, String type, String state) {
         
         if (type == null || !StringUtils.isAnyString(type)) {
             type = KConfiguration.getInstance().getConfiguration().getString("default.eduid.type","all");;
@@ -50,15 +54,31 @@ public class ClientKeycloakConfig {
         builder.append(this.realm);
         builder.append("/protocol/openid-connect/auth?client_id=").append(this.resource);
         if (StringUtils.isAnyString(redirectUrl)) {
-            builder.append("&redirect_uri="+redirectUrl);
+            builder.append("&redirect_uri=").append(encodeQueryValue(redirectUrl));
         }
         builder.append("&response_type=code");
+        if (StringUtils.isAnyString(state)) {
+            builder.append("&state=").append(encodeQueryValue(state));
+        }
         
         if (type!= null) {
             builder.append("#"+type);
         }
         
         return builder.toString();
+    }
+
+    private static String encodeQueryValue(String value) {
+        try {
+            // Keep URI separators readable for backwards-compatible URLs, but
+            // escape query delimiters so a callback's own query is not merged
+            // into the Keycloak authorization request.
+            return java.net.URLEncoder.encode(value, "UTF-8")
+                    .replace("%3A", ":")
+                    .replace("%2F", "/");
+        } catch (java.io.UnsupportedEncodingException e) {
+            throw new IllegalStateException("UTF-8 is not available", e);
+        }
     }
 
     public String logoutKeycloak(String redirectUrl) {

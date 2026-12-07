@@ -10,6 +10,7 @@ import cz.incad.kramerius.pdf.guice.PDFModule;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.processes.notifications.GenerationNotification;
 import cz.incad.kramerius.processes.notifications.GenerationNotificationDispatcher;
+import cz.incad.kramerius.processes.notifications.GenerationMetadata;
 import cz.incad.kramerius.service.guice.I18NModule;
 import cz.incad.kramerius.solr.SolrModule;
 import cz.incad.kramerius.statistics.NullStatisticsModule;
@@ -91,13 +92,20 @@ public class GenerateFullPDFProcess {
 
             String api = KConfiguration.getInstance().getConfiguration().getString("api.client.point");
             String link = String.format("%s/%s/%s/pdf", api, "userrequests/userspace", token);
-            String title;
+            String clientBaseUrl = KConfiguration.getInstance().getConfiguration().getString("client", "");
+            while (clientBaseUrl.endsWith("/")) clientBaseUrl = clientBaseUrl.substring(0, clientBaseUrl.length() - 1);
+            String clientUrl = clientBaseUrl.isEmpty() ? "" : clientBaseUrl + "/uuid/" + pid;
+            org.json.JSONObject metadata;
             try {
-                title = getTitle(injector, pid);
+                metadata = GenerationMetadata.fromSolrResponse(
+                        injector.getInstance(com.google.inject.Key.get(SolrAccess.class, com.google.inject.name.Names.named("new-index")))
+                                .getJSONSolrDataByPid(pid),
+                        pid
+                );
             } catch (IOException e) {
-                LOGGER.warning("Generated PDF is ready, but its title could not be loaded for the completion notification: "
+                LOGGER.warning("Generated PDF is ready, but its bibliographic metadata could not be loaded for the completion notification: "
                         + e.getMessage());
-                title = pid;
+                metadata = new org.json.JSONObject().put("title", pid);
             }
             GenerationNotificationDispatcher.notify(
                     new GenerationNotification.Builder()
@@ -108,7 +116,12 @@ public class GenerateFullPDFProcess {
                             .filename(pid + ".pdf")
                             .downloadToken(token)
                             .downloadUrl(link)
-                            .title(title)
+                            .title(metadata.optString("title", pid))
+                            .author(metadata.optString("author", ""))
+                            .publisher(metadata.optString("publisher", ""))
+                            .publicationPlace(metadata.optString("publicationPlace", ""))
+                            .year(metadata.optString("year", ""))
+                            .clientUrl(clientUrl)
                             .source(notificationSource != null ? notificationSource : "genpdf")
                             .build(),
                     notificationMode,
@@ -119,8 +132,12 @@ public class GenerateFullPDFProcess {
                             GENERATE_PDF_EMAIL_BODY_KEY,
                             GENERATE_PDF_TEXT_KEY,
                             null,
-                            "Download notification",
-                            "Download notification for title \"$title$\",\ndownload is accessible here $link$"
+                            "V\u00e1\u0161 PDF export je p\u0159ipraven",
+                            "Dobr\u00fd den,\n\nV\u00e1\u0161 PDF export je p\u0159ipraven ke sta\u017een\u00ed.\n\n"
+                                    + "Informace o d\u00edle:\n$metadata$\n\n"
+                                    + "$if(statusUrl)$- Otev\u0159\u00edt pr\u016fvodku a st\u00e1hnout soubor: $statusUrl$$else$- Pro sta\u017een\u00ed p\u0159ejd\u011bte na pr\u016fvodku z potvrzovac\u00edho e-mailu a p\u0159ihlaste se.$endif$\n\n"
+                                    + "$if(clientUrl)$- D\u00edlo v digit\u00e1ln\u00ed knihovn\u011b: $clientUrl$$endif$\n"
+                                    + "- PID: $pid$\n\nKramerius"
                     ),
                     serv::sendEmailNotification
             );
@@ -133,15 +150,4 @@ public class GenerateFullPDFProcess {
         }
     }
 
-    private static String getTitle(Injector injector, String pid) throws IOException {
-        org.json.JSONObject response = injector.getInstance(com.google.inject.Key.get(SolrAccess.class, com.google.inject.name.Names.named("new-index"))).getJSONSolrDataByPid(pid);
-        org.json.JSONArray docs = response.optJSONObject("response") != null ? response.getJSONObject("response").optJSONArray("docs") : null;
-        if (docs != null && docs.length() > 0) {
-            String title = docs.getJSONObject(0).optString("root.title", "");
-            if (!title.isEmpty()) return title;
-            Object titles = docs.getJSONObject(0).opt("titles.search");
-            if (titles instanceof org.json.JSONArray && ((org.json.JSONArray) titles).length() > 0) return ((org.json.JSONArray) titles).optString(0, pid);
-        }
-        return pid;
-    }
 }
