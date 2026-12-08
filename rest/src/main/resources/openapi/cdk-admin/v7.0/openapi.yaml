@@ -1,0 +1,529 @@
+openapi: 3.0.2
+info:
+  title: Administrace Krameria pro CDK
+  description: Common Kramerius admin API extended with CDK source management and CDK-specific processes.
+  version: "7.0"
+servers:
+  - url: /search/api
+    description: Kramerius REST API
+tags:
+  - name: Připojené knihovny
+  - name: Časové značky
+  - name: CDK procesy
+paths:
+  /admin/v7.0/connected:
+    get:
+      tags: [Připojené knihovny]
+      summary: Seznam připojených knihoven a jejich stavů
+      operationId: getConnectedLibraries
+      responses:
+        '200':
+          description: Mapa knihoven a jejich stavů
+          content:
+            application/json: { schema: { type: object, additionalProperties: { $ref: '#/components/schemas/LibraryStatus' } } }
+        '403': { description: Přístup zamítnut }
+  /admin/v7.0/connected/refresh:
+    get:
+      tags: [Připojené knihovny]
+      summary: Obnoví stav připojených knihoven
+      operationId: refreshConnectedLibraries
+      responses:
+        '200': { description: Stav knihoven byl obnoven }
+        '403': { description: Přístup zamítnut }
+        '500': { description: Obnovení selhalo }
+  /admin/v7.0/connected/{library}/status:
+    get:
+      tags: [Připojené knihovny]
+      summary: Stav knihovny
+      operationId: getConnectedLibraryStatus
+      parameters:
+        - $ref: '#/components/parameters/library'
+      responses:
+        '200': { description: Stav knihovny, content: { application/json: { schema: { $ref: '#/components/schemas/LibraryStatus' } } } }
+        '400': { description: Knihovna neexistuje }
+        '403': { description: Přístup zamítnut }
+    put:
+      tags: [Připojené knihovny]
+      summary: Změní stav připojení knihovny
+      operationId: setConnectedLibraryStatus
+      parameters:
+        - $ref: '#/components/parameters/library'
+        - name: status
+          in: query
+          required: true
+          schema: { type: boolean }
+      responses:
+        '200': { description: Aktualizovaný stav knihovny }
+        '400': { description: Knihovna neexistuje }
+        '403': { description: Přístup zamítnut }
+  /admin/v7.0/connected/{library}/associations:
+    get:
+      tags: [Připojené knihovny]
+      summary: Fyzické lokace asociované s knihovnou
+      operationId: getLibraryAssociations
+      parameters:
+        - $ref: '#/components/parameters/library'
+      responses:
+        '200':
+          description: Seznam asociací
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Association' }
+        '403': { description: Přístup zamítnut }
+  /admin/v7.0/connected/{library}/timestamp:
+    get:
+      tags: [Časové značky]
+      summary: Poslední uložená časová značka knihovny
+      operationId: getLibraryTimestamp
+      parameters:
+        - $ref: '#/components/parameters/library'
+      responses:
+        '200': { description: Poslední časová značka, content: { application/json: { schema: { $ref: '#/components/schemas/Timestamp' } } } }
+        '403': { description: Přístup zamítnut }
+        '404': { description: Časová značka nebyla nalezena }
+    put:
+      tags: [Časové značky]
+      summary: Uloží časovou značku knihovny
+      operationId: putLibraryTimestamp
+      parameters:
+        - $ref: '#/components/parameters/library'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Timestamp' }
+      responses:
+        '200': { description: Uložená časová značka, content: { application/json: { schema: { $ref: '#/components/schemas/Timestamp' } } } }
+        '403': { description: Přístup zamítnut }
+        '500': { description: Uložení selhalo }
+  /admin/v7.0/connected/{library}/timestamps:
+    get:
+      tags: [Časové značky]
+      summary: Historie časových značek knihovny
+      operationId: getLibraryTimestamps
+      parameters:
+        - $ref: '#/components/parameters/library'
+      responses:
+        '200':
+          description: Seznam časových značek
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Timestamp' } }
+        '403': { description: Přístup zamítnut }
+  /admin/v7.0/connected/{library}/config:
+    get:
+      tags: [Připojené knihovny]
+      summary: Veřejná konfigurace zdroje knihovny
+      operationId: getLibraryConfig
+      parameters:
+        - $ref: '#/components/parameters/library'
+      responses:
+        '200': { description: Konfigurace knihovny, content: { application/json: { schema: { $ref: '#/components/schemas/LibraryConfig' } } } }
+        '403': { description: Přístup zamítnut }
+  /admin/v7.0/connected/{library}/config/channel/health:
+    get:
+      tags: [Připojené knihovny]
+      summary: Zdravotní stav zabezpečeného kanálu knihovny
+      operationId: getLibraryChannelHealth
+      parameters:
+        - $ref: '#/components/parameters/library'
+      responses:
+        '200': { description: Stav kanálu a kontrola uživatelských endpointů, content: { application/json: { schema: { type: object, additionalProperties: true } } } }
+        '403': { description: Přístup zamítnut }
+  /admin/v7.0/connected/{library}/config/index/health:
+    get:
+      tags: [Připojené knihovny]
+      summary: Document counts by model and license in CDK and remote indexes
+      operationId: getLibraryIndexHealth
+      parameters:
+        - $ref: '#/components/parameters/library'
+      responses:
+        '200': { description: Index status and facets, content: { application/json: { schema: { type: object, additionalProperties: true } } } }
+        '403': { description: Access denied }
+  /admin/v7.0/connected/introspect/{pid}:
+    get:
+      tags: [Připojené knihovny]
+      summary: Modely dokumentu a knihovny, které jej obsahují
+      operationId: introspectDocument
+      parameters:
+        - name: pid
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Výsledky introspekce
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  models: { type: array, items: { type: string } }
+                  libraries: { type: array, items: { type: string } }
+        '403': { description: Přístup zamítnut }
+        '500': { description: Introspekce selhala }
+#  /admin/v7.0/cdk/{library}/process/harvest:
+#    post:
+#      tags: [CDK procesy]
+#      summary: Naplánuje harvest knihovny
+#      operationId: scheduleCdkHarvest
+#      parameters:
+#        - $ref: '#/components/parameters/library'
+#      requestBody:
+#        $ref: '#/components/requestBodies/ProcessOptions'
+#      responses:
+#        '202': { description: Proces byl naplánován, content: { application/json: { schema: { $ref: '#/components/schemas/ScheduledProcess' } } } }
+#        '400': { description: Neplatná knihovna nebo volby }
+#        '403': { description: Nedostatečná oprávnění }
+#        '404': { description: Profil procesu nebyl nalezen }
+  /admin/v7.0/cdk/{library}/process/update:
+    post:
+      tags: [CDK procesy]
+      summary: Naplánuje aktualizaci knihovny
+      operationId: scheduleCdkUpdate
+      parameters:
+        - $ref: '#/components/parameters/library'
+      requestBody:
+        $ref: '#/components/requestBodies/ProcessOptions'
+      responses:
+        '202': { description: Proces byl naplánován, content: { application/json: { schema: { $ref: '#/components/schemas/ScheduledProcess' } } } }
+        '400': { description: Neplatná knihovna nebo volby }
+        '403': { description: Nedostatečná oprávnění }
+        '404': { description: Profil procesu nebyl nalezen }
+  /admin/v7.0/cdk/{library}/process/delete:
+    post:
+      tags: [CDK procesy]
+      summary: Naplánuje odstranění knihovny z CDK indexu
+      operationId: scheduleCdkDelete
+      parameters:
+        - $ref: '#/components/parameters/library'
+      requestBody:
+        $ref: '#/components/requestBodies/ProcessOptions'
+      responses:
+        '202': { description: Proces byl naplánován, content: { application/json: { schema: { $ref: '#/components/schemas/ScheduledProcess' } } } }
+        '400': { description: Neplatná knihovna nebo volby }
+        '403': { description: Nedostatečná oprávnění }
+        '404': { description: Profil procesu nebyl nalezen }
+  /admin/v7.0/cdk/{library}/process/compare:
+    post:
+      tags: [CDK procesy]
+      summary: Porovná PIDy zdrojové knihovny s CDK a volitelně smaže chybějící PIDy
+      operationId: scheduleCdkLibraryCompare
+      parameters:
+        - $ref: '#/components/parameters/library'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deleteMissing: { type: boolean, default: false }
+                rows: { type: integer, default: 300 }
+                reportEvery: { type: integer, default: 5000 }
+                onlyShowConfiguration: { type: boolean, default: false }
+                iterationId: { type: string, description: Pole použité jako kurzorové ID při iteraci; výchozí hodnota je pid }
+                models:
+                  type: array
+                  description: Modely k porovnání; pokud nejsou zadány, použije se fedora.topLevelModels.
+                  items: { type: string }
+                license: { type: string, description: Optional license filter for comparison }
+                onlyModelsWithMoreInCdk: { type: boolean, default: false, description: Nejprve porovná facety modelů a detailně porovná jen modely s vyšším počtem v CDK }
+              additionalProperties: false
+      responses:
+        '202': { description: Proces porovnání byl naplánován, content: { application/json: { schema: { $ref: '#/components/schemas/ScheduledProcess' } } } }
+        '400': { description: Neplatná knihovna nebo volby }
+        '403': { description: Nedostatečná oprávnění }
+        '404': { description: Profil procesu nebyl nalezen }
+  /admin/v7.0/cdk/{library}/process/reharvest:
+    post:
+      tags: [CDK procesy]
+      summary: Schedule a CDK reharvest or deletion for a PID
+      operationId: scheduleCdkReharvest
+      parameters:
+        - $ref: '#/components/parameters/library'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pid]
+              properties:
+                pid: { type: string }
+                type: { type: string, default: children }
+                own_pid_path: { type: string }
+                rootPid: { type: string }
+                onlyShowConfiguration: { type: boolean, default: false }
+                maxItemsToDelete: { type: integer, minimum: 1, default: 10000 }
+                commitWaitMillis: { type: integer, minimum: 0, default: 1000, description: Milliseconds to wait after each Solr commit }
+                iterationUrl: { type: string }
+                iterationType: { type: string }
+                iterationRows: { type: integer }
+                iterationBatch: { type: integer }
+      responses:
+        '202': { description: Reharvest scheduled, content: { application/json: { schema: { $ref: '#/components/schemas/ScheduledProcess' } } } }
+        '400': { description: Invalid reharvest parameters }
+        '403': { description: Insufficient permissions }
+        '404': { description: Process profile not found }
+  /admin/v7.0/collections/{pid}/remote:
+    get:
+      tags: [Administrace sb?rek]
+      summary: Metadata indexovan? vzd?len? CDK kolekce
+      description: Vrac? metadata kolekce z CDK indexu bez p??stupu do lok?ln?ho repozit??e.
+      operationId: getRemoteCollection
+      parameters:
+        - name: pid
+          in: path
+          required: true
+          description: PID kolekce v CDK indexu
+          schema: { type: string }
+      responses:
+        '200':
+          description: Metadata kolekce
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '403': { description: Nedostate?n? opr?vn?n? ke ?ten? nebo ?prav? kolekc? }
+        '404': { description: Kolekce nebyla nalezena v CDK indexu }
+  /admin/v7.0/auth-mapping/rules:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1auth-mapping~1rules'
+  /admin/v7.0/folders:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1folders'
+  /admin/v7.0/indexreflection/cores:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1indexreflection~1cores'
+  /admin/v7.0/monitor/cache:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1monitor~1cache'
+  /admin/v7.0/monitor/cache/keys:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1monitor~1cache~1keys'
+  /admin/v7.0/reharvest/groups:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1reharvest~1groups'
+  /admin/v7.0/reharvest/groups/{conflictId}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1reharvest~1groups~1%7BconflictId%7D'
+  /admin/v7.0/reharvest/backfill-conflict-ids:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1reharvest~1backfill-conflict-ids'
+  /admin/v7.0/collections:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections'
+  /admin/v7.0/collections/{pid}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bpid%7D'
+  /admin/v7.0/collections/{pid}/items:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bpid%7D~1items'
+  /admin/v7.0/collections/prefix:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1prefix'
+  /admin/v7.0/collections/{pid}/image/thumb:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bpid%7D~1image~1thumb'
+  /admin/v7.0/collections/{colpid}/items/{itempid}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bcolpid%7D~1items~1%7Bitempid%7D'
+  /admin/v7.0/collections/{colpid}/items/delete_batch_items:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bcolpid%7D~1items~1delete_batch_items'
+  /admin/v7.0/collections/{colpid}/add_clip_item:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bcolpid%7D~1add_clip_item'
+  /admin/v7.0/collections/{colpid}/delete_clip_item:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bcolpid%7D~1delete_clip_item'
+  /admin/v7.0/collections/{colpid}/delete_batch_clipitems:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1collections~1%7Bcolpid%7D~1delete_batch_clipitems'
+  /admin/v7.0/files/output-data-dir-for_collectionsbackup/{path}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1files~1output-data-dir-for_collectionsbackup~1%7Bpath%7D'
+  /admin/v7.0/files/output-data-dir-for_nkplogs/{path}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1files~1output-data-dir-for_nkplogs~1%7Bpath%7D'
+  /admin/v7.0/files/input-data-dir-for_import-foxml/{path}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1files~1input-data-dir-for_import-foxml~1%7Bpath%7D'
+  /admin/v7.0/files/input-data-dir-for_convert-and-import-ndk/{path}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1files~1input-data-dir-for_convert-and-import-ndk~1%7Bpath%7D'
+  /admin/v7.0/files/pidlist-dir/{path}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1files~1pidlist-dir~1%7Bpath%7D'
+  /admin/v7.0/files/download-path/{path}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1files~1download-path~1%7Bpath%7D'
+  /admin/v7.0/statistics:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1statistics'
+  /admin/v7.0/statistics/facets/csv/{type}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1statistics~1facets~1csv~1%7Btype%7D'
+  /admin/v7.0/statistics/search:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1statistics~1search'
+  /admin/v7.0/statistics/logs:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1statistics~1logs'
+  /admin/v7.0/statistics/anual/csv:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1statistics~1anual~1csv'
+  /admin/v7.0/items:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1items'
+  /admin/v7.0/items/models:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1items~1models'
+  /admin/v7.0/items/{pid}/foxml:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1foxml'
+  /admin/v7.0/items/{pid}/children_order:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1children_order'
+  /admin/v7.0/items/{pid}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D'
+  /admin/v7.0/licenses:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1licenses'
+  /admin/v7.0/licenses/global:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1licenses~1global'
+  /admin/v7.0/licenses/local:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1licenses~1local'
+  /admin/v7.0/licenses/local/{id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1licenses~1local~1%7Bid%7D'
+  /admin/v7.0/licenses/changeOrdering:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1licenses~1changeOrdering'
+  /admin/v7.0/licenses/moveup/{id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1licenses~1moveup~1%7Bid%7D'
+  /admin/v7.0/licenses/movedown/{id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1licenses~1movedown~1%7Bid%7D'
+  /admin/v7.0/roles:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1roles'
+  /admin/v7.0/roles/{id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1roles~1%7Bid%7D'
+  /admin/v7.0/keycloak/roles:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1roles'
+  /admin/v7.0/keycloak/roles/{name}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1roles~1%7Bname%7D'
+  /admin/v7.0/keycloak/users:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1users'
+  /admin/v7.0/keycloak/users/search:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1users~1search'
+  /admin/v7.0/keycloak/users/{id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1users~1%7Bid%7D'
+  /admin/v7.0/keycloak/users/{id}/roles:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1users~1%7Bid%7D~1roles'
+  /admin/v7.0/keycloak/users/{id}/roles/{name}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1users~1%7Bid%7D~1roles~1%7Bname%7D'
+  /admin/v7.0/keycloak/users/{id}/identities:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1users~1%7Bid%7D~1identities'
+  /admin/v7.0/keycloak/identity-providers:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1identity-providers'
+  /admin/v7.0/keycloak/identity-providers/{alias}/users:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1keycloak~1identity-providers~1%7Balias%7D~1users'
+  /admin/v7.0/rights:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1rights'
+  /admin/v7.0/rights/{id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1rights~1%7Bid%7D'
+  /admin/v7.0/rights/resolve/{pid}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1rights~1resolve~1%7Bpid%7D'
+  /admin/v7.0/rights/params:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1rights~1params'
+  /admin/v7.0/rights/params/{id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1rights~1params~1%7Bid%7D'
+  /admin/v7.0/rights/criteria:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1rights~1criteria'
+  /admin/v7.0/rights/licenses:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1rights~1licenses'
+  /admin/v7.0/processes:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes'
+  /admin/v7.0/processes/workers:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1workers'
+  /admin/v7.0/processes/batches:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1batches'
+  /admin/v7.0/processes/owners:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1owners'
+  /admin/v7.0/processes/by_process_id/{process_id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1by_process_id~1%7Bprocess_id%7D'
+  /admin/v7.0/processes/by_process_uuid/{process_uuid}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1by_process_uuid~1%7Bprocess_uuid%7D'
+  /admin/v7.0/processes/by_process_uuid/{process_uuid}/logs/out:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1by_process_uuid~1%7Bprocess_uuid%7D~1logs~1out'
+  /admin/v7.0/processes/by_process_uuid/{process_uuid}/logs/err:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1by_process_uuid~1%7Bprocess_uuid%7D~1logs~1err'
+  /admin/v7.0/processes/batches/by_first_process_id/{process_id}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1batches~1by_first_process_id~1%7Bprocess_id%7D'
+  /admin/v7.0/processes/batches/by_first_process_id/{process_id}/execution:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1batches~1by_first_process_id~1%7Bprocess_id%7D~1execution'
+  /admin/v7.0/processes/by_process_uuid/{process_uuid}/logs/out/lines:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1by_process_uuid~1%7Bprocess_uuid%7D~1logs~1out~1lines'
+  /admin/v7.0/processes/by_process_uuid/{process_uuid}/logs/err/lines:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1processes~1by_process_uuid~1%7Bprocess_uuid%7D~1logs~1err~1lines'
+  /admin/v7.0/repository/export:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1export'
+  /admin/v7.0/repository/getMetadata:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1getMetadata'
+  /admin/v7.0/repository/getDatastreamContent:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1getDatastreamContent'
+  /admin/v7.0/repository/getDatastreamMetadata:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1getDatastreamMetadata'
+  /admin/v7.0/repository/getDatastreamNames:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1getDatastreamNames'
+  /admin/v7.0/repository/getRelations:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1getRelations'
+  /admin/v7.0/repository/getLiterals:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1getLiterals'
+  /admin/v7.0/repository/ingest:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1ingest'
+  /admin/v7.0/repository/delete:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1delete'
+  /admin/v7.0/repository/createXMLDatastream:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1createXMLDatastream'
+  /admin/v7.0/repository/createManagedDatastream:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1createManagedDatastream'
+  /admin/v7.0/repository/createExternalDatastream:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1createExternalDatastream'
+  /admin/v7.0/repository/deleteDatastream:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1repository~1deleteDatastream'
+  /admin/v7.0/workmode:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1workmode'
+  /admin/v7.0/ui-config/metadata:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1ui-config~1metadata'
+  /admin/v7.0/ui-config/general:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1ui-config~1general'
+  /admin/v7.0/ui-config/licenses:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1ui-config~1licenses'
+  /admin/v7.0/ui-config/curator-lists:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1ui-config~1curator-lists'
+  /admin/v7.0/ui-config/resources:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1ui-config~1resources'
+  /admin/v7.0/ui-config/resources/{resourceKey}:
+    $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/paths/~1ui-config~1resources~1%7BresourceKey%7D'
+
+components:
+  parameters:
+    library:
+      name: library
+      in: path
+      required: true
+      description: Akronym knihovny CDK
+      schema: { type: string, pattern: '^[A-Za-z0-9_-]+$' }
+  requestBodies:
+    ProcessOptions:
+      required: false
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              filterQuery: { type: string, description: Volitelný Solr filtr }
+            additionalProperties: false
+  schemas:
+    AuthenticationMappingRules:
+      $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/components/schemas/AuthenticationMappingRules'
+    AuthenticationMappingCondition:
+      $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/components/schemas/AuthenticationMappingCondition'
+    SolrCoreConfigurationAndHealth:
+      $ref: '/search/api/client/v7.0/embedded/files/admin/v7.0/openapi.yaml#/components/schemas/SolrCoreConfigurationAndHealth'
+    LibraryStatus:
+      type: object
+      properties:
+        status: { type: boolean }
+        type: { type: string }
+    Association:
+      type: object
+      properties:
+        sigla: { type: string }
+        description: { type: string }
+    Timestamp:
+      type: object
+      description: Struktura časové značky odpovídá modelu cz.incad.kramerius.timestamps.Timestamp.
+      additionalProperties: true
+    LibraryConfig:
+      type: object
+      properties:
+        baseurl: { type: string, nullable: true }
+        client: { type: string, nullable: true, description: Client UI base URL; defaults to baseurl when omitted }
+        api: { type: string, nullable: true }
+        licenses: { type: boolean }
+        forwardurl: { type: string, nullable: true }
+        solrcloud: { type: boolean }
+    ScheduledProcess:
+      type: object
+      properties:
+        processId: { type: string }
+        library: { type: string }
+        action: { type: string, enum: [harvest, update, delete] }
