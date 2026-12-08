@@ -81,11 +81,11 @@ public class KeycloakUserSupport extends AbstractThirdPartyUsersSupport<Keycloak
         Keycloak3rdUser keycloack3rdUser = new Keycloak3rdUser(calculateUserName(req));
 
         AccessToken token = ((KeycloakPrincipal<KeycloakSecurityContext>) req.getUserPrincipal()).getKeycloakSecurityContext().getToken();
-        roleSet.addAll(token.getRealmAccess().getRoles());
+        keycloack3rdUser.setProperty("sub", token.getSubject());
 
+        roleSet.addAll(token.getRealmAccess().getRoles());
         keycloack3rdUser.setRoles(new ArrayList<>(roleSet));
-        
-        
+
         keycloack3rdUser.setProperty(UserUtils.FIRST_NAME_KEY, token.getGivenName());
         keycloack3rdUser.setProperty(UserUtils.LAST_NAME_KEY, token.getFamilyName());
         keycloack3rdUser.setProperty(UserUtils.EMAIL_KEY, token.getEmail());
