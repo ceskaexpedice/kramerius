@@ -462,6 +462,7 @@ public class FirstPagePDFServiceImpl implements FirstPagePDFService {
         private String conditionUsage;
         private String conditionUsageText;
         private String pdfContainsTitle;
+        private String documentTitle;
         private String pid;
         private String handle;
 
@@ -497,6 +498,14 @@ public class FirstPagePDFServiceImpl implements FirstPagePDFService {
 
         public String getPdfContainsTitle() {
             return StringEscapeUtils.escapeXml(pdfContainsTitle);
+        }
+
+        public String getDocumentTitle() {
+            return StringEscapeUtils.escapeXml(documentTitle);
+        }
+
+        public void setDocumentTitle(String documentTitle) {
+            this.documentTitle = documentTitle;
         }
 
         public void setPdfContainsTitle(String pdfContainsTitle) {

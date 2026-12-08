@@ -1737,7 +1737,7 @@ paths:
       tags:
         - Uživatelské požadavky
       summary: HTML stránka se stavem procesu
-      description: Veřejná stránka pro držitele UUID procesu v URL. Průběžně načítá stav z endpointu /data; samotná odpověď neobsahuje údaje o uživateli ani payload procesu.
+      description: Veřejná stránka pro držitele UUID procesu v URL. Průběžně načítá stav a metadata díla. Stažení dokončeného souboru vyžaduje přihlášení vlastníka exportu.
       operationId: getUserRequestStatusPage
       parameters:
         - name: token
@@ -1746,7 +1746,13 @@ paths:
           description: UUID procesu; v CDK obsahuje také prefix zdroje ve tvaru zdroj:UUID. Token slouží jako přístupový odkaz.
           schema:
             type: string
-            format: uuid
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Jazyk stránky a stavových hlášek podle Accept-Language. Další jazyky lze přidat lokalizačním souborem; výchozí jazyk je cs.
+          schema:
+            type: string
+            example: en
       responses:
         '200':
           description: HTML stránka stavu procesu
@@ -1762,7 +1768,7 @@ paths:
       tags:
         - Uživatelské požadavky
       summary: Stav procesu pro HTML stránku
-      description: Veřejná odpověď pro držitele UUID procesu. Vrací pouze stav a bezpečný popis; nevrací payload ani logy.
+      description: Veřejná odpověď pro držitele UUID procesu. Vrací stav, bibliografická metadata na výslovný požadavek a odkaz na userspace stažení po dokončení. Stažení vyžaduje přihlášení vlastníka exportu.
       operationId: getUserRequestStatusData
       parameters:
         - name: token
@@ -1771,7 +1777,20 @@ paths:
           description: UUID procesu; v CDK obsahuje také prefix zdroje ve tvaru zdroj:UUID. Token slouží jako přístupový odkaz.
           schema:
             type: string
-            format: uuid
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Jazyk stavové hlášky podle Accept-Language. Další jazyky lze přidat lokalizačním souborem; výchozí jazyk je cs.
+          schema:
+            type: string
+            example: en
+        - name: includeMetadata
+          in: query
+          required: false
+          description: Pokud je true, odpověď doplní bibliografické údaje díla. Stavová stránka tuto možnost použije pouze při prvním načtení.
+          schema:
+            type: boolean
+            default: false
       responses:
         '200':
           description: Stav požadavku
@@ -1792,24 +1811,48 @@ paths:
                   label:
                     type: string
                     example: Export právě probíhá.
-                  pid:
+                  labelKey:
                     type: string
-                    description: PID původního díla, na které stavová stránka odkazuje.
-                    example: uuid:a3f2b431-c220-11f1-b97a-6ea7be0fde5b
-                  processTitle:
-                    type: string
-                    description: Titulek procesu vrácený Process Managerem.
-                    example: Generování PDF pro uživatele, PID uuid:a3f2b431-c220-11f1-b97a-6ea7be0fde5b
+                    description: Klíč lokalizované stavové hlášky, který lze použít i v přizpůsobené šabloně.
+                    example: status.running
                   terminal:
                     type: boolean
                     example: false
-                  updated:
+                  downloadUrl:
                     type: string
-                    description: Čas posledního známého přechodu stavu, pokud je dostupný.
-                  documentUrl:
+                    format: uri-reference
+                    description: Odkaz ke stažení vygenerovaného souboru, dostupný po dokončení exportu.
+                  available:
+                    type: boolean
+                    description: Zda je výstupní PDF, EPUB nebo textový soubor aktuálně dostupný ke stažení. Pole se vrací po ověření úložiště.
+                  sourceAcronym:
+                    type: string
+                    description: Akronym knihovny z konfigurace standardní instance nebo prefixu tokenu v CDK.
+                  sourceName:
+                    type: string
+                    description: Název zdroje v CDK; u standardní instance se zobrazuje její akronym.
+                  sourceIconUrl:
                     type: string
                     format: uri
-                    description: Odkaz na původní dílo v rozhraní Krameria.
+                    description: Logo zdrojové knihovny načtené z Registru Krameriů podle akronymu.
+                  workUrl:
+                    type: string
+                    format: uri-reference
+                    description: Odkaz na záznam díla v klientovi digitální knihovny, pokud je nastavena klientská adresa.
+                  metadata:
+                    type: object
+                    description: Bibliografické údaje díla, vracené jen při includeMetadata=true.
+                    properties:
+                      title:
+                        type: string
+                      author:
+                        type: string
+                      publisher:
+                        type: string
+                      publicationPlace:
+                        type: string
+                      year:
+                        type: string
         '404':
           description: Neexistující nebo neplatný token
 
@@ -1914,12 +1957,39 @@ paths:
 
 
   /userrequests/userspace/{token}/{docType}:
+    head:
+      tags:
+        - Uživatelské požadavky
+      summary: Ověření dostupnosti exportovaného souboru
+      description: Zkontroluje, zda je soubor stále dostupný, bez přenosu jeho obsahu.
+      operationId: headUserFileAvailability
+      parameters:
+        - name: token
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: docType
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [ "pdf", "epub", "text" ]
+      responses:
+        '200':
+          description: Soubor je dostupný
+        '400':
+          description: Neplatný typ souboru
+        '404':
+          description: Soubor už není dostupný
     get:
       tags:
         - Uživatelské požadavky
       summary:  Získání uživatlských dat
-      description: ⚠️ Swagger UI nepodporuje streamované stahování velkých souborů.  Použijte přímý URL nebo curl.
+      description: Stažení vyžaduje Bearer token přihlášeného uživatele, který je vlastníkem exportu. Swagger UI nepodporuje streamované stahování velkých souborů; použijte průvodku nebo curl s autorizací.
       operationId: getUserFile
+      security:
+        - BearerAuth: []
       parameters:
         - name: token
           in: path
@@ -1936,8 +2006,6 @@ paths:
             type: string
             enum: [ "pdf","epub","text" ]
             example: "pdf"
-
-
       responses:
         '200':
           description: Ziska soubor
@@ -1958,3 +2026,12 @@ paths:
           description: Neplatny typ souboru
         '404':
           description: Neexistujici soubor
+        '401':
+          description: Uživatel není přihlášen
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

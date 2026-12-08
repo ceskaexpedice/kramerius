@@ -1904,15 +1904,27 @@ public class ItemsResource extends AbstractItemsResource {
         String clientUrl = KConfiguration.getInstance().getConfiguration().getString("client", "");
         while (clientUrl.endsWith("/")) clientUrl = clientUrl.substring(0, clientUrl.length() - 1);
         String documentUrl = StringUtils.isAnyString(clientUrl) ? clientUrl + "/uuid/" + pid : "";
+        String adminEmail = config.getString("generate.notification.queued.email.contact",
+                config.getString("administrator.email", ""));
+        String adminContact = StringUtils.isAnyString(adminEmail)
+                ? "V p\u0159\u00edpad\u011b dotaz\u016f kontaktujte spr\u00e1vce digit\u00e1ln\u00ed knihovny: $adminEmail$\n" : "";
         String subject = config.getString("generate.notification.queued.email.subject",
-                "Potvrzení zařazení exportu");
+                "Potvrzen\u00ed za\u0159azen\u00ed exportu");
         String body = config.getString("generate.notification.queued.email.body",
-                "Dobrý den,\n\nVáš požadavek na export díla $pid$"
-                        + (StringUtils.isAnyString(documentUrl) ? "\nDílo: $clientUrl$" : "")
-                        + " byl zařazen do fronty. Stav požadavku můžete sledovat zde:\n$statusUrl$"
-                        + "\n\nPo dokončení exportu Vám zašleme další zprávu.");
+                "Dobr\u00fd den,\n\nV\u00e1\u0161 po\u017eadavek na export byl p\u0159ijat a za\u0159azen do fronty.\n\n"
+                        + "Pr\u016fb\u011bh exportu m\u016f\u017eete sledovat na str\u00e1nce pr\u016fvodky:\n$statusUrl$\n\n"
+                        + "Pr\u016fvodku m\u016f\u017eete nechat otev\u0159enou, nebo ji zav\u0159\u00edt a vy\u010dkat na e-mail s informac\u00ed o dokon\u010den\u00ed exportu.\n\n"
+                        + (StringUtils.isAnyString(documentUrl) ? "D\u00edlo v digit\u00e1ln\u00ed knihovn\u011b: $clientUrl$\n" : "")
+                        + "$adminContact$\nPID: $pid$\n\nKramerius");
+        if (!body.contains("$statusUrl$")) {
+            body += "\n\nPr\u016fb\u011bh exportu m\u016f\u017eete sledovat na str\u00e1nce pr\u016fvodky:\n$statusUrl$";
+        }
         body = body.replace("$pid$", pid).replace("$statusUrl$", statusUrl)
-                .replace("$clientUrl$", documentUrl);
+                .replace("$clientUrl$", documentUrl)
+                .replace("$adminContact$", adminContact)
+                .replace("$adminEmail$", adminEmail);
+
+
 
         try {
             Session session = new MailerImpl().getSession(null, null);

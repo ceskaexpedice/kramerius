@@ -3,6 +3,7 @@ package cz.incad.kramerius.rest.apiNew.client.v70;
 import com.google.inject.Inject;
 import cz.incad.kramerius.processes.client.ProcessManagerClient;
 import cz.incad.kramerius.processes.client.ProcessManagerMapper;
+import cz.incad.kramerius.processes.notifications.GenerationMetadata;
 import cz.incad.kramerius.security.User;
 import cz.inovatika.dochub.DocumentType;
 import cz.inovatika.dochub.UserContentBundle;
@@ -21,7 +22,9 @@ import javax.ws.rs.core.CacheControl;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.URI;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.logging.Logger;
 
@@ -64,27 +67,12 @@ public class UsersRequestsResource extends ClientApiResource {
     @GET
     @Path("status/{token}")
     @Produces(MediaType.TEXT_HTML + ";charset=utf-8")
-    public Response processStatusPage(@PathParam("token") String token) {
+    public Response processStatusPage(@PathParam("token") String token,
+                                      @HeaderParam("Accept-Language") Locale locale) {
         if (!isValidProcessToken(token)) {
             throw new NotFoundException();
         }
-        String html = "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\">"
-                + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Stav exportu</title>"
-                + "<style>body{font:16px system-ui,sans-serif;max-width:42rem;margin:12vh auto;padding:0 1.25rem;color:#202124}"
-                + "h1{font-size:1.6rem}#state{font-size:1.2rem;font-weight:600;display:flex;gap:.6rem;align-items:center}#icon{font-size:1.5rem}.muted{color:#5f6368}</style></head><body>"
-                + "<h1>Stav vašeho požadavku</h1><p id=\"state\"><span id=\"icon\" aria-hidden=\"true\">⏳</span><span id=\"label\">Načítám stav…</span></p>"
-                + "<p id=\"pid\"></p><p id=\"process-title\" class=\"muted\"></p><p id=\"detail\" class=\"muted\"></p><p id=\"download\"></p>"
-                + "<script>(function(){const label=document.getElementById('label'),icon=document.getElementById('icon'),detail=document.getElementById('detail');"
-                + "const pid=document.getElementById('pid'),processTitle=document.getElementById('process-title');"
-                + "const download=document.getElementById('download');const url=window.location.pathname+'/data';"
-                + "function poll(){fetch(url,{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw new Error();return r.json()})"
-                + ".then(d=>{label.textContent=d.label;detail.textContent=d.updated||'';processTitle.textContent=d.processTitle||'';"
-                + "icon.textContent=({PLANNED:'🕒',QUEUED:'🕒',PENDING:'🕒',RUNNING:'🔄',STARTED:'🔄',FAILED:'❌',ERROR:'❌',SUCCESS:'✅',SUCCESSED:'✅',SUCCEEDED:'✅',FINISHED:'✅',COMPLETED:'✅',CANCELLED:'⚪',CANCELED:'⚪'})[d.status]||'ℹ️';"
-                + "if(d.pid&&d.documentUrl){const a=document.createElement('a');a.href=d.documentUrl;a.textContent=d.pid;a.title='Otevřít původní dílo';pid.replaceChildren(a)}"
-                + "if(d.downloadUrl){const a=document.createElement('a');a.href=d.downloadUrl;a.textContent='Stáhnout soubor';download.replaceChildren(a)}"
-                + "if(!d.terminal)setTimeout(poll,5000)})"
-                + ".catch(()=>{label.textContent='Stav se nepodařilo načíst. Zkusíme to znovu.';icon.textContent='⚠️';setTimeout(poll,10000)})}poll()})();</script>"
-                + "</body></html>";
+        String html = UserRequestStatusPageHtml.render(locale);
         return noCache(Response.ok(html, MediaType.TEXT_HTML_TYPE)).build();
     }
 
@@ -92,7 +80,9 @@ public class UsersRequestsResource extends ClientApiResource {
     @GET
     @Path("status/{token}/data")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response processStatusData(@PathParam("token") String token) {
+    public Response processStatusData(@PathParam("token") String token,
+                                      @HeaderParam("Accept-Language") Locale locale,
+                                      @QueryParam("includeMetadata") boolean includeMetadata) {
         if (!isValidProcessToken(token)) {
             throw new NotFoundException();
         }
@@ -102,42 +92,116 @@ public class UsersRequestsResource extends ClientApiResource {
         }
         String status = process.optString(ProcessManagerMapper.PCP_STATUS, "UNKNOWN").toUpperCase(java.util.Locale.ROOT);
         String label;
+        String labelKey;
         boolean terminal;
         switch (status) {
             case "PLANNED": case "QUEUED": case "PENDING":
-                label = "Požadavek čeká ve frontě."; terminal = false; break;
+                labelKey = "status.waiting"; terminal = false; break;
             case "RUNNING": case "STARTED":
-                label = "Export právě probíhá."; terminal = false; break;
+                labelKey = "status.running"; terminal = false; break;
             case "SUCCESS": case "SUCCESSED": case "SUCCEEDED": case "FINISHED": case "COMPLETED":
-                label = "Export byl dokončen."; terminal = true; break;
+                labelKey = "status.checking"; terminal = false; break;
             case "FAILED": case "ERROR":
-                label = "Export se nepodařilo dokončit."; terminal = true; break;
+                labelKey = "status.failed"; terminal = true; break;
             case "CANCELLED": case "CANCELED":
-                label = "Požadavek byl zrušen."; terminal = true; break;
+                labelKey = "status.cancelled"; terminal = true; break;
             default:
-                label = "Stav požadavku: " + status; terminal = false;
+                labelKey = "status.unknown"; terminal = false;
         }
-        JSONObject result = new JSONObject().put("status", status).put("label", label).put("terminal", terminal);
-        result.put("processTitle", process.optString(ProcessManagerMapper.PCP_DESCRIPTION, ""));
-        if (process.has("finished")) result.put("updated", process.optString("finished"));
-        else if (process.has("started")) result.put("updated", process.optString("started"));
-        String pid = process.optJSONObject(ProcessManagerMapper.PCP_PAYLOAD) != null
-                ? process.getJSONObject(ProcessManagerMapper.PCP_PAYLOAD).optString("pid", null) : null;
-        if (pid != null) result.put("pid", pid);
-        String documentUrl = buildDocumentUrl(pid);
-        if (documentUrl != null) result.put("documentUrl", documentUrl);
+        label = UserRequestStatusPageHtml.message(locale, labelKey) + ("status.unknown".equals(labelKey) ? " " + status : "");
+        JSONObject result = new JSONObject().put("status", status).put("label", label).put("labelKey", labelKey).put("terminal", terminal);
+        JSONObject payload = process.optJSONObject(ProcessManagerMapper.PCP_PAYLOAD);
+        String pid = payload != null ? payload.optString("pid", null) : null;
+        if (includeMetadata && pid != null) {
+            String acronym = cz.incad.kramerius.utils.conf.KConfiguration.getInstance()
+                    .getConfiguration().getString("acronym", "");
+            if (acronym.matches("[A-Za-z0-9_-]{1,64}")) {
+                result.put("sourceAcronym", acronym);
+                result.put("sourceName", acronym);
+                result.put("sourceIconUrl", "https://registr.digitalniknihovna.cz/api/libraries/" + acronym.toLowerCase(java.util.Locale.ROOT) + "/logo");
+            }
+            String client = cz.incad.kramerius.utils.conf.KConfiguration.getInstance()
+                    .getConfiguration().getString("client", "");
+            String workUrl = UserRequestStatusPageHtml.workUrl(client, pid);
+            if (workUrl != null) result.put("workUrl", workUrl);
+            try {
+                JSONObject metadata = GenerationMetadata.fromSolrResponse(solrAccess.getJSONSolrDataByPid(pid), pid);
+                if (GenerationMetadata.hasDisplayableValues(metadata, pid)) result.put("metadata", metadata);
+            } catch (IOException e) {
+                LOGGER.warning("Unable to load bibliographic metadata for export status page, pid=" + pid + ": " + e.getMessage());
+            }
+        }
+        if (isSuccessfulStatus(status) && pid != null) {
+            String user = payload != null ? payload.optString("user", null) : null;
+            if (user == null || user.isEmpty()) user = process.optString(ProcessManagerMapper.PCP_OWNER_ID_SCH, null);
+            String documentType = documentType(process.optString(ProcessManagerMapper.PCP_PROFILE_ID, ""));
+            if (user != null && documentType != null) {
+                String stoken = null;
+                try {
+                    stoken = userContentSpace.getToken(pid, user);
+                    DocumentType type = DocumentType.valueOf(documentType.toUpperCase(java.util.Locale.ROOT));
+                    boolean available = isUserBundleAvailable(user, stoken, type);
+                    result.put("available", available);
+                    if (available) {
+                        String apiUrl = apiClientPath();
+                        if (apiUrl != null) {
+                            result.put("downloadUrl", apiUrl + "/userrequests/userspace/" + stoken + "/" + documentType);
+                            result.put("label", UserRequestStatusPageHtml.message(locale, "status.ready"));
+                            result.put("labelKey", "status.ready");
+                            result.put("terminal", true);
+                        }
+                    } else {
+                        result.put("label", UserRequestStatusPageHtml.message(locale, "status.fileMissing"));
+                        result.put("labelKey", "status.fileMissing");
+                        result.put("terminal", true);
+                    }
+                } catch (Exception e) {
+                    LOGGER.warning("Unable to check exported file availability for process " + stoken + ": " + e.getMessage());
+                }
+            } else {
+                result.put("label", UserRequestStatusPageHtml.message(locale, "status.complete"));
+                result.put("labelKey", "status.complete");
+                result.put("terminal", true);
+            }
+        }
         return noCache(Response.ok(result.toString(), MediaType.APPLICATION_JSON_TYPE)).build();
     }
 
-    private static String buildDocumentUrl(String pid) {
-        if (pid == null || !pid.matches("[A-Za-z0-9:_-]{1,256}")) return null;
+    private static boolean isSuccessfulStatus(String status) {
+        return "SUCCESS".equals(status) || "SUCCEEDED".equals(status)
+                || "FINISHED".equals(status) || "COMPLETED".equals(status) || "SUCCESSED".equals(status);
+    }
+
+    private boolean isUserBundleAvailable(String user, String token, DocumentType type) throws IOException {
+        for (UserContentBundle bundle : userContentSpace.listBundles(user)) {
+            if (token.equals(bundle.getToken()) && type == bundle.getType()) {
+                return bundle.isAvailable();
+            }
+        }
+        return false;
+    }
+
+    private static String documentType(String profileId) {
+        switch (profileId) {
+            case "generate_pdf": return "pdf";
+            case "special_needs_ebook": return "epub";
+            case "special_needs_text": return "text";
+            default: return null;
+        }
+    }
+
+    private static String apiClientPath() {
         String apiUrl = cz.incad.kramerius.utils.conf.KConfiguration.getInstance()
                 .getConfiguration().getString("api.client.point");
         if (apiUrl == null || apiUrl.isEmpty()) return null;
-        String apiSuffix = "/api/client/v7.0";
-        if (apiUrl.endsWith(apiSuffix)) apiUrl = apiUrl.substring(0, apiUrl.length() - apiSuffix.length());
-        while (apiUrl.endsWith("/")) apiUrl = apiUrl.substring(0, apiUrl.length() - 1);
-        return apiUrl + "/uuid/" + pid;
+        try {
+            String path = URI.create(apiUrl).getRawPath();
+            if (path == null || path.isEmpty()) return null;
+            while (path.endsWith("/")) path = path.substring(0, path.length() - 1);
+            return path;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     private static boolean isValidProcessToken(String token) {
@@ -207,6 +271,27 @@ public class UsersRequestsResource extends ClientApiResource {
             throw new cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException("Invalid document type: " + docTypeStr);
         }
         User user = this.userProvider.get();
+        String requestingUser = user != null && !"not_logged".equals(user.getLoginname())
+                ? user.getLoginname() : null;
+        if (requestingUser == null) {
+            throw new NotFoundException();
+        }
+        return userspaceForUser(token, docTypeStr, requestingUser);
+    }
+
+    /** Called only by the authenticated CDK forward channel; the source still checks the bundle owner. */
+    public Response userspaceTrusted(String token, String docTypeStr, String owner) {
+        if (owner == null || owner.isEmpty()) throw new NotFoundException();
+        return userspaceForUser(token, docTypeStr, owner);
+    }
+
+    private Response userspaceForUser(String token, String docTypeStr, String requestingUser) {
+        DocumentType docType;
+        try {
+            docType = DocumentType.valueOf(docTypeStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException("Invalid document type: " + docTypeStr);
+        }
 
         if (!this.userContentSpace.exists(token, docType)) {
             return Response.status(Response.Status.NOT_FOUND)
@@ -215,10 +300,10 @@ public class UsersRequestsResource extends ClientApiResource {
                     .build();
         }
         try {
-            Optional<InputStream> bundle = this.userContentSpace.getBundle(token, user.getLoginname(), docType);
+            Optional<InputStream> bundle = this.userContentSpace.getBundle(token, requestingUser, docType);
             if (!bundle.isPresent()) {
                 return Response.status(Response.Status.NOT_FOUND)
-                        .entity(new JSONObject().put("error", "Bundle for token=" + token + ", user=" + user.getLoginname() + " and docType=" + docType + " not found").toString())
+                        .entity(new JSONObject().put("error", "Bundle for token=" + token + " and docType=" + docType + " not found").toString())
                         .type(MediaType.APPLICATION_JSON)
                         .build();
             }
@@ -227,8 +312,18 @@ public class UsersRequestsResource extends ClientApiResource {
             StreamingOutput stream = output -> {
                 try (is) {
                     is.transferTo(output);
+                    output.flush();
                 } catch (Exception e) {
                     throw new WebApplicationException(e);
+                }
+                boolean deleteAfterDownload = cz.incad.kramerius.utils.conf.KConfiguration.getInstance()
+                        .getConfiguration().getBoolean("dochub.user.delete.after.download", false);
+                if (deleteAfterDownload) {
+                    try {
+                        userContentSpace.deleteBundle(token, docType);
+                    } catch (IOException e) {
+                        LOGGER.warning("Downloaded user bundle could not be deleted, token=" + token + ": " + e.getMessage());
+                    }
                 }
             };
             return Response.ok(stream)
@@ -249,5 +344,20 @@ public class UsersRequestsResource extends ClientApiResource {
         } catch (Exception e) {
             throw new WebApplicationException(e);
         }
+    }
+
+    /** Checks whether a generated export still exists without streaming its contents. */
+    @HEAD
+    @Path("userspace/{spacetoken}/{docType}")
+    public Response userspaceHead(@PathParam("spacetoken") String token, @PathParam("docType") String docTypeStr) {
+        DocumentType docType;
+        try {
+            docType = DocumentType.valueOf(docTypeStr.toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException("Invalid document type: " + docTypeStr);
+        }
+        return userContentSpace.exists(token, docType)
+                ? Response.ok().build()
+                : Response.status(Response.Status.NOT_FOUND).build();
     }
 }

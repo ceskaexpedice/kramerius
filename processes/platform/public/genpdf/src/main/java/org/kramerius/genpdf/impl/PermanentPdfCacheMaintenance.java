@@ -46,8 +46,12 @@ final class PermanentPdfCacheMaintenance {
 
         if (usableBytes < reserveBytes) {
             throw new IOException("Permanent PDF cache was evicted, but free space is still below the configured reserve: "
-                    + usableBytes + " bytes available, " + reserveBytes + " bytes required");
+                    + formatGib(usableBytes) + " GiB available, " + formatGib(reserveBytes) + " GiB required");
         }
+    }
+
+    private static String formatGib(long bytes) {
+        return String.format(java.util.Locale.ROOT, "%.2f", bytes / (1024.0 * 1024.0 * 1024.0));
     }
 
     private static List<CacheFile> findCachedPdfs(Path root) throws IOException {

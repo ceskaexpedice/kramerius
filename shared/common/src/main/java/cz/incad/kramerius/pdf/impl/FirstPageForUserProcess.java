@@ -295,11 +295,11 @@ public class FirstPageForUserProcess extends AbstractPDFRenderSupport implements
         // hlavni nazev
         List<FirstPagePDFServiceImpl.DetailItem> details = new ArrayList<FirstPagePDFServiceImpl.DetailItem>();
         LinkedHashSet<String> maintitles = detailItemValues.get(TitleBuilder.MODS_TITLE);
-        String key =  maintitles != null && maintitles.size() > 1 ? resourceBundle.getString("pdf.fp.titles") :  resourceBundle.getString("pdf.fp.title");
         if (maintitles != null && (!maintitles.isEmpty())) {
-            details.add(new FirstPagePDFServiceImpl.DetailItem(key, vals(maintitles).toString()));
+            fpvo.setDocumentTitle(vals(maintitles).toString());
         }
 
+        String key;
         String[] props = renderedProperties(true);
         for(String prop: props) {
             LinkedHashSet<String> vals = detailItemValues.get(prop);

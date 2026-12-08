@@ -28,6 +28,7 @@ api project(':processes:licenses-sync')
     api 'com.fasterxml.jackson.core:jackson-databind:2.8.1'
 
     api 'commons-codec:commons-codec:1.5'
+    implementation 'org.commonmark:commonmark:0.26.0'
 
     api "org.keycloak:keycloak-servlet-filter-adapter:${keycloakversion}"
     api "org.keycloak:keycloak-authz-client:${keycloakversion}"

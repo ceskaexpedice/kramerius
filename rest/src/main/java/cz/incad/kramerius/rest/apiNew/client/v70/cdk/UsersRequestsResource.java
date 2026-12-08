@@ -3,7 +3,9 @@ package cz.incad.kramerius.rest.apiNew.client.v70.cdk;
 import com.google.inject.Inject;
 import cz.incad.kramerius.processes.notifications.GenerationNotification;
 import cz.incad.kramerius.processes.notifications.GenerationNotificationDispatcher;
+import cz.incad.kramerius.processes.notifications.GenerationMetadata;
 import cz.incad.kramerius.rest.apiNew.client.v70.ClientApiResource;
+import cz.incad.kramerius.rest.apiNew.client.v70.UserRequestStatusPageHtml;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.Instances;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.OneInstance;
 import cz.incad.kramerius.rest.apiNew.client.v70.redirection.item.ProxyItemHandler;
@@ -38,8 +40,10 @@ import javax.ws.rs.core.Response;
 import javax.ws.rs.core.StreamingOutput;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -89,6 +93,11 @@ public class UsersRequestsResource extends ClientApiResource {
         String downloadCDKToken = payload.optString("downloadCDKToken", null);
         //String downloadUrl = payload.optString("downloadUrl", null);
         String documentType = payload.optString("documentType", null);
+        String processId = payload.optString("processId", null);
+        String apiBase = KConfiguration.getInstance().getConfiguration().getString("api.client.point", "");
+        while (apiBase.endsWith("/")) apiBase = apiBase.substring(0, apiBase.length() - 1);
+        String statusUrl = StringUtils.isAnyString(processId) && StringUtils.isAnyString(apiBase)
+                ? apiBase + "/userrequests/status/" + source + DELIMITER + processId : "";
 
         LOGGER.fine("Payload "+payload.toString()+"\n\n");
 
@@ -107,6 +116,8 @@ public class UsersRequestsResource extends ClientApiResource {
                         .downloadUrl(link)
                         .title(payload.optString("title", payload.optString("filename", null)))
                         .source(source)
+                        .processId(processId)
+                        .statusUrl(statusUrl)
                         .build(),
                 GenerationNotificationDispatcher.MODE_LOCAL,
                 null,
@@ -152,30 +163,19 @@ public class UsersRequestsResource extends ClientApiResource {
     @GET
     @Path("status/{token}")
     @Produces(MediaType.TEXT_HTML + ";charset=utf-8")
-    public Response processStatusPage(@PathParam("token") String token) {
+    public Response processStatusPage(@PathParam("token") String token,
+                                      @HeaderParam("Accept-Language") Locale locale) {
         if (!isValidProcessToken(token)) throw new NotFoundException();
-        String html = "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\">"
-                + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Stav exportu</title>"
-                + "<style>body{font:16px system-ui,sans-serif;max-width:42rem;margin:12vh auto;padding:0 1.25rem;color:#202124}"
-                + "h1{font-size:1.6rem}#state{font-size:1.2rem;font-weight:600;display:flex;gap:.6rem;align-items:center}#icon{font-size:1.5rem}.muted{color:#5f6368}</style></head><body>"
-                + "<h1>Stav vašeho požadavku</h1><p id=\"state\"><span id=\"icon\" aria-hidden=\"true\">⏳</span><span id=\"label\">Načítám stav…</span></p>"
-                + "<p id=\"pid\"></p><p id=\"process-title\" class=\"muted\"></p><p id=\"detail\" class=\"muted\"></p><p id=\"download\"></p>"
-                + "<script>(function(){const label=document.getElementById('label'),icon=document.getElementById('icon'),detail=document.getElementById('detail');"
-                + "const pid=document.getElementById('pid'),processTitle=document.getElementById('process-title'),download=document.getElementById('download');"
-                + "function poll(){fetch(window.location.pathname+'/data',{cache:'no-store',credentials:'omit'})"
-                + ".then(r=>{if(!r.ok)throw new Error();return r.json()}).then(d=>{label.textContent=d.label;detail.textContent=d.updated||'';processTitle.textContent=d.processTitle||'';"
-                + "icon.textContent=({PLANNED:'🕒',QUEUED:'🕒',PENDING:'🕒',RUNNING:'🔄',STARTED:'🔄',FAILED:'❌',ERROR:'❌',SUCCESS:'✅',SUCCESSED:'✅',SUCCEEDED:'✅',FINISHED:'✅',COMPLETED:'✅',CANCELLED:'⚪',CANCELED:'⚪'})[d.status]||'ℹ️';"
-                + "if(d.pid&&d.documentUrl){const a=document.createElement('a');a.href=d.documentUrl;a.textContent=d.pid;a.title='Otevřít původní dílo';pid.replaceChildren(a)}"
-                + "if(d.downloadUrl){const a=document.createElement('a');a.href=d.downloadUrl;a.textContent='Stáhnout soubor';download.replaceChildren(a)}"
-                + "if(!d.terminal)setTimeout(poll,5000)}).catch(()=>{label.textContent='Stav se nepodařilo načíst. Zkusíme to znovu.';icon.textContent='⚠️';setTimeout(poll,10000)})}poll()})();</script>"
-                + "</body></html>";
+        String html = UserRequestStatusPageHtml.render(locale);
         return noCache(Response.ok(html, MediaType.TEXT_HTML_TYPE)).build();
     }
 
     @GET
     @Path("status/{token}/data")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response processStatusData(@PathParam("token") String token) {
+    public Response processStatusData(@PathParam("token") String token,
+                                      @HeaderParam("Accept-Language") Locale locale,
+                                      @QueryParam("includeMetadata") boolean includeMetadata) {
         if (!isValidProcessToken(token)) throw new NotFoundException();
         Response remote = requests(token);
         if (remote.getStatus() != Response.Status.OK.getStatusCode()) {
@@ -189,29 +189,44 @@ public class UsersRequestsResource extends ClientApiResource {
         }
         String status = process.optString("status", "UNKNOWN").toUpperCase(java.util.Locale.ROOT);
         String label;
+        String labelKey;
         boolean terminal;
         switch (status) {
             case "PLANNED": case "QUEUED": case "PENDING":
-                label = "Požadavek čeká ve frontě."; terminal = false; break;
+                labelKey = "status.waiting"; terminal = false; break;
             case "RUNNING": case "STARTED":
-                label = "Export právě probíhá."; terminal = false; break;
+                labelKey = "status.running"; terminal = false; break;
             case "SUCCESS": case "SUCCESSED": case "SUCCEEDED": case "FINISHED": case "COMPLETED":
-                label = "Proces je dokončen, ověřuji dostupnost souboru."; terminal = false; break;
+                labelKey = "status.checking"; terminal = false; break;
             case "FAILED": case "ERROR":
-                label = "Export se nepodařilo dokončit."; terminal = true; break;
+                labelKey = "status.failed"; terminal = true; break;
             case "CANCELLED": case "CANCELED":
-                label = "Požadavek byl zrušen."; terminal = true; break;
+                labelKey = "status.cancelled"; terminal = true; break;
             default:
-                label = "Stav požadavku: " + status; terminal = false;
+                labelKey = "status.unknown"; terminal = false;
         }
-        JSONObject result = new JSONObject().put("status", status).put("label", label).put("terminal", terminal);
-        result.put("processTitle", process.optString("description", ""));
-        if (process.has("finished")) result.put("updated", process.optString("finished"));
-        else if (process.has("started")) result.put("updated", process.optString("started"));
+        label = UserRequestStatusPageHtml.message(locale, labelKey) + ("status.unknown".equals(labelKey) ? " " + status : "");
+        JSONObject result = new JSONObject().put("status", status).put("label", label).put("labelKey", labelKey).put("terminal", terminal);
         JSONObject payload = process.optJSONObject("payload");
-        String documentUrl = buildDocumentUrl(payload != null ? payload.optString("pid", null) : null);
-        if (payload != null && payload.has("pid")) result.put("pid", payload.optString("pid"));
-        if (documentUrl != null) result.put("documentUrl", documentUrl);
+        if (includeMetadata) {
+            String source = token.substring(0, token.indexOf(DELIMITER));
+            addSourceLibraryInfo(result, source);
+            if (payload != null) {
+                String pid = payload.optString("pid", null);
+                if (pid != null) {
+                    String client = KConfiguration.getInstance().getConfiguration()
+                            .getString("cdk.collections.sources." + source + ".client", "");
+                    String workUrl = UserRequestStatusPageHtml.workUrl(client, pid);
+                    if (workUrl != null) result.put("workUrl", workUrl);
+                    try {
+                        JSONObject metadata = GenerationMetadata.fromSolrResponse(solrAccess.getJSONSolrDataByPid(pid), pid);
+                        if (GenerationMetadata.hasDisplayableValues(metadata, pid)) result.put("metadata", metadata);
+                    } catch (IOException e) {
+                        LOGGER.log(Level.FINE, "Unable to load bibliographic metadata for export status page, pid=" + pid, e);
+                    }
+                }
+            }
+        }
         if (isSuccessfulStatus(status) && payload != null) {
             String source = token.substring(0, token.indexOf(DELIMITER));
             String pid = payload.optString("pid", null);
@@ -222,12 +237,20 @@ public class UsersRequestsResource extends ClientApiResource {
                     String downloadToken = userContentSpace.getToken(pid, user);
                     ProxyItemHandler sourceHandler = findRedirectHandler(source);
                     if (sourceHandler != null) {
-                        Response file = sourceHandler.requestsUserSpace(downloadToken, documentType);
+                        Response file = sourceHandler.requestsUserSpaceHead(downloadToken, documentType);
                         if (file.getStatus() == Response.Status.OK.getStatusCode()) {
-                            String apiBase = KConfiguration.getInstance().getConfiguration().getString("api.client.point");
-                            result.put("downloadUrl", apiBase + "/userrequests/userspace/" + source + DELIMITER
-                                    + downloadToken + "/" + documentType);
-                            result.put("label", "Export byl dokončen, soubor je připraven ke stažení.");
+                            result.put("available", true);
+                            String apiBase = apiClientPath();
+                            if (apiBase != null) {
+                                result.put("downloadUrl", apiBase + "/userrequests/userspace/" + source + DELIMITER + downloadToken + "/" + documentType);
+                                result.put("label", UserRequestStatusPageHtml.message(locale, "status.ready"));
+                                result.put("labelKey", "status.ready");
+                                result.put("terminal", true);
+                            }
+                        } else if (file.getStatus() == Response.Status.NOT_FOUND.getStatusCode()) {
+                            result.put("available", false);
+                            result.put("label", UserRequestStatusPageHtml.message(locale, "status.fileMissing"));
+                            result.put("labelKey", "status.fileMissing");
                             result.put("terminal", true);
                         }
                     }
@@ -241,7 +264,7 @@ public class UsersRequestsResource extends ClientApiResource {
 
     private static boolean isSuccessfulStatus(String status) {
         return "SUCCESS".equals(status) || "SUCCEEDED".equals(status)
-                || "FINISHED".equals(status) || "COMPLETED".equals(status);
+                || "FINISHED".equals(status) || "COMPLETED".equals(status) || "SUCCESSED".equals(status);
     }
 
     private static String documentType(String profileId) {
@@ -270,14 +293,33 @@ public class UsersRequestsResource extends ClientApiResource {
         return token != null && token.matches("[A-Za-z0-9_-]{1,64}:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}");
     }
 
-    private static String buildDocumentUrl(String pid) {
-        if (pid == null || !pid.matches("[A-Za-z0-9:_-]{1,256}")) return null;
+    private static String apiClientPath() {
         String apiUrl = KConfiguration.getInstance().getConfiguration().getString("api.client.point");
         if (!StringUtils.isAnyString(apiUrl)) return null;
-        String apiSuffix = "/api/client/v7.0";
-        if (apiUrl.endsWith(apiSuffix)) apiUrl = apiUrl.substring(0, apiUrl.length() - apiSuffix.length());
-        while (apiUrl.endsWith("/")) apiUrl = apiUrl.substring(0, apiUrl.length() - 1);
-        return apiUrl + "/uuid/" + pid;
+        try {
+            String path = URI.create(apiUrl).getRawPath();
+            if (path == null || path.isEmpty()) return null;
+            while (path.endsWith("/")) path = path.substring(0, path.length() - 1);
+            return path;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private void addSourceLibraryInfo(JSONObject result, String source) {
+        OneInstance sourceInstance = instances != null ? instances.find(source) : null;
+        String acronym = sourceInstance != null ? sourceInstance.getName() : source;
+        String sourceName = source;
+        if (sourceInstance != null) {
+            String registeredName = sourceInstance.getRegistrInfo().get(OneInstance.NAME_CZE);
+            if (!StringUtils.isAnyString(registeredName)) {
+                registeredName = sourceInstance.getRegistrInfo().get(OneInstance.NAME_ENG);
+            }
+            if (StringUtils.isAnyString(registeredName)) sourceName = registeredName;
+        }
+        result.put("sourceAcronym", acronym);
+        result.put("sourceName", sourceName);
+        result.put("sourceIconUrl", "https://registr.digitalniknihovna.cz/api/libraries/" + acronym.toLowerCase(Locale.ROOT) + "/logo");
     }
 
     private static Response.ResponseBuilder noCache(Response.ResponseBuilder response) {
@@ -385,10 +427,15 @@ public class UsersRequestsResource extends ClientApiResource {
         String source = parts[0];
         String tokenWithoutSource = parts[1];
         DocumentType docType = parseDocumentType(docTypeStr);
+        User currentUser = userProvider.get();
+        if (currentUser == null || currentUser.getId() == -1 || currentUser.getLoginname() == null
+                || "not_logged".equals(currentUser.getLoginname())) {
+            throw new javax.ws.rs.NotAuthorizedException("Bearer");
+        }
         try {
             ProxyItemHandler redirectHandler = findRedirectHandler(source);
             if (redirectHandler != null) {
-                Response response = redirectHandler.requestsUserSpace(tokenWithoutSource, docTypeStr);
+                Response response = redirectHandler.requestsUserSpace(tokenWithoutSource, docTypeStr, currentUser.getLoginname());
                 if (response.getStatus() == Response.Status.OK.getStatusCode()) {
                     return Response.fromResponse(response)
                             .header("Content-Disposition", contentDisposition(tokenWithoutSource, docType))

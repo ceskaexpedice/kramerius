@@ -17,7 +17,9 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Logger;
 
 public class GenerationNotificationDispatcher {
@@ -94,12 +96,25 @@ public class GenerationNotificationDispatcher {
             text = mailConfiguration.defaultBody(k7DocUrl);
         }
 
+        String statusUrl = StringUtils.isAnyString(notification.getStatusUrl())
+                ? notification.getStatusUrl() : statusUrl(notification.getProcessId(), config);
+        if (!text.contains("$statusUrl$") && StringUtils.isAnyString(statusUrl)) {
+            text += "\n\nPrůvodku exportu otevřete zde:\n$statusUrl$";
+        }
+
         StringTemplate template = new StringTemplate(text);
         template.setAttribute("title", notification.getTitle());
+        template.setAttribute("author", notification.getAuthor());
+        template.setAttribute("publisher", notification.getPublisher());
+        template.setAttribute("publicationPlace", notification.getPublicationPlace());
+        template.setAttribute("year", notification.getYear());
+        template.setAttribute("metadata", metadataLines(notification));
+        template.setAttribute("clientUrl", notification.getClientUrl());
         template.setAttribute("filename", notification.getFilename());
         template.setAttribute("link", notification.getDownloadUrl());
         template.setAttribute("pid", notification.getPid());
         template.setAttribute("token", notification.getDownloadToken());
+        template.setAttribute("statusUrl", statusUrl);
 
         template.setAttribute("cdkToken", notification.getDownloadCDKToken());
         template.setAttribute("cdkSource", notification.getSource());
@@ -108,6 +123,22 @@ public class GenerationNotificationDispatcher {
             mailSender.send(senderEmail, Arrays.asList(notification.getEmail()), subject, template.toString());
         } catch (MessagingException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    private static String metadataLines(GenerationNotification notification) {
+        List<String> lines = new ArrayList<String>();
+        addMetadataLine(lines, "Dílo", notification.getTitle());
+        addMetadataLine(lines, "Autor", notification.getAuthor());
+        addMetadataLine(lines, "Vydavatel", notification.getPublisher());
+        addMetadataLine(lines, "Místo vydání", notification.getPublicationPlace());
+        addMetadataLine(lines, "Rok", notification.getYear());
+        return String.join("\n", lines);
+    }
+
+    private static void addMetadataLine(List<String> lines, String label, String value) {
+        if (StringUtils.isAnyString(value)) {
+            lines.add("- " + label + ": " + value.trim());
         }
     }
 
@@ -128,10 +159,42 @@ public class GenerationNotificationDispatcher {
         payload.put("downloadToken", notification.getDownloadToken());
         payload.put("downloadUrl", notification.getDownloadUrl());
         payload.put("title", notification.getTitle());
+        payload.put("author", notification.getAuthor());
+        payload.put("publisher", notification.getPublisher());
+        payload.put("publicationPlace", notification.getPublicationPlace());
+        payload.put("year", notification.getYear());
+        payload.put("clientUrl", notification.getClientUrl());
         payload.put("downloadCDKToken", notification.getDownloadCDKToken());
         payload.put("source", notification.getSource());
+        payload.put("processId", notification.getProcessId() != null ? notification.getProcessId() : currentProcessId());
 
         postJson(endpoint, payload);
+    }
+
+    private static String statusUrl(String processId, Configuration config) {
+        String id = StringUtils.isAnyString(processId) ? processId : currentProcessId();
+        if (!StringUtils.isAnyString(id)) return "";
+        String api = config.getString("api.client.point", "");
+        if (!StringUtils.isAnyString(api)) return "";
+        while (api.endsWith("/")) api = api.substring(0, api.length() - 1);
+        return api + "/userrequests/status/" + id;
+    }
+
+    /** Process API 1.5.x does not expose the active process id on PluginContext. */
+    private static String currentProcessId() {
+        try {
+            Class<?> holder = Class.forName("org.ceskaexpedice.processplatform.api.context.PluginContextHolder");
+            Object context = holder.getMethod("getContext").invoke(null);
+            if (context == null) return null;
+            java.lang.reflect.Field field = context.getClass().getDeclaredField("processConfiguration");
+            field.setAccessible(true);
+            Object configuration = field.get(context);
+            Object processId = configuration.getClass().getMethod("get", String.class).invoke(configuration, "processId");
+            return processId != null ? processId.toString() : null;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LOGGER.fine("Could not read the active process id for the completion email status link: " + e.getMessage());
+            return null;
+        }
     }
 
     private static void postJson(String urlString, JSONObject payload) {
