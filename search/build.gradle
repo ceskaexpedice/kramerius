@@ -151,10 +151,13 @@ task infofile(dependsOn: gitcall) {
     }
 }
 
-//processResources.dependsOn infofile
 
-//war.dependsOn infofile
-//processResources.dependsOn infofile
+configurations.findAll {!it.name.endsWith('jsr311-api')}.each { conf ->
+    conf.exclude group: "javax.ws.rs", module: "jsr311-api"
+}
+
+
+
 
 war {
     archiveBaseName.set('search')

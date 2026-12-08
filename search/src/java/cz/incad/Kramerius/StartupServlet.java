@@ -191,6 +191,7 @@ public class StartupServlet extends GuiceServlet {
 
     private void verifySolrSchemas() throws ServletException {
         KConfiguration configuration = KConfiguration.getInstance();
+        String configuredCores = configuration.getProperty("solr.schema.check.cores", "logs,search,processing");
         String logsUrl = configuration.getConfiguration().containsKey("k7.log.solr.point")
                 ? configuration.getProperty("k7.log.solr.point", "http://localhost:8983/solr/logs")
                 : configuration.getProperty("api.log.point", "http://localhost:8983/solr/logs");
@@ -206,16 +207,26 @@ public class StartupServlet extends GuiceServlet {
         client.setReadTimeout(timeout);
         List<String> problems = new ArrayList<>();
         try {
-            for (Map.Entry<String, String> core : coreUrls.entrySet()) {
+            for (String configuredCore : configuredCores.split(",")) {
+                String coreName = configuredCore.trim();
+                if (coreName.isEmpty()) {
+                    continue;
+                }
+                String coreUrl = coreUrls.get(coreName);
+                if (coreUrl == null) {
+                    problems.add("Unknown Solr core '" + coreName
+                            + "' in solr.schema.check.cores (supported: " + String.join(", ", coreUrls.keySet()) + ")");
+                    continue;
+                }
                 try {
                     SolrSchemaVerifier.SchemaCheckResult result =
-                            SolrSchemaVerifier.verifyCore(client, core.getKey(), core.getValue());
+                            SolrSchemaVerifier.verifyCore(client, coreName, coreUrl);
                     if (!result.isValid()) {
-                        problems.add(core.getKey() + " (" + core.getValue() + "): "
+                        problems.add(coreName + " (" + coreUrl + "): "
                                 + String.join("; ", result.getDifferences()));
                     }
                 } catch (Exception e) {
-                    problems.add(core.getKey() + " (" + core.getValue() + "): " + e.getMessage());
+                    problems.add(coreName + " (" + coreUrl + "): " + e.getMessage());
                 }
             }
         } finally {
@@ -226,7 +237,7 @@ public class StartupServlet extends GuiceServlet {
             throw new ServletException("Solr required-field check failed; Kramerius will not start:\n - "
                     + String.join("\n - ", problems));
         }
-        LOGGER.info("Required fields are present in logs, search, and processing cores.");
+        LOGGER.info("Required fields are present in configured Solr cores: " + configuredCores);
     }
 
     @Override

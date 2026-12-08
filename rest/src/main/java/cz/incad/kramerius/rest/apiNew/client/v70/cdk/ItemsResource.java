@@ -928,11 +928,21 @@ public class ItemsResource extends AbstractItemsResource {
 
     public ProxyItemHandler findRedirectHandler(String pid, String source) throws LexerException, IOException {
         if (source == null) {
-        	//source = defaultDocumentSource(pid);
-            source = documentSourceProvider.getDocumentSource(pid);
+            List<String> sources = documentSourceProvider.getDocumentSources(pid);
+            if (sources != null && !sources.isEmpty()) {
+                source = sources.stream()
+                        .filter(instances::isEnabledInstance)
+                        .findFirst()
+                        .orElse(sources.get(0));
+            } else {
+                source = documentSourceProvider.getDocumentSource(pid);
+            }
         }
         OneInstance found = source != null ? instances.find(source) : null;
         if (found!= null) {
+            if (!found.isConnected()) {
+                throw sourceUnavailable(source);
+            }
         	String remoteAddress = IPAddressUtils.getRemoteAddress(this.requestProvider.get(), KConfiguration.getInstance().getConfiguration());
         	ProxyItemHandler proxyHandler = found.createProxyItemHandler(this.userProvider.get(), this.apacheClient.get(), this.deleteTriggerSupport, this.solrAccess, source, pid, remoteAddress);
         	return proxyHandler;
@@ -940,6 +950,17 @@ public class ItemsResource extends AbstractItemsResource {
             LOGGER.log(Level.WARNING, String.format("No CDK source handler found for PID %s and source '%s'", pid, source));
         	return null;
         }
+    }
+
+    private WebApplicationException sourceUnavailable(String source) {
+        JSONObject error = new JSONObject();
+        error.put("code", "source_disabled");
+        error.put("source", source);
+        error.put("message", "The requested source is currently disabled");
+        return new WebApplicationException(Response.status(Response.Status.SERVICE_UNAVAILABLE)
+                .type(MediaType.APPLICATION_JSON_TYPE)
+                .entity(error.toString())
+                .build());
     }
 
 //    private String defaultDocumentSource(String pid) throws IOException {
@@ -1702,6 +1723,9 @@ public class ItemsResource extends AbstractItemsResource {
                     List<String> sources = documentSourceProvider.getDocumentSources(pid);
                     if (sources != null) {
                         for (String source : sources) {
+                            if (!instances.isEnabledInstance(source)) {
+                                continue;
+                            }
                             ProxyItemHandler sourceHandler = findRedirectHandler(pid, source);
                             if (sourceHandler != null) {
                                 boolean sourceReqEnabled = KConfiguration.getInstance().getConfiguration()
@@ -1769,6 +1793,15 @@ public class ItemsResource extends AbstractItemsResource {
             List<String> sources = documentSourceProvider.getDocumentSources(pid);
             if (sources != null) {
                 for (String source : sources) {
+                    if (!instances.isEnabledInstance(source)) {
+                        JSONObject retobject = new JSONObject();
+                        retobject.put("source", source);
+                        retobject.put("reqid", reqid);
+                        retobject.put("available", false);
+                        retobject.put("enabled", false);
+                        array.put(retobject);
+                        continue;
+                    }
                     ProxyItemHandler sourceHandler = findRedirectHandler(pid, source);
                     if (sourceHandler != null) {
                         boolean available =  isRequestAvailable(sourceHandler.getSource(), reqid);
@@ -1776,6 +1809,7 @@ public class ItemsResource extends AbstractItemsResource {
                         retobject.put("source", source); // cdk navic
                         retobject.put("reqid", reqid);
                         retobject.put("available", available);
+                        retobject.put("enabled", true);
                         array.put(retobject);
                     }
                 }

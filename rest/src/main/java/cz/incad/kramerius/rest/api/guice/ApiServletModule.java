@@ -163,6 +163,9 @@ public class ApiServletModule extends JerseyServletModule {
         }
 
         bind(cz.incad.kramerius.rest.apiNew.client.v70.SearchResource.class);
+        if (cdkServerMode) {
+            bind(cz.incad.kramerius.rest.apiNew.client.v70.SourcesResource.class);
+        }
         bind(cz.incad.kramerius.rest.apiNew.client.v70.UIConfigResource.class);
         bind(cz.incad.kramerius.rest.apiNew.client.v70.UIConfigContentResource.class);
         bind(cz.incad.kramerius.rest.apiNew.client.v70.ConfigResource.class);

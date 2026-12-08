@@ -135,13 +135,31 @@ public class IiifServlet extends AbstractImageServlet {
 
                 if (acronym == null) {
                     long sourceLookupStart = System.currentTimeMillis();
-                    acronym = this.documentProvider.getDocumentSource(pid);
+                    List<String> sources = this.documentProvider.getDocumentSources(pid);
+                    if (sources != null && !sources.isEmpty()) {
+                        acronym = sources.stream().filter(instances::isEnabledInstance).findFirst().orElse(sources.get(0));
+                    } else {
+                        acronym = this.documentProvider.getDocumentSource(pid);
+                    }
                     addSnapshot(infoJsonEvent, "source-resolution", sourceLookupStart, System.currentTimeMillis());
                     //acronym = defaultDocumentSource(pid);
                 }
 
                 if (infoJsonEvent != null && acronym != null) {
                     infoJsonEvent.addLabel(acronym);
+                }
+
+                OneInstance sourceInstance = acronym != null ? instances.find(acronym) : null;
+                if (sourceInstance != null && !sourceInstance.isConnected()) {
+                    if (infoJsonEvent != null) infoJsonEvent.setStatusCode(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+                    resp.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+                    resp.setContentType("application/json;charset=UTF-8");
+                    resp.getWriter().write(new JSONObject()
+                            .put("code", "source_disabled")
+                            .put("source", acronym)
+                            .put("message", "The requested source is currently disabled")
+                            .toString());
+                    return;
                 }
 
                 String forwardUrl = forwardUrl(acronym);

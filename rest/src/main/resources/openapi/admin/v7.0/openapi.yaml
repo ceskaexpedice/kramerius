@@ -110,6 +110,31 @@ components:
         value:
           type: string
 
+    SolrCoreConfigurationAndHealth:
+      type: object
+      required: [url, identifierField, usesCompositeId, health]
+      properties:
+        url:
+          type: string
+          nullable: true
+        identifierField:
+          type: string
+        usesCompositeId:
+          type: boolean
+        health:
+          type: object
+          required: [reachable, exists, identifierMatchesSchema, status]
+          properties:
+            reachable: { type: boolean }
+            exists: { type: boolean }
+            identifierMatchesSchema: { type: boolean }
+            schemaIdentifierField: { type: string }
+            status:
+              type: string
+              enum: [not_configured, schema_unavailable, unavailable, up, identifier_mismatch]
+            error:
+              type: string
+
 paths:
 
   /auth-mapping/rules:

@@ -1988,8 +1988,6 @@ paths:
       summary:  Získání uživatlských dat
       description: Stažení vyžaduje Bearer token přihlášeného uživatele, který je vlastníkem exportu. Swagger UI nepodporuje streamované stahování velkých souborů; použijte průvodku nebo curl s autorizací.
       operationId: getUserFile
-      security:
-        - BearerAuth: []
       parameters:
         - name: token
           in: path
@@ -2028,10 +2026,3 @@ paths:
           description: Neexistujici soubor
         '401':
           description: Uživatel není přihlášen
-
-components:
-  securitySchemes:
-    BearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT

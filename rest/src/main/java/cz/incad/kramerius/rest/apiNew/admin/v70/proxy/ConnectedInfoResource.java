@@ -192,7 +192,12 @@ public class ConnectedInfoResource {
             OneInstance find = this.libraries.find(library);
             if (find != null) {
                 find.setConnected(Boolean.parseBoolean(status), TypeOfChangedStatus.user);
-                return Response.ok(libraryJSON(find)).build();
+                OneInstance updated = this.libraries.find(library);
+                if (updated == null) {
+                    LOGGER.severe("Library '" + library + "' disappeared after its connection status was updated");
+                    return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
+                }
+                return Response.ok(libraryJSON(updated)).build();
             } else {
                 return Response.status(Response.Status.BAD_REQUEST).build();
             }
