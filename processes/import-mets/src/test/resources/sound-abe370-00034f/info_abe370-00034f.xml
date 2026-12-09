@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<info>
+    <created>2026-07-28T16:01:01.842+02:00</created>
+    <metadataversion>0.4</metadataversion>
+    <packageid>abe370-00034f</packageid>
+    <mainmets>mets_abe370-00034f.xml</mainmets>
+    <validation version="4.21">ProArc</validation>
+    <titleid type="urnnbn">urn:nbn:cz:abe370-00034f</titleid>
+    <creator>NarodniMuzeum</creator>
+    <size>112762</size>
+    <itemlist itemtotal="17">
+        <item>/mastercopy_audio/mca_wav_abe370-00034f_0001.wav</item>
+        <item>/source_audio/sa_wav_abe370-00034f_0001.wav</item>
+        <item>/usercopy_audio/uca_mp3_abe370-00034f_0001.mp3</item>
+        <item>/amdsec/amd_mets_audio_abe370-00034f_0001.xml</item>
+        <item>/txt/txt_abe370-00034f_0001.txt</item>
+        <item>/usercopy/uc_abe370-00034f_0001.jp2</item>
+        <item>/alto/alto_abe370-00034f_0001.xml</item>
+        <item>/mastercopy/mc_abe370-00034f_0001.jp2</item>
+        <item>/amdsec/amd_mets_abe370-00034f_0001.xml</item>
+        <item>/txt/txt_abe370-00034f_0002.txt</item>
+        <item>/usercopy/uc_abe370-00034f_0002.jp2</item>
+        <item>/alto/alto_abe370-00034f_0002.xml</item>
+        <item>/mastercopy/mc_abe370-00034f_0002.jp2</item>
+        <item>/amdsec/amd_mets_abe370-00034f_0002.xml</item>
+        <item>/mets_abe370-00034f.xml</item>
+        <item>/md5_abe370-00034f.md5</item>
+        <item>/info_abe370-00034f.xml</item>
+    </itemlist>
+    <checksum type="md5" checksum="29018253cc67e93c6101eb4237946dc4">md5_abe370-00034f.md5</checksum>
+</info>

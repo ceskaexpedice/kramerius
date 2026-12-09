@@ -36,6 +36,7 @@ import static org.junit.Assert.*;
 public class MetsStructureTest {
     private static final String FOXML = "info:fedora/fedora-system:def/foxml#";
     private static final String RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
+    private static final String KRAMERIUS_RELATIONS = "http://www.nsdl.org/ontologies/relationships#";
     private static final String FEDORA = "info:fedora/";
     private static final Path RESOURCES = Path.of("src/test/resources");
 
@@ -201,6 +202,26 @@ public class MetsStructureTest {
     }
 
     @Test
+    public void representativePageAndSupplement() throws Exception {
+        assertStructure("representative-page", "representative-page");
+    }
+
+    @Test
+    public void soundPackageAbe370_0000cd() throws Exception {
+        assertStructure("sound-abe370-0000cd", "sound-abe370-0000cd");
+    }
+
+    @Test
+    public void soundPackageAbe370_0000bu() throws Exception {
+        assertStructure("sound-abe370-0000bu", "sound-abe370-0000bu");
+    }
+
+    @Test
+    public void soundPackageAbe370_00034fWithSupplement() throws Exception {
+        assertStructure("sound-abe370-00034f", "sound-abe370-00034f");
+    }
+
+    @Test
     public void rejectsPhysicalOnlyPackage() throws Exception {
         var unmarshaller = JAXBContext.newInstance(Mets.class).createUnmarshaller();
         Mets mets = (Mets) unmarshaller.unmarshal(RESOURCES.resolve("mets/metsDoc.xml").toFile());
@@ -299,6 +320,9 @@ public class MetsStructureTest {
                 List<Relation> relations = new ArrayList<>();
                 for (Node node = description.getFirstChild(); node != null; node = node.getNextSibling()) {
                     if (node instanceof Element element) {
+                        if (KRAMERIUS_RELATIONS.equals(element.getNamespaceURI()) && "tiles-url".equals(element.getLocalName())) {
+                            continue; // Image-server output is covered by MetsFoxmlSerializationTest.
+                        }
                         boolean resource = element.hasAttributeNS(RDF, "resource");
                         String value = resource ? element.getAttributeNS(RDF, "resource") : element.getTextContent();
                         relations.add(new Relation(element.getNamespaceURI(), element.getLocalName(), resource, value));
@@ -392,7 +416,7 @@ public class MetsStructureTest {
             return switch (namespace) {
                 case "info:fedora/fedora-system:def/model#" -> "model:" + name;
                 case "http://www.openarchives.org/OAI/2.0/" -> "oai:" + name;
-                case "http://www.nsdl.org/ontologies/relationships#" -> "kramerius:" + name;
+                case KRAMERIUS_RELATIONS -> "kramerius:" + name;
                 default -> "{" + namespace + "}" + name;
             };
         }
