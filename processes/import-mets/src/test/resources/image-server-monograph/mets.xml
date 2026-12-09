@@ -16,7 +16,8 @@
               <mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>
               <mods:placeTerm type="text">V Lounech</mods:placeTerm>
             </mods:place>
-            <mods:agent>
+            <mods:publisher supplied="yes" xml:lang="cze">[Th. Venta]</mods:publisher>
+            <mods:agent supplied="yes">
               <mods:namePart>Tiskem a nákl. Th. Venty (dříve Jos. Neuberta)</mods:namePart>
               <mods:role>
                 <mods:roleTerm>publisher</mods:roleTerm>
@@ -67,6 +68,7 @@
           <mods:location>
             <mods:physicalLocation authority="siglaADR">ABA001</mods:physicalLocation>
             <mods:shelfLocator>54 H 001617</mods:shelfLocator>
+            <mods:url usage="primary display">https://example.invalid/monograph</mods:url>
           </mods:location>
           <mods:identifier type="urnnbn">urn:nbn:cz:nk-008m3g</mods:identifier>
           <mods:identifier type="barcode">1001888228</mods:identifier>
@@ -83,12 +85,12 @@
               <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
             </mods:languageOfCataloging>
           </mods:recordInfo>
-          <mods:name type="personal" usage="primary">
+          <mods:name type="personal" usage="primary" xlink:type="simple" xlink:href="https://example.invalid/author">
             <mods:namePart>Mařík, J.</mods:namePart>
             <mods:role>
               <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
             </mods:role>
-            <mods:nameIdentifier>jx20101005005</mods:nameIdentifier>
+            <mods:nameIdentifier type="czenas">jx20101005005</mods:nameIdentifier>
           </mods:name>
         </mods:mods>
       </mets:xmlData>

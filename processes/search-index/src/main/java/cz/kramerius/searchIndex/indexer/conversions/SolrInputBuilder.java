@@ -433,7 +433,8 @@ public class SolrInputBuilder {
         }
 
         //publishers
-        List<Node> publisherEls = Dom4jUtils.buildXpath("mods/originInfo/publisher").selectNodes(modsRootEl);
+        List<Node> publisherEls = Dom4jUtils.buildXpath("mods/originInfo/publisher"
+                + " | mods/originInfo/agent[role/roleTerm[normalize-space(.)='publisher']]/namePart").selectNodes(modsRootEl);
         for (Node publisherEl : publisherEls) {
             String publisher = toStringOrNull(publisherEl);
             solrInput.addField("publishers.search", publisher);

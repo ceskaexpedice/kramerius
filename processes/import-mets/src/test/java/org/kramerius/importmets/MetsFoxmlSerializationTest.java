@@ -10,6 +10,7 @@ import javax.sound.sampled.AudioFileFormat;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.ByteArrayInputStream;
 import java.nio.file.Files;
@@ -25,6 +26,8 @@ import static org.junit.Assert.*;
 public class MetsFoxmlSerializationTest {
     private static final Path INPUT = Path.of("src/test/resources/image-server-monograph").toAbsolutePath();
     private static final String FOXML = "info:fedora/fedora-system:def/foxml#";
+    private static final String MODS = "http://www.loc.gov/mods/v3";
+    private static final String XLINK = "http://www.w3.org/1999/xlink";
     private static final String RELATIONS = "http://www.nsdl.org/ontologies/relationships#";
     private static final String RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
     private static final String ROOT_ID = "75faba8d-c629-11f0-8950-12e8557df20e";
@@ -72,6 +75,7 @@ public class MetsFoxmlSerializationTest {
             Element root = assertFoxml(output, ROOT_ID);
             assertEquals("info:fedora/uuid:" + PAGE_ID,
                     onlyChild(datastream(root, "RELS-EXT"), RELATIONS, "hasPage").getAttributeNS(RDF, "resource"));
+            assertModsRoundTrip(root);
             assertFoxml(output, PAGE_ID);
 
             Path copiedImage = imageServer.resolve("image-server-test/page.jpg");
@@ -141,6 +145,32 @@ public class MetsFoxmlSerializationTest {
             });
             FileUtils.deleteDirectory(work.toFile());
         }
+    }
+
+    private static void assertModsRoundTrip(Element object) {
+        Element mods = onlyChild(datastream(object, "BIBLIO_MODS"), MODS, "mods");
+        assertEquals("3.8", mods.getAttribute("version"));
+        Element origin = onlyChild(mods, MODS, "originInfo");
+        Element publisher = onlyChild(origin, MODS, "publisher");
+        assertEquals("[Th. Venta]", publisher.getTextContent());
+        assertEquals("yes", publisher.getAttribute("supplied"));
+        assertEquals("cze", publisher.getAttributeNS(XMLConstants.XML_NS_URI, "lang"));
+
+        Element agent = onlyChild(origin, MODS, "agent");
+        assertEquals("Tiskem a nákl. Th. Venty (dříve Jos. Neuberta)", onlyChild(agent, MODS, "namePart").getTextContent());
+        assertEquals("publisher", onlyChild(onlyChild(agent, MODS, "role"), MODS, "roleTerm").getTextContent());
+        assertEquals("yes", agent.getAttribute("supplied"));
+
+        Element url = onlyChild(onlyChild(mods, MODS, "location"), MODS, "url");
+        assertEquals("https://example.invalid/monograph", url.getTextContent());
+        assertEquals("primary display", url.getAttribute("usage"));
+
+        Element identifier = onlyChild(mods, MODS, "nameIdentifier");
+        assertEquals("czenas", identifier.getAttribute("type"));
+        Element name = (Element) identifier.getParentNode();
+        assertEquals("personal", name.getAttribute("type"));
+        assertEquals("simple", name.getAttributeNS(XLINK, "type"));
+        assertEquals("https://example.invalid/author", name.getAttributeNS(XLINK, "href"));
     }
 
     private static Element assertFoxml(Path output, String uuid) throws Exception {
