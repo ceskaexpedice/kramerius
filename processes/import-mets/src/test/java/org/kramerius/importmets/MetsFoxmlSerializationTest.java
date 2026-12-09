@@ -6,9 +6,15 @@ import org.junit.Test;
 import org.kramerius.importer.inventory.ScheduleStrategy;
 import org.w3c.dom.Element;
 
+import javax.sound.sampled.AudioFileFormat;
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
 import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.ByteArrayInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -77,6 +83,55 @@ public class MetsFoxmlSerializationTest {
             } else {
                 System.setProperty("convert.useImageServer", originalImageServer);
             }
+            originalSettings.forEach((key, value) -> {
+                if (value == null) {
+                    config.clearProperty(key);
+                } else {
+                    config.setProperty(key, value);
+                }
+            });
+            FileUtils.deleteDirectory(work.toFile());
+        }
+    }
+
+    @Test
+    public void serializesSourceWavWhenMasterAudioIsOmitted() throws Exception {
+        Path work = Files.createTempDirectory("mets-source-wav-");
+        var config = KConfiguration.getInstance().getConfiguration();
+        var overrides = Map.of("convert.userAudio", false, "convert.useAudioServer", false,
+                "convert.ignoreMissingFiles", true, "convert.audio", "encoded");
+        Map<String, Object> originalSettings = new HashMap<>();
+        boolean originalConvertOnly = MetsConvertor.CONVERT_ONLY;
+        try {
+            Path input = Files.createDirectory(work.resolve("input"));
+            Path fixture = Path.of("src/test/resources/gramodesky");
+            for (String filename : Set.of("info_1234567890.xml", "main_mets_1234567890.xml")) {
+                Files.copy(fixture.resolve(filename), input.resolve(filename));
+            }
+            Path sourceWav = Files.createDirectory(input.resolve("source_audio")).resolve("sa_1234567890_0001.wav");
+            var format = new AudioFormat(8000, 16, 1, true, false);
+            try (var audio = new AudioInputStream(new ByteArrayInputStream(new byte[16]), format, 8)) {
+                AudioSystem.write(audio, AudioFileFormat.Type.WAVE, sourceWav.toFile());
+            }
+
+            overrides.forEach((key, value) -> {
+                originalSettings.put(key, config.getProperty(key));
+                config.setProperty(key, value);
+            });
+            MetsConvertor.CONVERT_ONLY = true;
+            Path output = Files.createDirectory(work.resolve("foxml"));
+            new MetsConvertor().run(input.toString(), output.toString(), true, false, null, null, null, ScheduleStrategy.indexRoots);
+
+            var factory = DocumentBuilderFactory.newInstance();
+            factory.setNamespaceAware(true);
+            Path trackFile = output.resolve("620dca09-8eb6-4c89-a591-276c3c7340e3.xml");
+            Element track = factory.newDocumentBuilder().parse(trackFile.toFile()).getDocumentElement();
+            Element version = onlyChild(datastream(track, "WAV"), FOXML, "datastreamVersion");
+            assertEquals("audio/wave", version.getAttribute("MIMETYPE"));
+            byte[] embeddedWav = Base64.getMimeDecoder().decode(onlyChild(version, FOXML, "binaryContent").getTextContent());
+            assertArrayEquals(Files.readAllBytes(sourceWav), embeddedWav);
+        } finally {
+            MetsConvertor.CONVERT_ONLY = originalConvertOnly;
             originalSettings.forEach((key, value) -> {
                 if (value == null) {
                     config.clearProperty(key);

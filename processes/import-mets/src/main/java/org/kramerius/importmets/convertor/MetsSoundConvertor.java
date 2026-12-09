@@ -145,10 +145,14 @@ public class MetsSoundConvertor extends MetsPhysicalLogicalConvertor {
     }
 
     private void attachAudioFiles(Foxml track, String divId) {
-        for (FileDescriptor descriptor : audioFiles.get(divId)) {
-            boolean userAudio = KConfiguration.getInstance().getConfiguration().getBoolean("convert.userAudio", true);
-            StreamFileType skippedType = userAudio ? StreamFileType.MASTER_AUDIO : StreamFileType.USER_AUDIO;
-            if (!skippedType.equals(descriptor.getFileType())) {
+        var files = audioFiles.get(divId);
+        boolean userAudio = KConfiguration.getInstance().getConfiguration().getBoolean("convert.userAudio", true);
+        StreamFileType skippedType = userAudio ? StreamFileType.MASTER_AUDIO : StreamFileType.USER_AUDIO;
+        boolean useSourceWav = !userAudio && files.stream().noneMatch(file -> file.getFileType() == StreamFileType.MASTER_AUDIO);
+        for (FileDescriptor descriptor : files) {
+            if (useSourceWav && descriptor.getFileType() == StreamFileType.SOURCE_AUDIO) {
+                track.addFiles(new FileDescriptor(descriptor.getFilename(), StreamFileType.MASTER_AUDIO));
+            } else if (descriptor.getFileType() != skippedType) {
                 track.addFiles(descriptor);
             }
         }
