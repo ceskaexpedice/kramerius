@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<mets:mets LABEL="Hudba a slovo z experimentálního hlediska: příloha ke studii" TYPE="Sound recording" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:mets="http://www.loc.gov/METS/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:ndktech="http://www.ndk.cz/standardy-digitalizace/ndktech" xmlns:docmd="http://www.fcla.edu/docmd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <mets:metsHdr CREATEDATE="2026-07-15T14:27:02.723Z" LASTMODDATE="2026-07-16T14:37:54.185Z">
+        <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION">
+            <mets:name>NarodniMuzeum</mets:name>
+        </mets:agent>
+        <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION">
+            <mets:name>NarodniMuzeum</mets:name>
+        </mets:agent>
+    </mets:metsHdr>
+    <mets:dmdSec ID="MODSMD_SOUNDCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDCOLLECTION_0001" xmlns="info:fedora/fedora-system:def/foxml#">
+                    <mods:classification authority="Konspekt">9</mods:classification>
+                    <mods:classification authority="Konspekt">9</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">781</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">782</mods:classification>
+                    <mods:genre authority="rdacontent">hraná hudba</mods:genre>
+                    <mods:identifier type="uuid">8697572c-10a9-47d7-9082-790663fc8e85</mods:identifier>
+                    <mods:identifier type="issue number">F-12*27484 Supraphon</mods:identifier>
+                    <mods:identifier type="matrix number">FO 120/106 Supraphon</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:abe370-00034f</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">ABE370</mods:physicalLocation>
+                        <mods:shelfLocator>MG 86</mods:shelfLocator>
+                    </mods:location>
+                    <mods:note>Název fotografie: Záznam ukázek recitací věty z Janáčkovy "Její pastorkyně" a "Zápisníku zmizelého"</mods:note>
+                    <mods:note>Vydalo Státní hudební vydavatelství k příležitosti XII. sjezdu KSČ</mods:note>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">[Praha]</mods:placeTerm>
+                        </mods:place>
+                        <mods:publisher>Supraphon</mods:publisher>
+                        <mods:dateIssued>1962</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+                    </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form authority="rdamedia" type="media">audio</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">jiný</mods:form>
+                        <mods:extent>1 fonokarta : ilustrace, analog, 45 rpm ; 11 x 15 cm</mods:extent>
+                    </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordContentSource authority="marcorg">ABE370</mods:recordContentSource>
+                        <mods:recordCreationDate encoding="iso8601">20210505T000000</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20260716T163753</mods:recordChangeDate>
+                        <mods:recordIdentifier>kpw0892743</mods:recordIdentifier>
+                        <mods:languageOfCataloging>
+                            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                        </mods:languageOfCataloging>
+                        <mods:recordOrigin>machine generated</mods:recordOrigin>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                        <mods:recordInfoNote>Converted from MARCXML to MODS version 3.6 using MARC21slim2MODS3.xsl
+                (Revision 1.98 2018/02/09, ProArc patch 18.1352 2022/10/12)</mods:recordInfoNote>
+                    </mods:recordInfo>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Hudební teorie</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Divadelní hudba. Opera, opereta, muzikál</mods:topic>
+                    </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>Hudba a slovo z experimentálního hlediska</mods:title>
+                        <mods:subTitle>příloha ke studii</mods:subTitle>
+                    </mods:titleInfo>
+                    <mods:typeOfResource>sound recording-musical</mods:typeOfResource>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>[Praha]</dc:coverage>
+                    <dc:coverage>1 fonokarta : ilustrace, analog, 45 rpm ; 11 x 15 cm</dc:coverage>
+                    <dc:date>1962</dc:date>
+                    <dc:description>Název fotografie: Záznam ukázek recitací věty z Janáčkovy "Její pastorkyně" a "Zápisníku zmizelého"</dc:description>
+                    <dc:description>Vydalo Státní hudební vydavatelství k příležitosti XII. sjezdu KSČ</dc:description>
+                    <dc:format>audio</dc:format>
+                    <dc:format>jiný</dc:format>
+                    <dc:identifier>uuid:8697572c-10a9-47d7-9082-790663fc8e85</dc:identifier>
+                    <dc:identifier>issue number:F-12*27484 Supraphon</dc:identifier>
+                    <dc:identifier>matrix number:FO 120/106 Supraphon</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:abe370-00034f</dc:identifier>
+                    <dc:publisher>Supraphon</dc:publisher>
+                    <dc:source>ABE370</dc:source>
+                    <dc:source>MG 86</dc:source>
+                    <dc:title>Hudba a slovo z experimentálního hlediska: příloha ke studii</dc:title>
+                    <dc:type>sound recording-musical</dc:type>
+                    <dc:type>model:soundrecording</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SOUNDRECORDING_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDRECORDING_0001" xmlns="info:fedora/fedora-system:def/foxml#">
+                    <mods:genre>sound recording</mods:genre>
+                    <mods:identifier type="uuid">613e618c-b32a-49fd-a497-dc3b0bdb3321</mods:identifier>
+                    <mods:identifier type="issue number">F-12*27484 Supraphon</mods:identifier>
+                    <mods:identifier type="matrix number">FO 120/106 Supraphon</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:name type="personal" usage="primary">
+                        <mods:namePart type="family">Sedláček</mods:namePart>
+                        <mods:namePart type="given">Karel</mods:namePart>
+                        <mods:namePart type="date">1913-2006</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>jk01110513</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Sychra</mods:namePart>
+                        <mods:namePart type="given">Antonín</mods:namePart>
+                        <mods:namePart type="date">1918-1969</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>jk01122160</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="corporate">
+                        <mods:namePart>Státní hudební vydavatelství</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">pbl</mods:roleTerm>
+                        </mods:role>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">pht</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>ko2002105516</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:note altRepGroup="00" type="statement of responsibility">Karel Sedláček, Antonín Sychra</mods:note>
+                    <mods:note>Název fotografie: Záznam ukázek recitací věty z Janáčkovy "Její pastorkyně" a "Zápisníku zmizelého"</mods:note>
+                    <mods:note>Vydalo Státní hudební vydavatelství k příležitosti XII. sjezdu KSČ</mods:note>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">[Praha]</mods:placeTerm>
+                        </mods:place>
+                        <mods:publisher>Supraphon</mods:publisher>
+                        <mods:dateIssued>1962</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+                    </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form authority="rdamedia" type="media">audio</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">jiný</mods:form>
+                        <mods:extent>00:02:34</mods:extent>
+                    </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20260715T162832</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20260715T162918</mods:recordChangeDate>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Hudební teorie</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Divadelní hudba. Opera, opereta, muzikál</mods:topic>
+                    </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>Hudba a slovo z experimentálního hlediska</mods:title>
+                        <mods:subTitle>příloha ke studii</mods:subTitle>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDRECORDING_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>[Praha]</dc:coverage>
+                    <dc:coverage>00:02:34</dc:coverage>
+                    <dc:creator>Sedláček, Karel, 1913-2006</dc:creator>
+                    <dc:creator>Sychra, Antonín, 1918-1969</dc:creator>
+                    <dc:creator>Státní hudební vydavatelství</dc:creator>
+                    <dc:creator>jk01110513</dc:creator>
+                    <dc:creator>jk01122160</dc:creator>
+                    <dc:creator>ko2002105516</dc:creator>
+                    <dc:description>Karel Sedláček, Antonín Sychra</dc:description>
+                    <dc:description>Název fotografie: Záznam ukázek recitací věty z Janáčkovy "Její pastorkyně" a "Zápisníku zmizelého"</dc:description>
+                    <dc:description>Vydalo Státní hudební vydavatelství k příležitosti XII. sjezdu KSČ</dc:description>
+                    <dc:identifier>uuid:613e618c-b32a-49fd-a497-dc3b0bdb3321</dc:identifier>
+                    <dc:identifier>issue number:F-12*27484 Supraphon</dc:identifier>
+                    <dc:identifier>matrix number:FO 120/106 Supraphon</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:subject>Hudební teorie</dc:subject>
+                    <dc:subject>Divadelní hudba. Opera, opereta, muzikál</dc:subject>
+                    <dc:title>Hudba a slovo z experimentálního hlediska</dc:title>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SUPPL_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SUPPL_0001" xmlns="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:genre>supplement</mods:genre>
+                    <mods:identifier type="uuid">bed2448c-a568-4ebd-8682-8bf86b60e5b4</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:name type="personal" usage="primary">
+                        <mods:namePart type="family">Sedláček</mods:namePart>
+                        <mods:namePart type="given">Karel</mods:namePart>
+                        <mods:namePart type="date">1913-2006</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>jk01110513</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Sychra</mods:namePart>
+                        <mods:namePart type="given">Antonín</mods:namePart>
+                        <mods:namePart type="date">1918-1969</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>jk01122160</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="corporate">
+                        <mods:namePart>Státní hudební vydavatelství</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">pbl</mods:roleTerm>
+                        </mods:role>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">pht</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>ko2002105516</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:note altRepGroup="00" type="statement of responsibility">Karel Sedláček, Antonín Sychra</mods:note>
+                    <mods:note>Název fotografie: Záznam ukázek recitací věty z Janáčkovy "Její pastorkyně" a "Zápisníku zmizelého"</mods:note>
+                    <mods:note>Vydalo Státní hudební vydavatelství k příležitosti XII. sjezdu KSČ</mods:note>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">[Praha]</mods:placeTerm>
+                        </mods:place>
+                        <mods:publisher>Supraphon</mods:publisher>
+                        <mods:dateIssued>1962</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+                    </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form authority="rdamedia" type="media">audio</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">jiný</mods:form>
+                        <mods:extent>1 fonokarta : ilustrace, analog, 45 rpm ; 11 x 15 cm</mods:extent>
+                    </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20260715T162835</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20260715T162835</mods:recordChangeDate>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Hudební teorie</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Divadelní hudba. Opera, opereta, muzikál</mods:topic>
+                    </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>Hudba a slovo z experimentálního hlediska</mods:title>
+                        <mods:subTitle>příloha ke studii</mods:subTitle>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SUPPL_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>[Praha]</dc:coverage>
+                    <dc:creator>Sedláček, Karel, 1913-2006</dc:creator>
+                    <dc:creator>Sychra, Antonín, 1918-1969</dc:creator>
+                    <dc:creator>Státní hudební vydavatelství</dc:creator>
+                    <dc:creator>jk01110513</dc:creator>
+                    <dc:creator>jk01122160</dc:creator>
+                    <dc:creator>ko2002105516</dc:creator>
+                    <dc:date>1962</dc:date>
+                    <dc:description>Karel Sedláček, Antonín Sychra</dc:description>
+                    <dc:description>Název fotografie: Záznam ukázek recitací věty z Janáčkovy "Její pastorkyně" a "Zápisníku zmizelého"</dc:description>
+                    <dc:description>Vydalo Státní hudební vydavatelství k příležitosti XII. sjezdu KSČ</dc:description>
+                    <dc:format>audio</dc:format>
+                    <dc:format>jiný</dc:format>
+                    <dc:format>1 fonokarta : ilustrace, analog, 45 rpm ; 11 x 15 cm</dc:format>
+                    <dc:identifier>uuid:bed2448c-a568-4ebd-8682-8bf86b60e5b4</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:publisher>Supraphon</dc:publisher>
+                    <dc:subject>Hudební teorie</dc:subject>
+                    <dc:subject>Divadelní hudba. Opera, opereta, muzikál</dc:subject>
+                    <dc:title>Hudba a slovo z experimentálního hlediska</dc:title>
+                    <dc:type>model:supplement</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="MC_AUDIOGRP" USE="master">
+            <mets:file ID="mca_wav_abe370-00034f_0001" SEQ="0" MIMETYPE="audio/wave" SIZE="45906102" CREATED="2026-07-28T16:00:58.017+02:00" CHECKSUM="2248584a0d10a286778b96ff739312b8" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy_audio/mca_wav_abe370-00034f_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="SA_AUDIOGRP" USE="raw">
+            <mets:file ID="sa_wav_abe370-00034f_0001" SEQ="0" MIMETYPE="audio/wave" SIZE="45906102" CREATED="2026-07-28T16:00:58.555+02:00" CHECKSUM="2248584a0d10a286778b96ff739312b8" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="source_audio/sa_wav_abe370-00034f_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TXTGRP" USE="Text">
+            <mets:file ID="txt_abe370-00034f_0001" SEQ="0" MIMETYPE="text/plain" SIZE="417" CREATED="2026-07-28T16:01:00.198+02:00" CHECKSUM="9edbc8d8ae35141498e53a9f9819a7cc" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="txt/txt_abe370-00034f_0001.txt" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="txt_abe370-00034f_0002" SEQ="1" MIMETYPE="text/plain" SIZE="409" CREATED="2026-07-28T16:01:01.085+02:00" CHECKSUM="4d0da3afeec0eaa9e63109294fa1fcbd" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="txt/txt_abe370-00034f_0002.txt" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_IMGGRP" USE="Images">
+            <mets:file ID="uc_abe370-00034f_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="1946137" CREATED="2026-07-28T16:01:00.203+02:00" CHECKSUM="a23ff6b733e5f1daf57bc4ed0f228d42" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_abe370-00034f_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uc_abe370-00034f_0002" SEQ="1" MIMETYPE="image/jp2" SIZE="1945940" CREATED="2026-07-28T16:01:01.092+02:00" CHECKSUM="fee3970ab875ffaeb3ba19c2c56929d1" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_abe370-00034f_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="ALTOGRP" USE="Layout">
+            <mets:file ID="alto_abe370-00034f_0001" SEQ="0" MIMETYPE="text/xml" SIZE="27458" CREATED="2026-07-28T16:01:00.236+02:00" CHECKSUM="912273461f9e8e3886dd740ff2306f66" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="alto/alto_abe370-00034f_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="alto_abe370-00034f_0002" SEQ="1" MIMETYPE="text/xml" SIZE="12014" CREATED="2026-07-28T16:01:01.100+02:00" CHECKSUM="6216a60bf74a1ac5a59271c1fbfa9d91" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="alto/alto_abe370-00034f_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TECHMDGRP" USE="Technical Metadata">
+            <mets:file ID="amd_mets_audio_abe370-00034f_0001" SEQ="0" MIMETYPE="text/xml" SIZE="55149" CREATED="2026-07-28T16:01:00.040+02:00" CHECKSUM="c2f5763982a17332459e4dc8b3f52831" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_audio_abe370-00034f_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_abe370-00034f_0001" SEQ="0" MIMETYPE="text/xml" SIZE="37959" CREATED="2026-07-28T16:01:00.953+02:00" CHECKSUM="bda44c2d3a5688723710ed1bb44b949d" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_abe370-00034f_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_abe370-00034f_0002" SEQ="1" MIMETYPE="text/xml" SIZE="37959" CREATED="2026-07-28T16:01:01.784+02:00" CHECKSUM="a0c14c08562cfb1ffec5c7f5f19d9990" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_abe370-00034f_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_AUDIOGRP" USE="user">
+            <mets:file ID="uca_mp3_abe370-00034f_0001" SEQ="0" MIMETYPE="audio/mp3" SIZE="6154448" CREATED="2026-07-28T16:00:58.886+02:00" CHECKSUM="f035ba0216996aa70859c9298a448267" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy_audio/uca_mp3_abe370-00034f_0001.mp3" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="MC_IMGGRP" USE="Images">
+            <mets:file ID="mc_abe370-00034f_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="6784920" CREATED="2026-07-28T16:01:00.237+02:00" CHECKSUM="755c955f1db10392fb6f257fd02f259e" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_abe370-00034f_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mc_abe370-00034f_0002" SEQ="1" MIMETYPE="image/jp2" SIZE="6625521" CREATED="2026-07-28T16:01:01.101+02:00" CHECKSUM="d3d948b15604ef0098109c3b6092c290" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_abe370-00034f_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap TYPE="LOGICAL" LABEL="Logical_Structure">
+        <mets:div ID="SOUNDCOLLECTION_0001" LABEL="Hudba a slovo z experimentálního hlediska: příloha ke studii" DMDID="MODSMD_SOUNDCOLLECTION_0001" TYPE="SOUNDCOLLECTION">
+            <mets:div ID="SOUNDRECORDING_0001" LABEL="Hudba a slovo z experimentálního hlediska: příloha ke studii" DMDID="MODSMD_SOUNDRECORDING_0001" TYPE="SOUNDRECORDING"/>
+            <mets:div ID="SUPPLEMENT_0001" LABEL="Hudba a slovo z experimentálního hlediska: příloha ke studii" DMDID="MODSMD_SUPPL_0001" TYPE="SUPPLEMENT"/>
+        </mets:div>
+    </mets:structMap>
+    <mets:structMap TYPE="PHYSICAL" LABEL="Physical_Structure">
+        <mets:div ID="DIV_P_0000" LABEL="Hudba a slovo z experimentálního hlediska: příloha ke studii" DMDID="MODSMD_SOUNDCOLLECTION_0001" TYPE="sound collection">
+            <mets:div ID="DIV_AUDIO_0001" ORDER="1" TYPE="sound">
+                <mets:fptr FILEID="mca_wav_abe370-00034f_0001"/>
+                <mets:fptr FILEID="sa_wav_abe370-00034f_0001"/>
+                <mets:fptr FILEID="uca_mp3_abe370-00034f_0001"/>
+                <mets:fptr FILEID="amd_mets_audio_abe370-00034f_0001"/>
+            </mets:div>
+            <mets:div ID="DIV_P_PAGE_0001" ORDER="1" ORDERLABEL="1" TYPE="imgDisc">
+                <mets:fptr FILEID="txt_abe370-00034f_0001"/>
+                <mets:fptr FILEID="uc_abe370-00034f_0001"/>
+                <mets:fptr FILEID="alto_abe370-00034f_0001"/>
+                <mets:fptr FILEID="mc_abe370-00034f_0001"/>
+                <mets:fptr FILEID="amd_mets_abe370-00034f_0001"/>
+            </mets:div>
+            <mets:div ID="DIV_P_PAGE_0002" ORDER="2" ORDERLABEL="2" TYPE="imgDisc">
+                <mets:fptr FILEID="txt_abe370-00034f_0002"/>
+                <mets:fptr FILEID="uc_abe370-00034f_0002"/>
+                <mets:fptr FILEID="alto_abe370-00034f_0002"/>
+                <mets:fptr FILEID="mc_abe370-00034f_0002"/>
+                <mets:fptr FILEID="amd_mets_abe370-00034f_0002"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structLink>
+        <mets:smLink xlink:to="DIV_P_PAGE_0001" xlink:from="SUPPLEMENT_0001"/>
+        <mets:smLink xlink:to="DIV_P_PAGE_0002" xlink:from="SUPPLEMENT_0001"/>
+        <mets:smLink xlink:to="DIV_AUDIO_0001" xlink:from="SOUNDRECORDING_0001"/>
+    </mets:structLink>
+</mets:mets>

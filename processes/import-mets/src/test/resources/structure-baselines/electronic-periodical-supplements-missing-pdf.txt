@@ -1,0 +1,1 @@
+uuid:a61bbf6a-d33b-4571-aee7-d11f41414244	model:hasModel -> info:fedora/model:periodicalvolume	oai:itemID = uuid:a61bbf6a-d33b-4571-aee7-d11f41414244	kramerius:policy = policy:public	kramerius:hasItem -> info:fedora/uuid:8caecdf2-9b4c-46b4-9134-8a6820fae1b4

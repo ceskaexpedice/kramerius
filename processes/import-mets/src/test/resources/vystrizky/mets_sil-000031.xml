@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<mets:mets LABEL="Vražedné rostliny - pracovní sešit" TYPE="Clipping" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:mets="http://www.loc.gov/METS/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:ndktech="http://www.ndk.cz/standardy-digitalizace/ndktech" xmlns:docmd="http://www.fcla.edu/docmd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <mets:metsHdr CREATEDATE="2026-11-10T08:25:52.701Z" LASTMODDATE="2026-11-10T08:37:59.493Z">
+        <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION">
+            <mets:name>Inovatika</mets:name>
+        </mets:agent>
+        <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION">
+            <mets:name>Inovatika</mets:name>
+        </mets:agent>
+    </mets:metsHdr>
+    <mets:dmdSec ID="MODSMD_UNITCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.8">
+            <mets:xmlData>
+                <mods:mods ID="MODS_UNITCOLLECTION_0001" version="3.8" xmlns="info:fedora/fedora-system:def/foxml#" xmlns:ns2="http://www.fedora.info/definitions/1/0/types/" xmlns:ns4="http://www.fedora.info/definitions/1/0/management/" xmlns:ns3="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:classification authority="udc">581.137.2</mods:classification>
+                    <mods:classification authority="udc">(076.1)</mods:classification>
+                    <mods:classification authority="udc">(084.053.2)</mods:classification>
+                    <mods:classification authority="udc">(0.053.2)</mods:classification>
+                    <mods:classification authority="Konspekt">2</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">581</mods:classification>
+                    <mods:classification authority="Konspekt">26</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">0/9-053.2</mods:classification>
+                    <mods:genre>unit collection</mods:genre>
+                    <mods:genre authority="rdacontent">text</mods:genre>
+                    <mods:genre authority="rdacontent">statický obraz</mods:genre>
+                    <mods:genre authority="czenas" valueURI="https://aleph.nkp.cz/dai/fd133116">pracovní sešity</mods:genre>
+                    <mods:genre authority="czenas" valueURI="https://aleph.nkp.cz/dai/fd182999">omalovánky</mods:genre>
+                    <mods:genre authority="czenas" valueURI="https://aleph.nkp.cz/dai/fd133156">publikace pro děti</mods:genre>
+                    <mods:genre authority="eczenas">activity books</mods:genre>
+                    <mods:genre authority="eczenas">colouring books</mods:genre>
+                    <mods:genre authority="eczenas">children's literature</mods:genre>
+                    <mods:identifier type="uuid">5ea7f538-b013-4187-aad3-8a8c88946746</mods:identifier>
+                    <mods:identifier type="ccnb">cnb003345730</mods:identifier>
+                    <mods:identifier type="isbn">978-80-86188-73-7</mods:identifier>
+                    <mods:identifier type="oclc">1288051584</mods:identifier>
+                    <mods:identifier type="oclc">1291382988</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">ABA007</mods:physicalLocation>
+                    </mods:location>
+                    <mods:name type="personal" usage="primary">
+                        <mods:namePart type="family">Navrátilová</mods:namePart>
+                        <mods:namePart type="given">Jana</mods:namePart>
+                        <mods:namePart type="date">1978-</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>mzk2006343351</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Bartuška</mods:namePart>
+                        <mods:namePart type="given">Václav</mods:namePart>
+                        <mods:namePart type="date">1975-</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">ill</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>hka2011669242</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="corporate">
+                        <mods:namePart>Botanický ústav (Akademie věd ČR).</mods:namePart>
+                        <mods:namePart>Pracoviště Třeboň</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">isb</mods:roleTerm>
+                        </mods:role>
+                    </mods:name>
+                    <mods:name type="corporate">
+                        <mods:namePart>Botanická zahrada Třeboň</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">isb</mods:roleTerm>
+                        </mods:role>
+                    </mods:name>
+                    <mods:note type="statement of responsibility">text - Jana Navrátilová ; obrázky - Václav Bartuška.</mods:note>
+                    <mods:note>Název z obálky.</mods:note>
+                    <mods:note>Pod názvem: Botanický ústav AV ČR v.v.i., pracoviště Třeboň, Hortus Botanicus Třeboň</mods:note>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>
+                        </mods:place>
+                        <mods:place>
+                            <mods:placeTerm type="text">Průhonice</mods:placeTerm>
+                        </mods:place>
+                        <mods:dateIssued encoding="marc">2021</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+                        <mods:agent>
+                            <mods:namePart>Botanický ústav AV ČR, v.v.i.</mods:namePart>
+                            <mods:role>
+                                <mods:roleTerm>publisher</mods:roleTerm>
+                            </mods:role>
+                        </mods:agent>
+                    </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form authority="marcform">print</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+                        <mods:extent>19 stran : ilustrace.</mods:extent>
+                    </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordContentSource authority="marcorg">ABA007</mods:recordContentSource>
+                        <mods:recordCreationDate encoding="iso8601">20260529T000000</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20261110T092528</mods:recordChangeDate>
+                        <mods:recordIdentifier source="CZ PrAS">003031534</mods:recordIdentifier>
+                        <mods:languageOfCataloging>
+                            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                        </mods:languageOfCataloging>
+                        <mods:recordOrigin>machine generated</mods:recordOrigin>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                        <mods:recordInfoNote>Converted from MARCXML to MODS version 3.8 using MARC21slim_MODS3-8_XSL2-0.xsl (ProArc Revision 2.79.03 2026/11/03)</mods:recordInfoNote>
+                    </mods:recordInfo>
+                    <mods:subject authority="czenas">
+                        <mods:topic valueURI="https://aleph.nkp.cz/dai/ph115236">masožravé rostliny</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="eczenas">
+                        <mods:topic>carnivorous plants</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Obecná botanika</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Literatura pro děti a mládež (naučná)</mods:topic>
+                    </mods:subject>
+                    <mods:targetAudience authority="marctarget">juvenile</mods:targetAudience>
+                    <mods:titleInfo>
+                        <mods:title>Vražedné rostliny - pracovní sešit </mods:title>
+                    </mods:titleInfo>
+                    <mods:typeOfResource>text</mods:typeOfResource>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_UNITCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>Průhonice</dc:coverage>
+                    <dc:creator>Navrátilová, Jana, 1978-</dc:creator>
+                    <dc:creator>Bartuška, Václav, 1975-</dc:creator>
+                    <dc:creator>Botanický ústav (Akademie věd ČR). Pracoviště Třeboň</dc:creator>
+                    <dc:creator>Botanická zahrada Třeboň</dc:creator>
+                    <dc:creator>mzk2006343351</dc:creator>
+                    <dc:creator>hka2011669242</dc:creator>
+                    <dc:date>2021</dc:date>
+                    <dc:description>text - Jana Navrátilová ; obrázky - Václav Bartuška.</dc:description>
+                    <dc:description>Název z obálky.</dc:description>
+                    <dc:description>Pod názvem: Botanický ústav AV ČR v.v.i., pracoviště Třeboň, Hortus Botanicus Třeboň</dc:description>
+                    <dc:format>print</dc:format>
+                    <dc:format>svazek</dc:format>
+                    <dc:format>19 stran : ilustrace.</dc:format>
+                    <dc:identifier>uuid:5ea7f538-b013-4187-aad3-8a8c88946746</dc:identifier>
+                    <dc:identifier>ccnb:cnb003345730</dc:identifier>
+                    <dc:identifier>isbn:978-80-86188-73-7</dc:identifier>
+                    <dc:identifier>oclc:1288051584</dc:identifier>
+                    <dc:identifier>oclc:1291382988</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:publisher>Botanický ústav AV ČR, v.v.i.</dc:publisher>
+                    <dc:source>ABA007</dc:source>
+                    <dc:subject>masožravé rostliny</dc:subject>
+                    <dc:subject>carnivorous plants</dc:subject>
+                    <dc:subject>Obecná botanika</dc:subject>
+                    <dc:subject>Literatura pro děti a mládež (naučná)</dc:subject>
+                    <dc:subject>581.137.2</dc:subject>
+                    <dc:subject>(076.1)</dc:subject>
+                    <dc:subject>(084.053.2)</dc:subject>
+                    <dc:subject>(0.053.2)</dc:subject>
+                    <dc:subject>2</dc:subject>
+                    <dc:subject>581</dc:subject>
+                    <dc:subject>26</dc:subject>
+                    <dc:subject>0/9-053.2</dc:subject>
+                    <dc:title>Vražedné rostliny - pracovní sešit</dc:title>
+                    <dc:type>model:unitcollection</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_UNIT_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.8">
+            <mets:xmlData>
+                <mods:mods ID="MODS_UNIT_0001" version="3.8" xmlns="info:fedora/fedora-system:def/foxml#">
+                    <mods:genre>clipping</mods:genre>
+                    <mods:identifier type="uuid">ac6ad3f6-9c1c-443c-8712-b62463b91110</mods:identifier>
+                    <mods:identifier type="ccnb">cnb003345730</mods:identifier>
+                    <mods:identifier type="isbn">978-80-86188-73-7</mods:identifier>
+                    <mods:identifier type="oclc">1288051584</mods:identifier>
+                    <mods:identifier type="oclc">1291382988</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:sil-000031</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">ABA007</mods:physicalLocation>
+                    </mods:location>
+                    <mods:name type="personal" usage="primary">
+                        <mods:namePart type="family">Navrátilová</mods:namePart>
+                        <mods:namePart type="given">Jana</mods:namePart>
+                        <mods:namePart type="date">1978-</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>mzk2006343351</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Bartuška</mods:namePart>
+                        <mods:namePart type="given">Václav</mods:namePart>
+                        <mods:namePart type="date">1975-</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">ill</mods:roleTerm>
+                        </mods:role>
+                        <mods:nameIdentifier>hka2011669242</mods:nameIdentifier>
+                    </mods:name>
+                    <mods:name type="corporate">
+                        <mods:namePart>Botanický ústav (Akademie věd ČR).</mods:namePart>
+                        <mods:namePart>Pracoviště Třeboň</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">isb</mods:roleTerm>
+                        </mods:role>
+                    </mods:name>
+                    <mods:name type="corporate">
+                        <mods:namePart>Botanická zahrada Třeboň</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">isb</mods:roleTerm>
+                        </mods:role>
+                    </mods:name>
+                    <mods:note type="statement of responsibility">text - Jana Navrátilová ; obrázky - Václav Bartuška.</mods:note>
+                    <mods:note>Název z obálky.</mods:note>
+                    <mods:note>Pod názvem: Botanický ústav AV ČR v.v.i., pracoviště Třeboň, Hortus Botanicus Třeboň</mods:note>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>
+                        </mods:place>
+                        <mods:place>
+                            <mods:placeTerm type="text">Průhonice</mods:placeTerm>
+                        </mods:place>
+                        <mods:dateIssued encoding="marc">2021</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+                        <mods:agent>
+                            <mods:namePart>Botanický ústav AV ČR, v.v.i.</mods:namePart>
+                            <mods:role>
+                                <mods:roleTerm>publisher</mods:roleTerm>
+                            </mods:role>
+                        </mods:agent>
+                    </mods:originInfo>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20261110T092548</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20261110T093647</mods:recordChangeDate>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:relatedItem>
+                        <mods:originInfo>
+                            <mods:issuance>multipart monograph</mods:issuance>
+                        </mods:originInfo>
+                    </mods:relatedItem>
+                    <mods:subject authority="czenas">
+                        <mods:topic valueURI="https://aleph.nkp.cz/dai/ph115236">masožravé rostliny</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="eczenas">
+                        <mods:topic>carnivorous plants</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Obecná botanika</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Literatura pro děti a mládež (naučná)</mods:topic>
+                    </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>Vražedné rostliny - pracovní sešit </mods:title>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_UNIT_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>Průhonice</dc:coverage>
+                    <dc:creator>Navrátilová, Jana, 1978-</dc:creator>
+                    <dc:creator>Bartuška, Václav, 1975-</dc:creator>
+                    <dc:creator>Botanický ústav (Akademie věd ČR). Pracoviště Třeboň</dc:creator>
+                    <dc:creator>Botanická zahrada Třeboň</dc:creator>
+                    <dc:creator>mzk2006343351</dc:creator>
+                    <dc:creator>hka2011669242</dc:creator>
+                    <dc:date>2021</dc:date>
+                    <dc:description>text - Jana Navrátilová ; obrázky - Václav Bartuška.</dc:description>
+                    <dc:description>Název z obálky.</dc:description>
+                    <dc:description>Pod názvem: Botanický ústav AV ČR v.v.i., pracoviště Třeboň, Hortus Botanicus Třeboň</dc:description>
+                    <dc:identifier>uuid:ac6ad3f6-9c1c-443c-8712-b62463b91110</dc:identifier>
+                    <dc:identifier>ccnb:cnb003345730</dc:identifier>
+                    <dc:identifier>isbn:978-80-86188-73-7</dc:identifier>
+                    <dc:identifier>oclc:1288051584</dc:identifier>
+                    <dc:identifier>oclc:1291382988</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:sil-000031</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:publisher>Botanický ústav AV ČR, v.v.i.</dc:publisher>
+                    <dc:source>ABA007</dc:source>
+                    <dc:subject>masožravé rostliny</dc:subject>
+                    <dc:subject>carnivorous plants</dc:subject>
+                    <dc:subject>Obecná botanika</dc:subject>
+                    <dc:subject>Literatura pro děti a mládež (naučná)</dc:subject>
+                    <dc:title>Vražedné rostliny - pracovní sešit</dc:title>
+                    <dc:type>model:unit</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_PAGE_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.8">
+            <mets:xmlData>
+                <mods:mods ID="MODS_PAGE_0001" version="3.8" xmlns="info:fedora/fedora-system:def/foxml#" xmlns:ns2="http://www.fedora.info/definitions/1/0/types/" xmlns:ns4="http://www.fedora.info/definitions/1/0/management/" xmlns:ns3="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:genre type="normalPage">page</mods:genre>
+                    <mods:identifier type="uuid">dc0aaa7b-d86c-44e0-b451-68a1a193b830</mods:identifier>
+                    <mods:part type="normalPage">
+                        <mods:detail type="pageNumber">
+                            <mods:number>1</mods:number>
+                        </mods:detail>
+                        <mods:extent unit="pages">
+                            <mods:start>1</mods:start>
+                        </mods:extent>
+                    </mods:part>
+                    <mods:part>
+                        <mods:detail type="pageIndex">
+                            <mods:number>1</mods:number>
+                        </mods:detail>
+                    </mods:part>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20261110T092708</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20261110T093532</mods:recordChangeDate>
+                    </mods:recordInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_PAGE_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>1</dc:coverage>
+                    <dc:identifier>uuid:dc0aaa7b-d86c-44e0-b451-68a1a193b830</dc:identifier>
+                    <dc:type>model:page</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="TXTGRP" USE="Text">
+            <mets:file ID="txt_sil-000031_0001" SEQ="0" MIMETYPE="text/plain" SIZE="0" CREATED="2026-11-10T09:39:20.318+01:00" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="txt/txt_sil-000031_0001.txt" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_IMGGRP" USE="Images">
+            <mets:file ID="uc_sil-000031_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="1764317" CREATED="2026-11-10T09:39:20.318+01:00" CHECKSUM="f8b6507ede854b3d9e1adcd07a7fc4e2" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_sil-000031_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="ALTOGRP" USE="Layout">
+            <mets:file ID="alto_sil-000031_0001" SEQ="0" MIMETYPE="text/xml" SIZE="1646" CREATED="2026-11-10T09:39:20.327+01:00" CHECKSUM="ad7ed0e290adee2008be9d70288dbd90" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="alto/alto_sil-000031_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TECHMDGRP" USE="Technical Metadata">
+            <mets:file ID="amd_mets_sil-000031_0001" SEQ="0" MIMETYPE="text/xml" SIZE="25282" CREATED="2026-11-10T09:39:20.481+01:00" CHECKSUM="c04c57764effe740b09506b8cad95513" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_sil-000031_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="MC_IMGGRP" USE="Images">
+            <mets:file ID="mc_sil-000031_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="5069891" CREATED="2026-11-10T09:39:20.327+01:00" CHECKSUM="81b02053746c492ad8f291b0834d5364" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_sil-000031_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap TYPE="LOGICAL" LABEL="Logical_Structure">
+        <mets:div ID="UNITCOLLECTION_0001" LABEL="Vražedné rostliny - pracovní sešit" DMDID="MODSMD_UNITCOLLECTION_0001" TYPE="UNITCOLLECTION">
+            <mets:div ID="UNIT_0001" LABEL="Vražedné rostliny - pracovní sešit" DMDID="MODSMD_UNIT_0001" TYPE="UNIT"/>
+        </mets:div>
+    </mets:structMap>
+    <mets:structMap TYPE="PHYSICAL" LABEL="Physical_Structure">
+        <mets:div ID="PHYSICAL_UNIT_0001" LABEL="Vražedné rostliny - pracovní sešit" DMDID="MODSMD_UNIT_0001" TYPE="UNIT">
+            <mets:div ID="DIV_P_PAGE_0001" ORDER="1" ORDERLABEL="1" DMDID="MODSMD_PAGE_0001" TYPE="normalPage">
+                <mets:fptr FILEID="txt_sil-000031_0001"/>
+                <mets:fptr FILEID="uc_sil-000031_0001"/>
+                <mets:fptr FILEID="alto_sil-000031_0001"/>
+                <mets:fptr FILEID="mc_sil-000031_0001"/>
+                <mets:fptr FILEID="amd_mets_sil-000031_0001"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structLink>
+        <mets:smLink xlink:to="DIV_P_PAGE_0001" xlink:from="UNIT_0001"/>
+    </mets:structLink>
+</mets:mets>

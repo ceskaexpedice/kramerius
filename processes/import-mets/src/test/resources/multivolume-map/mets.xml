@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:mods="http://www.loc.gov/mods/v3"
+           xmlns:xlink="http://www.w3.org/1999/xlink"
+           xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/">
+    <mets:dmdSec ID="MODSMD_TITLE_0001">
+        <mets:mdWrap MDTYPE="MODS"><mets:xmlData>
+            <mods:mods>
+                <mods:titleInfo><mods:title>TITLE_0001</mods:title></mods:titleInfo>
+                <mods:identifier type="uuid">20000000-0000-4000-8000-000000000011</mods:identifier>
+                <mods:genre>title</mods:genre>
+            </mods:mods>
+        </mets:xmlData></mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_TITLE_0001">
+        <mets:mdWrap MDTYPE="DC"><mets:xmlData>
+            <oai_dc:dc><dc:type>model:map</dc:type></oai_dc:dc>
+        </mets:xmlData></mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_VOLUME_0001">
+        <mets:mdWrap MDTYPE="MODS"><mets:xmlData>
+            <mods:mods>
+                <mods:titleInfo><mods:title>VOLUME_0001</mods:title></mods:titleInfo>
+                <mods:identifier type="uuid">20000000-0000-4000-8000-000000000012</mods:identifier>
+                <mods:genre>cartographic</mods:genre>
+            </mods:mods>
+        </mets:xmlData></mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_VOLUME_0001">
+        <mets:mdWrap MDTYPE="DC"><mets:xmlData>
+            <oai_dc:dc><dc:type>model:mapunit</dc:type></oai_dc:dc>
+        </mets:xmlData></mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_PAGE_0001">
+        <mets:mdWrap MDTYPE="MODS"><mets:xmlData>
+            <mods:mods>
+                <mods:titleInfo><mods:title>PAGE_0001</mods:title></mods:titleInfo>
+                <mods:identifier type="uuid">20000000-0000-4000-8000-000000000013</mods:identifier>
+            </mods:mods>
+        </mets:xmlData></mets:mdWrap>
+    </mets:dmdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="UC_IMGGRP">
+            <mets:file ID="IMAGE_0001" MIMETYPE="image/jpeg">
+                <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/page.jpg"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap TYPE="PHYSICAL">
+        <mets:div TYPE="Monograph" ID="PHYSICAL_VOLUME" DMDID="MODSMD_VOLUME_0001">
+            <mets:div TYPE="normalPage" ID="DIV_PAGE_0001" DMDID="MODSMD_PAGE_0001" ORDER="1" ORDERLABEL="1">
+                <mets:fptr FILEID="IMAGE_0001"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structMap TYPE="LOGICAL">
+        <mets:div TYPE="MONOGRAPH" ID="MONOGRAPH_0001" DMDID="MODSMD_TITLE_0001">
+            <mets:div TYPE="VOLUME" ID="VOLUME_0001" DMDID="MODSMD_VOLUME_0001"/>
+        </mets:div>
+    </mets:structMap>
+    <mets:structLink>
+        <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_PAGE_0001"/>
+    </mets:structLink>
+</mets:mets>

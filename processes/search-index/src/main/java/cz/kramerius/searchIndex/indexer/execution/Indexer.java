@@ -18,6 +18,7 @@ import org.apache.solr.common.SolrException;
 import org.apache.solr.common.SolrInputDocument;
 import org.ceskaexpedice.akubra.AkubraRepository;
 import org.ceskaexpedice.akubra.KnownDatastreams;
+import org.ceskaexpedice.akubra.RepositoryException;
 import org.ceskaexpedice.akubra.reference.FedoraReference;
 import org.ceskaexpedice.akubra.reference.Reference;
 import org.dom4j.Document;
@@ -39,7 +40,7 @@ public class Indexer {
     private static final int OCR_DEBUG_PREVIEW_LENGTH = 160;
     private static final String OCR_REPAIR_MISDECODED_UTF8_KEY = "search.index.ocr.repairMisdecodedUtf8";
 
-    public static final int INDEXER_VERSION = 25; //this should be updated after every change in logic, that affects full indexation
+    public static final int INDEXER_VERSION = 26; //this should be updated after every change in logic, that affects full indexation
 
     private final SolrConfig solrConfig;
     //only state variable
@@ -300,7 +301,7 @@ public class Indexer {
                 //IMG_FULL mimetype
                 String imgFullMime = akubraRepository.getDatastreamMetadata(pid, KnownDatastreams.IMG_FULL).getMimetype();
 
-                Integer audioLength = "track".equals(repositoryNode.getModel()) ? detectAudioLength(repositoryNode.getPid()) : null;
+                Integer audioLength = "track".equals(repositoryNode.getModel()) ? detectAudioLength(akubraRepository, repositoryNode.getPid()) : null;
                 try {
                     SolrInput solrInput = solrInputBuilder.processObjectFromRepository(akubraRepository, foxmlDoc, ocrText, repositoryNode, nodeManager, imgFullMime, audioLength, setFullIndexationInProgress);
                     String solrInputStr = solrInput.getDocument().asXML();
@@ -347,20 +348,20 @@ public class Indexer {
         }
     }
 
-    private Integer detectAudioLength(String pid) {
-        try {
-            AudioAnalyzer analyzer = new AudioAnalyzer();
-            if (akubraRepository.datastreamExists(pid, KnownDatastreams.AUDIO_WAV)) {
-                InputStream inputStream = akubraRepository.getDatastreamContent(pid, KnownDatastreams.AUDIO_WAV).asInputStream();
-                AudioAnalyzer.Result result = analyzer.analyze(inputStream, AudioAnalyzer.Format.WAV);
-                return result.duration;
+    static Integer detectAudioLength(AkubraRepository repository, String pid) {
+        AudioAnalyzer analyzer = new AudioAnalyzer();
+        for (KnownDatastreams stream : List.of(KnownDatastreams.AUDIO_WAV, KnownDatastreams.AUDIO_MP3)) {
+            try {
+                if (repository.datastreamExists(pid, stream)) {
+                    InputStream input = repository.getDatastreamContent(pid, stream).asInputStream();
+                    AudioAnalyzer.Format format = stream == KnownDatastreams.AUDIO_WAV ? AudioAnalyzer.Format.WAV : AudioAnalyzer.Format.MP3;
+                    return analyzer.analyze(input, format).duration;
+                }
+            } catch (IOException | UnsupportedAudioFileException | RepositoryException e) {
+                LOGGER.log(Level.FINE, "Cannot extract duration from " + stream + " of " + pid, e);
             }
-            System.out.println("failed to detect audio length of " + pid);
-            return null;
-        } catch (IOException | UnsupportedAudioFileException e) {
-            LOGGER.log(Level.SEVERE,"error extracting audio length from " + pid, e);
-            return null;
         }
+        return null;
     }
 
     private void indexPagesFromPdf(String pid, RepositoryNode repositoryNode, Counters counters) throws IOException, DocumentException, SolrServerException {

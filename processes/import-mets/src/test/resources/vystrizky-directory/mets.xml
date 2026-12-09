@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:mods="http://www.loc.gov/mods/v3"
+           xmlns:xlink="http://www.w3.org/1999/xlink" TYPE="Clipping">
+    <mets:dmdSec ID="MODSMD_COLLECTION">
+        <mets:mdWrap MDTYPE="MODS">
+            <mets:xmlData>
+                <mods:mods>
+                    <mods:titleInfo><mods:title>Collection</mods:title></mods:titleInfo>
+                    <mods:identifier type="uuid">10000000-0000-4000-8000-000000000001</mods:identifier>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_DIRECTORY">
+        <mets:mdWrap MDTYPE="MODS">
+            <mets:xmlData>
+                <mods:mods>
+                    <mods:titleInfo><mods:title>Directory</mods:title></mods:titleInfo>
+                    <mods:identifier type="uuid">10000000-0000-4000-8000-000000000002</mods:identifier>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_UNIT">
+        <mets:mdWrap MDTYPE="MODS">
+            <mets:xmlData>
+                <mods:mods>
+                    <mods:titleInfo><mods:title>Clipping</mods:title></mods:titleInfo>
+                    <mods:identifier type="uuid">10000000-0000-4000-8000-000000000003</mods:identifier>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_LEAF">
+        <mets:mdWrap MDTYPE="MODS">
+            <mets:xmlData>
+                <mods:mods>
+                    <mods:titleInfo><mods:title>Page</mods:title></mods:titleInfo>
+                    <mods:identifier type="uuid">10000000-0000-4000-8000-000000000004</mods:identifier>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="UC_IMGGRP">
+            <mets:file ID="IMAGE_0001" MIMETYPE="image/jpeg">
+                <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/page.jpg"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap TYPE="PHYSICAL">
+        <mets:div TYPE="UNIT" ID="PHYSICAL_UNIT" DMDID="MODSMD_UNIT">
+            <mets:div TYPE="normalPage" ID="PAGE_0001" DMDID="MODSMD_LEAF" ORDER="1" ORDERLABEL="1">
+                <mets:fptr FILEID="IMAGE_0001"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structMap TYPE="LOGICAL">
+        <mets:div TYPE="UNITCOLLECTION" ID="UNITCOLLECTION_0001" DMDID="MODSMD_COLLECTION">
+            <mets:div TYPE="DIRECTORY" ID="DIRECTORY_0001" DMDID="MODSMD_DIRECTORY">
+                <mets:div TYPE="UNIT" ID="clipping-A" DMDID="MODSMD_UNIT"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structLink>
+        <mets:smLink xlink:from="clipping-A" xlink:to="PAGE_0001"/>
+    </mets:structLink>
+</mets:mets>

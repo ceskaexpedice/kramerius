@@ -1,0 +1,1 @@
+uuid:2c30d386-e8e4-403c-b26f-da7ec4a0762c	model:hasModel -> info:fedora/model:monograph	oai:itemID = uuid:2c30d386-e8e4-403c-b26f-da7ec4a0762c	kramerius:policy = policy:public

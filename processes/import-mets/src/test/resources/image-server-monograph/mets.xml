@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mets:mets xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:mets="http://www.loc.gov/METS/" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:xlink="http://www.w3.org/1999/xlink" TYPE="Monograph">
+  <mets:dmdSec ID="MODSMD_VOLUME_0001">
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml">
+      <mets:xmlData>
+        <mods:mods ID="MODS_VOLUME_0001" version="3.8">
+          <mods:titleInfo>
+            <mods:title>Tomáš Alva Edison a jeho fonograf</mods:title>
+          </mods:titleInfo>
+          <mods:typeOfResource>text</mods:typeOfResource>
+          <mods:genre authority="marcgt">biography</mods:genre>
+          <mods:genre authority="czenas">biografie</mods:genre>
+          <mods:genre>volume</mods:genre>
+          <mods:originInfo>
+            <mods:place>
+              <mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>
+              <mods:placeTerm type="text">V Lounech</mods:placeTerm>
+            </mods:place>
+            <mods:publisher supplied="yes" xml:lang="cze">[Th. Venta]</mods:publisher>
+            <mods:agent supplied="yes">
+              <mods:namePart>Tiskem a nákl. Th. Venty (dříve Jos. Neuberta)</mods:namePart>
+              <mods:role>
+                <mods:roleTerm>publisher</mods:roleTerm>
+              </mods:role>
+            </mods:agent>
+            <mods:dateIssued>[1890]</mods:dateIssued>
+            <mods:dateIssued encoding="marc">1890</mods:dateIssued>
+            <mods:issuance>single unit</mods:issuance>
+          </mods:originInfo>
+          <mods:language>
+            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+          </mods:language>
+          <mods:physicalDescription>
+            <mods:form authority="marcform">print</mods:form>
+            <mods:form authority="marccategory">text</mods:form>
+            <mods:form authority="marcsmd">regular print</mods:form>
+            <mods:extent>14 s. ; 16 cm</mods:extent>
+          </mods:physicalDescription>
+          <mods:targetAudience authority="marctarget">general</mods:targetAudience>
+          <mods:note type="statement of responsibility">[J. Mařík]</mods:note>
+          <mods:note>Autor ze závěru textu</mods:note>
+          <mods:note>Rok vyd. z bibliografického katalogu 19. stol.</mods:note>
+          <mods:subject>
+            <mods:geographicCode authority="marcgac">n-us---</mods:geographicCode>
+          </mods:subject>
+          <mods:subject authority="czenas">
+            <mods:name type="personal">
+              <mods:namePart>Edison, Thomas A. (Thomas Alva)</mods:namePart>
+              <mods:namePart type="date">1847-1931</mods:namePart>
+            </mods:name>
+          </mods:subject>
+          <mods:subject authority="czenas">
+            <mods:topic>objevitelé a vynálezci</mods:topic>
+            <mods:geographic>Spojené státy americké</mods:geographic>
+          </mods:subject>
+          <mods:subject authority="czenas">
+            <mods:topic>elektrotechnici</mods:topic>
+            <mods:geographic>Spojené státy americké</mods:geographic>
+          </mods:subject>
+          <mods:subject authority="czenas">
+            <mods:topic>fonografy</mods:topic>
+          </mods:subject>
+          <mods:classification authority="udc">621.3-051</mods:classification>
+          <mods:classification authority="udc">001.894-051</mods:classification>
+          <mods:classification authority="udc">681.843</mods:classification>
+          <mods:classification authority="udc">(73)</mods:classification>
+          <mods:classification authority="udc">(092)</mods:classification>
+          <mods:location>
+            <mods:physicalLocation authority="siglaADR">ABA001</mods:physicalLocation>
+            <mods:shelfLocator>54 H 001617</mods:shelfLocator>
+            <mods:url usage="primary display">https://example.invalid/monograph</mods:url>
+          </mods:location>
+          <mods:identifier type="urnnbn">urn:nbn:cz:nk-008m3g</mods:identifier>
+          <mods:identifier type="barcode">1001888228</mods:identifier>
+          <mods:identifier type="uuid">75faba8d-c629-11f0-8950-12e8557df20e</mods:identifier>
+          <mods:identifier type="ccnb">cnb002129761</mods:identifier>
+          <mods:recordInfo>
+            <mods:descriptionStandard>aacr</mods:descriptionStandard>
+            <mods:recordContentSource authority="siglaADR">ABA001</mods:recordContentSource>
+            <mods:recordCreationDate encoding="iso8601">2010-10-05T00:00:00Z</mods:recordCreationDate>
+            <mods:recordChangeDate encoding="iso8601">2010-12-02T10:35:03Z</mods:recordChangeDate>
+            <mods:recordIdentifier source="CZ-PrNK">nkc20102129761</mods:recordIdentifier>
+            <mods:recordOrigin>machine generated</mods:recordOrigin>
+            <mods:languageOfCataloging>
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+            </mods:languageOfCataloging>
+          </mods:recordInfo>
+          <mods:name type="personal" usage="primary" xlink:type="simple" xlink:href="https://example.invalid/author">
+            <mods:namePart>Mařík, J.</mods:namePart>
+            <mods:role>
+              <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+            </mods:role>
+            <mods:nameIdentifier type="czenas">jx20101005005</mods:nameIdentifier>
+          </mods:name>
+        </mods:mods>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_VOLUME_0001">
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+        <oai_dc:dc>
+          <dc:title>Tomáš Alva Edison a jeho fonograf</dc:title>
+          <dc:type>biography</dc:type>
+          <dc:type>biografie</dc:type>
+          <dc:date>[1890]</dc:date>
+          <dc:date>1890</dc:date>
+          <dc:publisher>Tiskem a nákl. Th. Venty (dříve Jos. Neuberta)</dc:publisher>
+          <dc:publisher>xr</dc:publisher>
+          <dc:publisher>V Lounech</dc:publisher>
+          <dc:language>cze</dc:language>
+          <dc:format>print</dc:format>
+          <dc:format>text</dc:format>
+          <dc:format>regular print</dc:format>
+          <dc:format>14 s. ; 16 cm</dc:format>
+          <dc:description>[J. Mařík]</dc:description>
+          <dc:description>Autor ze závěru textu</dc:description>
+          <dc:description>Rok vyd. z bibliografického katalogu 19. stol.</dc:description>
+          <dc:subject>Edison, Thomas A. (Thomas Alva), 1847-1931</dc:subject>
+          <dc:subject>objevitelé a vynálezci</dc:subject>
+          <dc:subject>Spojené státy americké</dc:subject>
+          <dc:subject>objevitelé a vynálezci--Spojené státy americké</dc:subject>
+          <dc:subject>elektrotechnici</dc:subject>
+          <dc:subject>elektrotechnici--Spojené státy americké</dc:subject>
+          <dc:subject>fonografy</dc:subject>
+          <dc:subject>621.3-051</dc:subject>
+          <dc:subject>001.894-051</dc:subject>
+          <dc:subject>681.843</dc:subject>
+          <dc:subject>(73)</dc:subject>
+          <dc:subject>(092)</dc:subject>
+          <dc:source>ABA001</dc:source>
+          <dc:source>54 H 001617</dc:source>
+          <dc:creator>Mařík, J.</dc:creator>
+          <dc:creator>jx20101005005</dc:creator>
+          <dc:identifier>urnnbn:urn:nbn:cz:nk-008m3g</dc:identifier>
+          <dc:identifier>barcode:1001888228</dc:identifier>
+          <dc:identifier>uuid:75faba8d-c629-11f0-8950-12e8557df20e</dc:identifier>
+          <dc:identifier>ccnb:cnb002129761</dc:identifier>
+          <dc:type>model:monograph</dc:type>
+        </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_PAGE_0001">
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml">
+      <mets:xmlData>
+        <mods:mods ID="MODS_PAGE_0001" version="3.8">
+          <mods:identifier type="uuid">02db9be9-7074-11f1-b41e-d6a2fa380025</mods:identifier>
+          <mods:part type="titlePage">
+            <mods:detail type="pageNumber">
+              <mods:number>[1]</mods:number>
+            </mods:detail>
+            <mods:extent unit="pages">
+              <mods:start>[1]</mods:start>
+            </mods:extent>
+          </mods:part>
+          <mods:part>
+            <mods:detail type="pageIndex">
+              <mods:number>1</mods:number>
+            </mods:detail>
+          </mods:part>
+          <mods:note>right</mods:note>
+          <mods:genre type="titlePage">reprePage</mods:genre>
+          <mods:typeOfResource>text</mods:typeOfResource>
+        </mods:mods>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_PAGE_0001">
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+        <oai_dc:dc>
+          <dc:identifier>uuid:02db9be9-7074-11f1-b41e-d6a2fa380025</dc:identifier>
+          <dc:coverage>[1]</dc:coverage>
+          <dc:type>model:page</dc:type>
+        </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:fileSec>
+    <mets:fileGrp ID="UC_IMGGRP" USE="Images">
+      <mets:file ID="uc_0001" MIMETYPE="image/jpeg" SEQ="0">
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/page.jpg" />
+      </mets:file>
+    </mets:fileGrp>
+  </mets:fileSec>
+  <mets:structMap LABEL="Physical_Structure" TYPE="PHYSICAL">
+    <mets:div DMDID="MODSMD_VOLUME_0001" ID="DIV_P_0000" LABEL="Tomáš Alva Edison a jeho fonograf, [1890]" TYPE="Monograph">
+      <mets:div ID="DIV_P_PAGE_0001" ORDER="1" ORDERLABEL="[1]" TYPE="titlePage">
+        <mets:fptr FILEID="uc_0001" />
+      </mets:div>
+    </mets:div>
+  </mets:structMap>
+  <mets:structMap LABEL="Logical_Structure" TYPE="LOGICAL">
+    <mets:div ID="MONOGRAPH_0001" LABEL="Tomáš Alva Edison a jeho fonograf, [1890]" TYPE="MONOGRAPH">
+      <mets:div DMDID="MODSMD_VOLUME_0001" ID="VOLUME_0001" LABEL="Tomáš Alva Edison a jeho fonograf, [1890]" TYPE="VOLUME" />
+    </mets:div>
+  </mets:structMap>
+  <mets:structLink>
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0001" />
+  </mets:structLink>
+</mets:mets>

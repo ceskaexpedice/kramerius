@@ -46,6 +46,7 @@ public class SolrInputBuilder {
                 "title", "volume", "cartographic", "sheetmusic", "chapter", "picture", "supplement", "page", "reprePage",
                 //from DMF audio 0.3: https://www.ndk.cz/standardy-digitalizace/DMFzvuk03_web.pdf
                 "sound recording", "soundrecording", "sound part", "cover", "booklet", "imgdisc", "soundcollection",
+                "sound collection", // DMF sound 1.0
                 //from DMF eborn monograph 2.3: https://www.ndk.cz/standardy-digitalizace/DMF_ebornmonografie_2.3.pdf
                 "electronic title", "electronic volume", "chapter", "supplement",
                 //from DMF eborn periodical 2.3: https://www.ndk.cz/standardy-digitalizace/DMF_ebornperiodika_2.3.pdf
@@ -432,7 +433,8 @@ public class SolrInputBuilder {
         }
 
         //publishers
-        List<Node> publisherEls = Dom4jUtils.buildXpath("mods/originInfo/publisher").selectNodes(modsRootEl);
+        List<Node> publisherEls = Dom4jUtils.buildXpath("mods/originInfo/publisher"
+                + " | mods/originInfo/agent[role/roleTerm[normalize-space(.)='publisher']]/namePart").selectNodes(modsRootEl);
         for (Node publisherEl : publisherEls) {
             String publisher = toStringOrNull(publisherEl);
             solrInput.addField("publishers.search", publisher);
@@ -545,62 +547,16 @@ public class SolrInputBuilder {
                     addSolrField(solrInput, "issue.type.code", issueType.code);
                 }
             }
-            //part.number.*
-            String numberFromTitleInfo = toStringOrNull(Dom4jUtils.buildXpath("mods/titleInfo/partNumber").selectSingleNode(modsRootEl));
-            if (numberFromTitleInfo != null) {
-                addSolrField(solrInput, "part.number.str", numberFromTitleInfo);
-                try {
-                    addSolrField(solrInput, "part.number.sort", extractLeadingNumber(numberFromTitleInfo));
-                } catch (NumberFormatException e) {
-                    //nothing
-                }
-            } else {
-                String numberFromPart = toStringOrNull(Dom4jUtils.buildXpath("mods/part[@type='issue']/detail/number").selectSingleNode(modsRootEl));
-                if (numberFromPart == null) {
-                    numberFromPart = toStringOrNull(Dom4jUtils.buildXpath("mods/part/detail[@type='issue']/number").selectSingleNode(modsRootEl));
-                }
-
-                if (numberFromPart != null) {
-                    addSolrField(solrInput, "part.number.str", numberFromPart);
-                    try {
-                        addSolrField(solrInput, "part.number.sort", extractLeadingNumber(numberFromPart));
-                    } catch (NumberFormatException e) {
-                        //nothing
-                    }
-                }
-            }
+            addPeriodicalNumber(solrInput, modsRootEl, "issue");
         }
 
         //specific for model:periodicalvolume
         if ("periodicalvolume".equals(model)) {
-            //part.number.*
-            String numberFromTitleInfo = toStringOrNull(Dom4jUtils.buildXpath("mods/titleInfo/partNumber").selectSingleNode(modsRootEl));
-            if (numberFromTitleInfo != null) {
-                addSolrField(solrInput, "part.number.str", numberFromTitleInfo);
-                try {
-                    addSolrField(solrInput, "part.number.sort", extractLeadingNumber(numberFromTitleInfo));
-                } catch (NumberFormatException e) {
-                    //nothing
-                }
-            } else {
-                String numberFromPart = toStringOrNull(Dom4jUtils.buildXpath("mods/part[@type='volume']/detail/number").selectSingleNode(modsRootEl));
-                if (numberFromPart == null) {
-                    numberFromPart = toStringOrNull(Dom4jUtils.buildXpath("mods/part/detail[@type='volume']/number").selectSingleNode(modsRootEl));
-                }
-
-                if (numberFromPart != null) {
-                    addSolrField(solrInput, "part.number.str", numberFromPart);
-                    try {
-                        addSolrField(solrInput, "part.number.sort", extractLeadingNumber(numberFromPart));
-                    } catch (NumberFormatException e) {
-                        //nothing
-                    }
-                }
-            }
+            addPeriodicalNumber(solrInput, modsRootEl, "volume");
         }
 
-        //specific for model:monographunit
-        if ("monographunit".equals(model)) {
+        // Volume numbers for scanned monograph families.
+        if ("monographunit".equals(model) || "mapunit".equals(model) || "sheetmusicunit".equals(model) || "graphicunit".equals(model)) {
             //part.number.*
             String numberFromTitleInfo = toStringOrNull(Dom4jUtils.buildXpath("mods/titleInfo/partNumber").selectSingleNode(modsRootEl));
             if (numberFromTitleInfo != null) {
@@ -734,9 +690,12 @@ public class SolrInputBuilder {
         if (countTrack > 0) {
             addSolrField(solrInput, "count_track", Integer.toString(countTrack));
         }
-        int countMonographUnit = Dom4jUtils.buildXpath("Description/hasUnit").selectNodes(relsExtRootEl).size();
-        if (countMonographUnit > 0) {
-            addSolrField(solrInput, "count_monograph_unit", Integer.toString(countMonographUnit));
+        // Clippings use hasUnit for ownership of directories and units.
+        if (!"unitcollection".equals(model) && !"directory".equals(model) && !"unit".equals(model)) {
+            int countMonographUnit = Dom4jUtils.buildXpath("Description/hasUnit").selectNodes(relsExtRootEl).size();
+            if (countMonographUnit > 0) {
+                addSolrField(solrInput, "count_monograph_unit", Integer.toString(countMonographUnit));
+            }
         }
         int countSoundUnit = Dom4jUtils.buildXpath("Description/hasSoundUnit").selectNodes(relsExtRootEl).size();
         if (countSoundUnit > 0) {
@@ -789,6 +748,32 @@ public class SolrInputBuilder {
 
     public static String decodeXml(String encodedXml) {
         return StringEscapeUtils.unescapeHtml4(StringEscapeUtils.unescapeXml(encodedXml));
+    }
+
+    private void addPeriodicalNumber(SolrInput solrInput, Element modsRootEl, String partType) {
+        String number = toStringOrNull(Dom4jUtils.buildXpath("mods/titleInfo[not(@type)]/partNumber").selectSingleNode(modsRootEl));
+        String alternative = null;
+        if (number != null) {
+            alternative = toStringOrNull(Dom4jUtils.buildXpath("mods/titleInfo[@type='alternative']/partNumber").selectSingleNode(modsRootEl));
+        } else {
+            number = toStringOrNull(Dom4jUtils.buildXpath("mods/titleInfo/partNumber").selectSingleNode(modsRootEl));
+            if (number == null) {
+                number = toStringOrNull(Dom4jUtils.buildXpath("mods/part[@type='" + partType + "']/detail/number").selectSingleNode(modsRootEl));
+            }
+            if (number == null) {
+                number = toStringOrNull(Dom4jUtils.buildXpath("mods/part/detail[@type='" + partType + "']/number").selectSingleNode(modsRootEl));
+            }
+        }
+        if (number == null) {
+            return;
+        }
+
+        addSolrField(solrInput, "part.number.str", alternative == null ? number : number + " (" + alternative + ")");
+        try {
+            addSolrField(solrInput, "part.number.sort", extractLeadingNumber(number));
+        } catch (NumberFormatException e) {
+            // Some periodical numbers have no numeric prefix.
+        }
     }
 
     private Integer extractLeadingNumber(String stringPossiblyStartingWithNumber) {
