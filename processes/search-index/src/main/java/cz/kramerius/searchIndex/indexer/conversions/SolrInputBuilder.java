@@ -46,6 +46,7 @@ public class SolrInputBuilder {
                 "title", "volume", "cartographic", "sheetmusic", "chapter", "picture", "supplement", "page", "reprePage",
                 //from DMF audio 0.3: https://www.ndk.cz/standardy-digitalizace/DMFzvuk03_web.pdf
                 "sound recording", "soundrecording", "sound part", "cover", "booklet", "imgdisc", "soundcollection",
+                "sound collection", // DMF sound 1.0
                 //from DMF eborn monograph 2.3: https://www.ndk.cz/standardy-digitalizace/DMF_ebornmonografie_2.3.pdf
                 "electronic title", "electronic volume", "chapter", "supplement",
                 //from DMF eborn periodical 2.3: https://www.ndk.cz/standardy-digitalizace/DMF_ebornperiodika_2.3.pdf
