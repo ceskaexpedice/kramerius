@@ -1,5 +1,13 @@
 package cz.kramerius.searchIndex.indexer.conversions.extraction;
 
+import org.apache.tika.exception.TikaException;
+import org.apache.tika.metadata.Metadata;
+import org.apache.tika.metadata.XMPDM;
+import org.apache.tika.parser.ParseContext;
+import org.apache.tika.parser.mp3.Mp3Parser;
+import org.xml.sax.SAXException;
+import org.xml.sax.helpers.DefaultHandler;
+
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -23,7 +31,7 @@ public class AudioAnalyzer {
             case WAV:
                 return analyzeWav(data);
             case MP3:
-                //return analyzeMp3(data);
+                return analyzeMp3(data);
             case OGG:
                 //return analyzeOgg(data);
             default:
@@ -54,10 +62,22 @@ public class AudioAnalyzer {
         }
     }
 
-    /*private Result analyzeMp3(InputStream data) throws UnsupportedAudioFileException, IOException {
-        InputStream inMemoryWav = convertMp3ToWav(data);
-        return analyzeWav(inMemoryWav);
-    }*/
+    private Result analyzeMp3(InputStream data) throws UnsupportedAudioFileException, IOException {
+        Metadata metadata = new Metadata();
+        try (data) {
+            new Mp3Parser().parse(data, new DefaultHandler(), metadata, new ParseContext());
+        } catch (TikaException | SAXException e) {
+            throw new IOException("Cannot parse MP3 audio", e);
+        }
+        String duration = metadata.get(XMPDM.DURATION);
+        if (duration == null) {
+            throw new UnsupportedAudioFileException("MP3 has no readable audio duration");
+        }
+        Result result = new Result();
+        result.format = Format.MP3.name();
+        result.duration = (int) Math.ceil(Double.parseDouble(duration));
+        return result;
+    }
 
     /*private Result analyzeOgg(InputStream data) throws UnsupportedAudioFileException, IOException {
         InputStream inMemoryWav = convertMp3ToWav(data);
