@@ -50,7 +50,9 @@ import java.net.URLDecoder;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringTokenizer;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 
 /**
@@ -95,7 +97,9 @@ public class IiifServlet extends AbstractImageServlet {
 
 
     private static final java.util.logging.Logger LOGGER = java.util.logging.Logger.getLogger(IiifServlet.class.getName());
-
+    private static final long PROBE_CACHE_TTL_MS = 60_000L;
+    private static final int PROBE_CACHE_MAX_SIZE = 10000;
+    private final Map<String, ProbeCacheEntry> probeCache = new ConcurrentHashMap<>();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -188,7 +192,8 @@ public class IiifServlet extends AbstractImageServlet {
                     int maxTileSize = KConfiguration.getInstance().getConfiguration()
                             .getInt("iiif.tile.maxsize", IIIFRequestGuard.DEFAULT_MAX_TILE_SIZE);
                     if (IIIFRequestGuard.requiresInfoJsonProbe(region, size, maxTileSize)) {
-                        int status = probeInfoJson(acronym, cdkIiifBaseUrl + "/info.json", req);
+                        //int status = probeInfoJson(acronym, cdkIiifBaseUrl + "/info.json", req);
+                        int status = probeInfoJsonCached(acronym, pid, cdkIiifBaseUrl + "/info.json", req);
                         if (status != HttpServletResponse.SC_OK) {
                             resp.sendError(status);
                             return;
@@ -235,13 +240,13 @@ public class IiifServlet extends AbstractImageServlet {
                                 }
                             }
                             reportRegionAccess(pid, imageTokens, req);
-                            copyFromImageServer(url.toString(),resp);
+                            copyFromImageServer(url.toString(), resp);
                         } else {
                             LOGGER.severe(String.format("No iip url for %s", pid));
                             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                         }
                     } catch (JSONException e) {
-                        LOGGER.log(Level.SEVERE, e.getMessage(),e);
+                        LOGGER.log(Level.SEVERE, e.getMessage(), e);
                         resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                     }
                 } else {
@@ -250,11 +255,11 @@ public class IiifServlet extends AbstractImageServlet {
             }
         } catch (IOException e) {
             if (infoJsonEvent != null) infoJsonEvent.setStatusCode(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            LOGGER.log(Level.SEVERE, e.getMessage(),e);
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         } catch (Exception e) {
             if (infoJsonEvent != null) infoJsonEvent.setStatusCode(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            LOGGER.log(Level.SEVERE, e.getMessage(),e);
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         } finally {
             if (infoJsonEvent != null) {
@@ -326,7 +331,7 @@ public class IiifServlet extends AbstractImageServlet {
 
     private int probeInfoJson(String source, String url, HttpServletRequest req) throws IOException {
         org.apache.hc.client5.http.classic.methods.HttpGet get = new org.apache.hc.client5.http.classic.methods.HttpGet(url);
-
+        get.setHeader("X-CDK-Probe", "1");
         CDKIIIFServletUtils.httpRequestAPIKey(source, get);
         String remoteAddress = IPAddressUtils.getRemoteAddress(req, KConfiguration.getInstance().getConfiguration());
         CDKIIIFServletUtils.httpRequestCDKPARAMETERS(source, this.userProvider.get(), remoteAddress, get);
@@ -350,7 +355,7 @@ public class IiifServlet extends AbstractImageServlet {
 
         CDKIIIFServletUtils.httpRequestAPIKey(source, get);
         String remoteAddress = IPAddressUtils.getRemoteAddress(req, KConfiguration.getInstance().getConfiguration());
-        CDKIIIFServletUtils.httpRequestCDKPARAMETERS(source, this.userProvider.get(),remoteAddress, get);
+        CDKIIIFServletUtils.httpRequestCDKPARAMETERS(source, this.userProvider.get(), remoteAddress, get);
 
         long upstreamStart = System.currentTimeMillis();
         boolean upstreamSnapshotRecorded = false;
@@ -411,12 +416,12 @@ public class IiifServlet extends AbstractImageServlet {
     }
 
 
-    private void proxyTile(String source, String url,HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    private void proxyTile(String source, String url, HttpServletRequest req, HttpServletResponse resp) throws IOException {
         org.apache.hc.client5.http.classic.methods.HttpGet get = new org.apache.hc.client5.http.classic.methods.HttpGet(url);
 
         CDKIIIFServletUtils.httpRequestAPIKey(source, get);
         String remoteAddress = IPAddressUtils.getRemoteAddress(req, KConfiguration.getInstance().getConfiguration());
-        CDKIIIFServletUtils.httpRequestCDKPARAMETERS(source, this.userProvider.get(),remoteAddress, get);
+        CDKIIIFServletUtils.httpRequestCDKPARAMETERS(source, this.userProvider.get(), remoteAddress, get);
 
         org.apache.hc.core5.http.HttpEntity entity = null;
 
@@ -458,6 +463,49 @@ public class IiifServlet extends AbstractImageServlet {
             }
         }
 
+    }
+
+    private int probeInfoJsonCached(String source, String pid, String url, HttpServletRequest req) throws IOException {
+        String remoteAddress = IPAddressUtils.getRemoteAddress(req, KConfiguration.getInstance().getConfiguration());
+        String header = CDKIIIFServletUtils.prepareHeader(source, this.userProvider.get(), remoteAddress);
+        String cacheKey = source + "|" + pid + "|" + header;
+        ProbeCacheEntry cached = probeCache.get(cacheKey);
+        if (cached != null && cached.isValid()) {
+            return cached.status;
+        }
+        int status = probeInfoJson(source, url, req);
+        if (status == HttpServletResponse.SC_OK) {
+            probeCache.put(cacheKey, new ProbeCacheEntry(status));
+            cleanupProbeCache();
+        } else {
+            probeCache.remove(cacheKey);
+        }
+        return status;
+    }
+
+    private static class ProbeCacheEntry {
+        private final int status;
+        private final long createdAt;
+
+        private ProbeCacheEntry(int status) {
+            this.status = status;
+            this.createdAt = System.currentTimeMillis();
+        }
+
+        private boolean isValid() {
+            return System.currentTimeMillis() - createdAt < PROBE_CACHE_TTL_MS;
+        }
+    }
+
+    private void cleanupProbeCache() {
+        if (probeCache.size() <= PROBE_CACHE_MAX_SIZE) {
+            return;
+        }
+        for (Map.Entry<String, ProbeCacheEntry> entry : probeCache.entrySet()) {
+            if (!entry.getValue().isValid()) {
+                probeCache.remove(entry.getKey(), entry.getValue());
+            }
+        }
     }
 
 }
