@@ -1,16 +1,16 @@
 /*
  * Copyright (C) 2010 Pavel Stastny
- * 
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
@@ -22,17 +22,18 @@ import com.google.inject.name.Named;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.security.*;
 import cz.incad.kramerius.security.licenses.lock.ExclusiveLockMaps;
+import cz.incad.kramerius.utils.solr.CachingSolrAccess;
 import org.ceskaexpedice.akubra.AkubraRepository;
 
 public class RightCriteriumContextFactoryImpl implements RightCriteriumContextFactory {
-    
+
     private AkubraRepository akubraRepository;
     private SolrAccess solrAccessNewIndex;
     private UserManager userManager;
-    
+
     private ExclusiveLockMaps lockMaps;
-    
-    
+
+
     public RightCriteriumContextFactoryImpl() {
         super();
     }
@@ -47,11 +48,11 @@ public class RightCriteriumContextFactoryImpl implements RightCriteriumContextFa
     }
 
     @Inject
-    public void setSolrAccessNewIndex(@Named("new-index")SolrAccess newIndex) {
+    public void setSolrAccessNewIndex(@Named("new-index") SolrAccess newIndex) {
         this.solrAccessNewIndex = newIndex;
     }
 
-    
+
     public UserManager getUserManager() {
         return userManager;
     }
@@ -64,8 +65,8 @@ public class RightCriteriumContextFactoryImpl implements RightCriteriumContextFa
     public static synchronized RightCriteriumContextFactoryImpl newFactory() {
         return new RightCriteriumContextFactoryImpl();
     }
-    
-    
+
+
     @Inject
     public void setLockMaps(ExclusiveLockMaps lockMaps) {
         this.lockMaps = lockMaps;
@@ -77,19 +78,18 @@ public class RightCriteriumContextFactoryImpl implements RightCriteriumContextFa
     }
 
     @Override
-    public RightCriteriumContext create(String requestedPID, String requestedStream, User user, String remoteHost, String remoteAddr,  RightsResolver rightsResolver, ExclusiveLockMaps exclusiveLocks) {
+    public RightCriteriumContext create(String requestedPID, String requestedStream, User user, String remoteHost, String remoteAddr, RightsResolver rightsResolver, ExclusiveLockMaps exclusiveLocks) {
         RightCriteriumContext ctx = new RightParamEvaluatingContextImpl.Builder()
-                                        .setRequestedPid(requestedPID)
-                                        .setRequestedStream(requestedStream)
-                                        .setUser(user)
-                                        .setAkubraRepository(this.akubraRepository)
-                                        //.setSolrAccess(this.solrAccess)
-                                        .setSolrAccessNewIndex(this.solrAccessNewIndex)
-                                        .setUserManager(this.userManager)
-                                        .setRemoteHost(remoteHost)
-                                        .setRemoteAddress(remoteAddr)
-                                        .setExclusiveLockMaps(exclusiveLocks)
-                                        .setRightsResolver(rightsResolver).build();
+                .setRequestedPid(requestedPID)
+                .setRequestedStream(requestedStream)
+                .setUser(user)
+                .setAkubraRepository(this.akubraRepository)
+                .setSolrAccessNewIndex(new CachingSolrAccess(this.solrAccessNewIndex))
+                .setUserManager(this.userManager)
+                .setRemoteHost(remoteHost)
+                .setRemoteAddress(remoteAddr)
+                .setExclusiveLockMaps(exclusiveLocks)
+                .setRightsResolver(rightsResolver).build();
         return ctx;
     }
 }
