@@ -16,9 +16,11 @@ public interface SpecialNeedsTextService {
      * @param exportServiceAuthHeader header for authentication against Export service
      * @param k7ClientApiBasUrl       K7 client API base url, for example https://api.kramerius.mzk.cz/search/api/client/v7.0
      * @param pid                     pid of the document to be exported
+     * @param enrichWithLlm           user asked for the text to be corrected by LLM (and pages without the work's text to be left out)
+     * @param llmAgent                optional name of the LLM agent in Export service, null = service default
      * @return JSON object returned by Export service with job id and other information
      */
-    public JSONObject scheduleRemoteJob(String exportServiceBaseUrl, String pid, String exportServiceAuthHeader, String k7ClientApiBasUrl);
+    public JSONObject scheduleRemoteJob(String exportServiceBaseUrl, String pid, String exportServiceAuthHeader, String k7ClientApiBasUrl, boolean enrichWithLlm, String llmAgent);
 
 
     /**

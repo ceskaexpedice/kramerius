@@ -24,14 +24,16 @@ import java.io.File;
 import java.util.logging.Logger;
 
 /**
- * @see <a href="https://github.com/trineracz/alto-processing">alto-processing on Github</a>
+ * Export service: alto-processing-lite (POST /download, GET /exports/{id}, GET /exports/{id}/download)
  * <p>
  * #Sample configuration (configuration.properties)
  * <p>
  * generate.text.k7.client_api_base_url=https://api.kramerius.mzk.cz/search/api/client/v7.0
  * <p>
- * generate.text.service_api.base_url=https://alto-processing.trinera.cloud
+ * generate.text.service_api.base_url=https://alto-processing-lite.trinera-apps.mzk.cz
  * generate.text.service_api.auth_token=TOKEN
+ * # optional: name of the LLM agent the export service should use when the user asks for LLM enrichment
+ * generate.text.service_api.llm_agent=default
  * <p>
  * generate.text.email.sender=kramerius-text-export@trinera.cloud
  * generate.text.email.subject=Textový přepis připraven ke stažení
@@ -47,6 +49,7 @@ public class SpecialNeedsTextProcess {
     //Export service
     public static final String GENERATE_TEXT_SERVICE_API_BASE_URL = "generate.text.service_api.base_url";
     public static final String GENERATE_TEXT_SERVICE_API_AUTH_TOKEN = "generate.text.service_api.auth_token";
+    public static final String GENERATE_TEXT_SERVICE_API_LLM_AGENT = "generate.text.service_api.llm_agent";
     //email
     public static final String GENERATE_TEXT_EMAIL_SENDER = "generate.text.email.sender";
     public static final String GENERATE_TEXT_EMAIL_SUBJECT = "generate.text.email.subject";
@@ -60,11 +63,14 @@ public class SpecialNeedsTextProcess {
             @ParameterName("email")  String email,
             @ParameterName("notificationMode") String notificationMode,
             @ParameterName("notificationCallbackUrl") String notificationCallbackUrl,
-            @ParameterName("notificationSource") String notificationSource
+            @ParameterName("notificationSource") String notificationSource,
+            @ParameterName("enrich_with_llm") String enrichWithLlm
     ) {
         LOGGER.info("Generating TEXT for special needs");
         LOGGER.info("pid: " + pid);
         LOGGER.info("email: " + email);
+        boolean llmRequested = Boolean.parseBoolean(enrichWithLlm);
+        LOGGER.info("enrich_with_llm: " + llmRequested);
 
         PluginContext pluginContext = PluginContextHolder.getContext();
         pluginContext.updateProcessName(String.format("Generování TEXT přepisu pro  %s, titul %s", user, pid));
@@ -95,9 +101,10 @@ public class SpecialNeedsTextProcess {
         }
         String authHeader = "Bearer " + authToken;
         String k7BaseUrl = normalizUrl(config.getString(GENERATE_TEXT_K7_CLIENT_API_BASE_URL));
+        String llmAgent = config.getString(GENERATE_TEXT_SERVICE_API_LLM_AGENT);
 
         //1. schedule remote export Job
-        JSONObject job = serv.scheduleRemoteJob(serviceApiBaseUrl, pid, authHeader, k7BaseUrl);
+        JSONObject job = serv.scheduleRemoteJob(serviceApiBaseUrl, pid, authHeader, k7BaseUrl, llmRequested, llmAgent);
 
         //2. wait for remote export Job to finish
         while (!job.getString("state").equals("completed")) {

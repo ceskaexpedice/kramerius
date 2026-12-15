@@ -48,7 +48,7 @@ public class SpecialNeedsTextServiceImpl implements SpecialNeedsTextService {
     }
 
     @Override
-    public JSONObject scheduleRemoteJob(String exportServiceBaseUrl, String pid, String exportServiceAuthHeader, String k7ClientApiBasUrl) {
+    public JSONObject scheduleRemoteJob(String exportServiceBaseUrl, String pid, String exportServiceAuthHeader, String k7ClientApiBasUrl, boolean enrichWithLlm, String llmAgent) {
         if (DEV_HARDCODED_PID != null) {
             pid = DEV_HARDCODED_PID;
             LOGGER.warning("Using hardcoded PID '" + pid + "' for scheduling the job. This should not be used in production!");
@@ -65,6 +65,13 @@ public class SpecialNeedsTextServiceImpl implements SpecialNeedsTextService {
         //k7 base url
         if (k7ClientApiBasUrl != null) {
             input.put("apiBase", k7ClientApiBasUrl);
+        }
+        //LLM enrichment (only on user request)
+        if (enrichWithLlm) {
+            input.put("enrichWithLlm", true);
+            if (llmAgent != null && !llmAgent.isBlank()) {
+                input.put("llmAgent", new JSONObject().put("name", llmAgent.trim()));
+            }
         }
         //range
         if (DEV_HARDCODED_RANGE != null) {
