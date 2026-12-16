@@ -94,11 +94,6 @@ public class AbstractPDFResource {
     @Inject
     SimplePDFService simplePdfService;
 
-
-    @Inject
-    MostDesirable mostDesirable;
-
-
     @Inject
     RightsResolver rightsResolver;
 
@@ -128,7 +123,6 @@ public class AbstractPDFResource {
 
             // most desirable
             for (String p : pids) {
-                this.mostDesirable.saveAccess(p, new Date());
                 reportAccess(p);
             }
 
@@ -173,7 +167,6 @@ public class AbstractPDFResource {
 
             checkRenderedPDFDoc(rdoc);
 
-            this.mostDesirable.saveAccess(pid, new Date());
             for (AbstractPage p : rdoc.getPages()) {
                 reportAccess(p.getUuid());
             }

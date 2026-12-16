@@ -8,7 +8,6 @@ import com.google.inject.name.Named;
 import com.google.inject.name.Names;
 
 import cz.incad.kramerius.Constants;
-import cz.incad.kramerius.MostDesirable;
 import cz.incad.kramerius.audio.CacheLifeCycleHook;
 import cz.incad.kramerius.audio.urlMapping.CachingFedoraUrlManager;
 import cz.incad.kramerius.audio.urlMapping.RepositoryUrlManager;
@@ -95,13 +94,6 @@ public class BaseModule extends AbstractModule {
 
         // TODO: MOVE
         bind(LocalizationContext.class).toProvider(CustomLocalizedContextProvider.class);
-
-        bind(MostDesirable.class).to(MostDesirableImpl.class);
-
-        // 
-        //bind(Collection.class).toProvider(VirtualCollectionProvider.class);
-        
-        //bind(CollectionsManager.class).annotatedWith(Names.named("fedora")).to(FedoraCollectionsManagerImpl.class);
 
         bind(RelationService.class).to(RelationServiceImpl.class).in(Scopes.SINGLETON);
         bind(GoogleAnalytics.class).to(GoogleAnalyticsImpl.class).in(Scopes.SINGLETON);

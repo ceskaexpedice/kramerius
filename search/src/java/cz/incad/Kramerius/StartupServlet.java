@@ -32,7 +32,6 @@ import com.google.inject.name.Named;
 import com.sun.jersey.api.client.Client;
 
 import cz.incad.Kramerius.backend.guice.GuiceServlet;
-import cz.incad.kramerius.database.MostDesirableDbInitializer;
 import cz.incad.kramerius.database.VersionDbInitializer;
 import cz.incad.kramerius.database.VersionService;
 import cz.incad.kramerius.database.provider.CDKCacheConnectionProvider;
@@ -121,9 +120,6 @@ public class StartupServlet extends GuiceServlet {
 
             // ui_config mode table
             UIConfigDbInitializer.initDatabase(k7dbConnection);
-
-            // mostdesirable table
-            MostDesirableDbInitializer.initDatabase(k7dbConnection, versionService);
 
             // all security tables
             SecurityDbInitializer.initDatabase(k7dbConnection, versionService);
