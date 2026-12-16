@@ -50,7 +50,7 @@ import cz.incad.kramerius.utils.conf.KConfiguration;
  */
 public class CDKIIIFResource extends AbstractTileResource {
 
-	public static final Logger LOGGER = Logger.getLogger(CDKIIIFResource.class.getName());
+    public static final Logger LOGGER = Logger.getLogger(CDKIIIFResource.class.getName());
 
     @Inject
     @Named("new-index")
@@ -65,7 +65,7 @@ public class CDKIIIFResource extends AbstractTileResource {
 
     @Inject
     Provider<HttpServletRequest> requestProvider;
-    
+
     @Inject
     Provider<HttpServletResponse> responseProvider;
 
@@ -79,16 +79,18 @@ public class CDKIIIFResource extends AbstractTileResource {
     @Inject
     protected transient HttpAsyncClient client;
 
-    
+
     public Response iiifManifest(String pid) {
         try {
-            
+
             //unescape PID
             pid = URLDecoder.decode(pid, "UTF-8");
 
             if (permitted(pid)) {
                 try {
-                    reportAccess(aggregatedAccessLogs, pid, ImageAccessKind.IIIF_INFO);
+                    if (!"1".equals(requestProvider.get().getHeader("X-CDK-Probe"))) {
+                        reportAccess(aggregatedAccessLogs, pid, ImageAccessKind.IIIF_INFO);
+                    }
                     String u = IIIFUtils.iiifImageEndpoint(pid, akubraRepository);
                     if (u != null) {
                         if (!u.endsWith("/")) { u = u+"/"; }
@@ -99,7 +101,7 @@ public class CDKIIIFResource extends AbstractTileResource {
                         HttpServletRequest req = this.requestProvider.get();
                         String urlRequest = req.getRequestURL().toString();
                         object.put("@id", urlRequest.substring(0, urlRequest.lastIndexOf('/')));
-                        
+
                         return Response.ok().entity(object.toString()).build();
 
                     } else {
@@ -180,7 +182,7 @@ public class CDKIIIFResource extends AbstractTileResource {
             if (!u.endsWith("/")) { url.append("/"); }
             String file = qf+"."+format;
             url.append(String.format("%s/%s/%s/%s", region, size, rotation, file));
- 
+
             String mime = defaultMime;
             String[] splited = qf.split("\\.");
             if (splited.length > 1) {
@@ -191,8 +193,8 @@ public class CDKIIIFResource extends AbstractTileResource {
 
             IIPImagesSupport.blockingCopyFromImageServer(this.getClient(), url.toString(),new ByteArrayOutputStream(), builder, mime);
             return builder.build();
-       } else {
-           throw new BadRequestException("PID doesn't have iip server connection");
-       }
-	}
+        } else {
+            throw new BadRequestException("PID doesn't have iip server connection");
+        }
+    }
 }
