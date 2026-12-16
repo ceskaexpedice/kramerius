@@ -54,7 +54,6 @@ import com.google.inject.Provider;
 
 import cz.incad.Kramerius.AbstractImageServlet;
 import cz.incad.Kramerius.imaging.utils.ZoomChangeFromReplicated;
-import cz.incad.kramerius.MostDesirable;
 import cz.incad.kramerius.ObjectPidsPath;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.imaging.DeepZoomCacheService;
@@ -97,10 +96,6 @@ public class ZoomifyServlet extends AbstractImageServlet {
     @Inject
     @Named("new-index")
     SolrAccess solrAccess;
-    
-    @Inject
-    MostDesirable mostDesirable;
-
     
     @Override
     public ScalingMethod getScalingMethod() {
@@ -168,7 +163,6 @@ public class ZoomifyServlet extends AbstractImageServlet {
 
         setDateHaders(pid,FedoraUtils.IMG_FULL_STREAM, resp);
         setResponseCode(pid,FedoraUtils.IMG_FULL_STREAM, req, resp);
-        mostDesirable.saveAccess(pid, new java.util.Date());
 
         String relsExtUrl = akubraRepository.re().getTilesUrl(pid);
         if (relsExtUrl != null) {
