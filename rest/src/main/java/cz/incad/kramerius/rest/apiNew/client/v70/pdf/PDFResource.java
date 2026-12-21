@@ -516,7 +516,6 @@ public class PDFResource extends AbstractPDFResource {
 
     private void reportAccess(String pid) {
         try {
-            this.mostDesirable.saveAccess(pid, new Date());
             this.statisticsAccessLog.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM, ReportedAction.PDF.name(),
                     AccessLogFields.kind(ImageAccessKind.PDF_PAGE));
         } catch (Exception e) {

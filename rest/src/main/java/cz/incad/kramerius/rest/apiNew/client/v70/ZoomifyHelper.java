@@ -1,8 +1,6 @@
 package cz.incad.kramerius.rest.apiNew.client.v70;
 
 import com.google.inject.Inject;
-import com.google.inject.name.Named;
-import cz.incad.kramerius.MostDesirable;
 import cz.incad.kramerius.imaging.DeepZoomCacheService;
 import cz.incad.kramerius.imaging.DeepZoomTileSupport;
 import cz.incad.kramerius.rest.apiNew.exceptions.NotFoundException;
@@ -61,13 +59,6 @@ public class ZoomifyHelper {
 
     @Inject
     AggregatedAccessLogs accessLog;
-    //@Named("database") //TODO: je tohle spravne? jeste existuje AggregatedAccessLogs a DNNTStatisticsAccessLogImpl
-
-    @Inject
-    MostDesirable mostDesirable;
-
-    //@javax.inject.Inject
-    //protected transient HttpAsyncClient client;
 
     @Inject
     SecuredAkubraRepository akubraRepository;
@@ -75,7 +66,6 @@ public class ZoomifyHelper {
     public Response buildImagePropertiesResponse(String pid, HttpServletRequest req) throws IOException, XPathExpressionException {
         try {
             this.accessLog.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM, ReportedAction.READ.name());
-            this.mostDesirable.saveAccess(pid, new java.util.Date());
         } catch (Exception e) {
             LOGGER.severe("cannot write statistic records");
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
@@ -100,26 +90,6 @@ public class ZoomifyHelper {
         }
     }
 
-    public Response buildTileResponse(String pid, HttpServletRequest req, int tileGroup, int level, int x, int y) throws IOException, XPathExpressionException {
-        Date imgFullLastModified = lastModified(pid, FedoraUtils.IMG_FULL_STREAM);
-        //not modified
-        if (imageNotModified(req, imgFullLastModified)) {
-            return Response.notModified().build();
-        }
-        String tilesUrl = akubraRepository.re().getTilesUrl(pid);
-        //no tiles-url
-        if (tilesUrl == null || tilesUrl.isEmpty()) {
-            throw new NotFoundException("no tiles-url available for object %s", pid);
-        }
-        Response.ResponseBuilder resp = Response.ok();
-        setDateHeaders(resp, imgFullLastModified);
-
-        if (tilesUrl.equals(CACHE_RELS_EXT_LITERAL)) { //kramerius4://deepZoomCache
-            return renderEmbededTile(pid, level, x, y, resp);
-        } else { //http://imageserver.mzk.cz/NDK/2017/08/540eec00-7200-11e7-aab4-005056827e52/uc_540eec00-7200-11e7-aab4-005056827e52_0002
-            return renderTile(pid, tileGroup, level, x, y, resp, tilesUrl);
-        }
-    }
 
     private Response renderEmbededTile(String pid, int requestedLevel, int scol, int srow, Response.ResponseBuilder resp) throws IOException {
         try {
