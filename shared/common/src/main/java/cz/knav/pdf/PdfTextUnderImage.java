@@ -1,6 +1,7 @@
 package cz.knav.pdf;
 
 import com.lowagie.text.Document;
+import com.lowagie.text.Font;
 import com.lowagie.text.FontFactory;
 import com.lowagie.text.pdf.PdfWriter;
 import cz.incad.kramerius.pdf.impl.AbstractPDFRenderSupport.ScaledImageOptions;
@@ -18,6 +19,8 @@ import java.util.logging.Logger;
 public class PdfTextUnderImage {
     public static final Logger LOGGER = Logger.getLogger(PdfTextUnderImage.class.getName());
     public static final HashMap<String, String> REMAP_FAMILIES = new HashMap<String, String>();
+    private static final Object FONT_LOCK = new Object();
+    private static boolean fontDirectoriesRegistered = false;
 
     static {
         REMAP_FAMILIES.put("arial", "arial ce");
@@ -36,13 +39,32 @@ public class PdfTextUnderImage {
     }
 
     public static void registerFontDirectories(List<String> fontDirectories) {
-        FontFactory.registerDirectories();
-        if (fontDirectories != null) {
-            for (Iterator<String> iterator = fontDirectories.iterator(); iterator.hasNext();) {
-                String directory = iterator.next();
-                int registered = FontFactory.registerDirectory(directory);
-                LOGGER.log(Level.INFO, "registered fonts " + registered);
+        synchronized (FONT_LOCK) {
+            if (fontDirectoriesRegistered) {
+                return;
             }
+            FontFactory.registerDirectories();
+            if (fontDirectories != null) {
+                for (Iterator<String> iterator = fontDirectories.iterator(); iterator.hasNext();) {
+                    String directory = iterator.next();
+                    int registered = FontFactory.registerDirectory(directory);
+                    LOGGER.log(Level.INFO, "registered fonts " + registered);
+                }
+            }
+            fontDirectoriesRegistered = true;
+        }
+    }
+
+    public static boolean isFontRegistered(String family) {
+        synchronized (FONT_LOCK) {
+            return FontFactory.isRegistered(family);
+        }
+    }
+
+    public static Font getFont(String family, String encoding, boolean embedded,
+                               float size, int style, Color color) {
+        synchronized (FONT_LOCK) {
+            return FontFactory.getFont(family, encoding, embedded, size, style, color);
         }
     }
 
