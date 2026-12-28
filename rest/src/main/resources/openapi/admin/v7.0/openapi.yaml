@@ -1505,7 +1505,7 @@ paths:
       parameters:
         - name: generatedownloads
           in: query
-          description: Zda má rovněž generovat jednorázové download linky
+          description: Zda má rovněž vrátit download linky
           required: false
           schema:
             type: boolean
@@ -1558,7 +1558,7 @@ paths:
             type: string
         - name: generatedownloads
           in: query
-          description: Zda má rovněž generovat download link
+          description: Zda má rovněž vrátit download link
           required: false
           schema:
             type: boolean
@@ -1633,7 +1633,7 @@ paths:
             type: string
         - name: generatedownloads
           in: query
-          description: Zda má rovněž generovat download link
+          description: Zda má rovněž vrátit download link
           required: false
           schema:
             type: boolean
@@ -1828,14 +1828,14 @@ paths:
       
       summary: Přístup pro download linky
       description: |
-        Přístup pro downlink
+        Obslouží download link vytvořený file endpointem. Token obsahuje zakódovaný identifikátor povoleného úložiště a relativní cestu; endpoint ověřuje oprávnění a zamezuje přístupu mimo příslušný adresář.
 
       operationId: getDownload
 
       parameters:
         - name: path
           in: path
-          description: Cesta k souboru pro který byl vygenerovaný download link
+          description: Zakódovaný download token vrácený file endpointem
           required: true
           schema:
             type: string

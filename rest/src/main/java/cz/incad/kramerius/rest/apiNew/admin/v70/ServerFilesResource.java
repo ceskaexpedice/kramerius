@@ -1,7 +1,7 @@
 package cz.incad.kramerius.rest.apiNew.admin.v70;
 
 import cz.incad.kramerius.ObjectPidsPath;
-import cz.incad.kramerius.rest.apiNew.admin.v70.files.GenerateDownloadLinks;
+import cz.incad.kramerius.rest.apiNew.admin.v70.files.DownloadLinkService;
 import cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException;
 import cz.incad.kramerius.rest.apiNew.exceptions.ForbiddenException;
 import cz.incad.kramerius.rest.apiNew.exceptions.InternalErrorException;
@@ -52,7 +52,7 @@ public class ServerFilesResource extends AdminApiResource {
     Provider<User> userProvider;
     
     @javax.inject.Inject
-    GenerateDownloadLinks genDownloadLinks;
+    DownloadLinkService downloadLinkService;
 
     @GET
     @Path("/output-data-dir-for_collectionsbackup{path: (.+)?}")
@@ -81,7 +81,7 @@ public class ServerFilesResource extends AdminApiResource {
                     fileInfo(f, fileJson);
                     
                     if (downloadLinks) {
-                        fileJson.put("downloadlink", genDownloadLinks.generateTmpLink(f));
+                        fileJson.put("downloadlink", downloadLinkService.generateDownloadLink(f, DownloadLinkService.COLLECTIONS_BACKUP_ROOT));
                     }
                     
                     return Response.ok(fileJson).build();
@@ -122,7 +122,7 @@ public class ServerFilesResource extends AdminApiResource {
                 fileJson.put("isDir", false);
                 fileInfo(archive, fileJson);
                 if (Boolean.TRUE.equals(downloadLinks)) {
-                    fileJson.put("downloadlink", genDownloadLinks.generateTmpLink(archive));
+                    fileJson.put("downloadlink", downloadLinkService.generateDownloadLink(archive, DownloadLinkService.FOXML_PUBLISHED_ROOT));
                 }
                 files.put(fileJson);
             }
@@ -165,7 +165,7 @@ public class ServerFilesResource extends AdminApiResource {
                     fileInfo(f, fileJson);
                     
                     if (downloadLinks) {
-                        fileJson.put("downloadlink", genDownloadLinks.generateTmpLink(f));
+                        fileJson.put("downloadlink", downloadLinkService.generateDownloadLink(f, DownloadLinkService.NKP_LOGS_ROOT));
                     }
                     
                     return Response.ok(fileJson).build();
@@ -242,8 +242,16 @@ public class ServerFilesResource extends AdminApiResource {
             if (tmppath.startsWith("/")) {
                 tmppath = tmppath.substring(1);
             }
-            File generatedTmpFile = this.genDownloadLinks.getGeneratedTmpFile(tmppath);
-            if (generatedTmpFile != null) {
+            DownloadLinkService.DownloadTarget downloadTarget = this.downloadLinkService.resolveDownloadLink(tmppath);
+            if (downloadTarget != null) {
+                User user = this.userProvider.get();
+                boolean permitted = DownloadLinkService.FOXML_PUBLISHED_ROOT.equals(downloadTarget.getRootId())
+                        ? permitImportFolders(user)
+                        : permitNKPLogsFolders(user);
+                if (!permitted) {
+                    throw new ForbiddenException("user '%s' is not allowed to download this file", user == null ? "not_logged" : user.getLoginname());
+                }
+                File generatedTmpFile = downloadTarget.getFile();
                 InputStream is = new FileInputStream(generatedTmpFile);
                 StreamingOutput stream = output -> {
                     IOUtils.copy(is, output);
