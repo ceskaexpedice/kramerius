@@ -238,4 +238,57 @@ public class ImportInventoryFactoryTest {
             throw new RuntimeException(e);
         }
     }
+
+
+//    @Test
+//    public void testIssueExportImport() {
+//        try (TestDirectoryHandler handler = new TestDirectoryHandler( "data_3.zip", this.getClass())) {
+//            Path testDir = handler.getTempDirectory();
+//
+//            Unmarshaller unmarshaller;
+//            try {
+//                JAXBContext jaxbContext = JAXBContext.newInstance(DigitalObject.class);
+//                unmarshaller = jaxbContext.createUnmarshaller();
+//                JAXBContext jaxbdatastreamContext = JAXBContext.newInstance(DatastreamType.class);
+//            } catch (Exception e) {
+//                throw new RuntimeException(e);
+//            }
+//
+//            ImportInventoryFactory factory = EasyMock.createMockBuilder(ImportInventoryFactory.class)
+//                    .withConstructor(Unmarshaller.class, Object.class, ProcessingIndex.class)
+//                    .withArgs(unmarshaller, new Object(), null)
+//                    .addMockedMethod("existsInProcessingIndex")
+//                    .createMock();
+//
+//
+////            final Set<String> pidsToReturnTrue = new HashSet<>(Arrays.asList(
+////                    "uuid:045b1250-7e47-11e0-add1-000d606f5dc6",
+////                    "uuid:f7e50720-80b6-11e0-9ec7-000d606f5dc6"
+////            ));
+//
+//            EasyMock.expect(factory.existsInProcessingIndex(EasyMock.anyString()))
+//                    .andAnswer(new IAnswer<Boolean>() {
+//                        @Override
+//                        public Boolean answer() throws Throwable {
+//                            String pid = (String) EasyMock.getCurrentArguments()[0];
+//                            return false;
+//                        }
+//                    })
+//                    .anyTimes();
+//            EasyMock.replay(factory);
+//
+//            ImportInventory indexMap = factory.createIndexMap(testDir.toFile(), ImportInventoryItem.TypeOfInstance.FULL);
+//            for (ImportInventoryItem item : indexMap.getIndexationPlanItems()) {
+//                Assert.assertTrue(item.getSourceFile() != null);
+//                Assert.assertTrue(item.getDigitalObject() != null);
+//            }
+//
+//
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        } catch (URISyntaxException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
+
 }

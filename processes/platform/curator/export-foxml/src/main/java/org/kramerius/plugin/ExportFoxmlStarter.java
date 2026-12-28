@@ -16,6 +16,8 @@ import org.ceskaexpedice.akubra.RepositoryNamespaces;
 import org.ceskaexpedice.processplatform.api.annotations.IsRequired;
 import org.ceskaexpedice.processplatform.api.annotations.ParameterName;
 import org.ceskaexpedice.processplatform.api.annotations.ProcessMethod;
+import org.ceskaexpedice.processplatform.api.context.PluginContext;
+import org.ceskaexpedice.processplatform.api.context.PluginContextHolder;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -41,9 +43,17 @@ public class ExportFoxmlStarter {
     public static void exportMain(@ParameterName("pid") @IsRequired String pid,
                                   @ParameterName("fullParents") Boolean fullParents,
                                   @ParameterName("publishDownload") Boolean publishDownload) throws Exception {
+        PluginContext pluginContext = PluginContextHolder.getContext();
+        if (pluginContext != null) {
+            pluginContext.updateProcessName("Export FOXML pro PID " + pid
+                    + (Boolean.TRUE.equals(publishDownload) ? " (včetně ZIPu)" : ""));
+        }
         Injector injector = Guice.createInjector(new SolrModule(), new RepoModule(),  new NullStatisticsModule());
         AkubraRepository repository = injector.getInstance(AkubraRepository.class);
         try {
+            if (!repository.exists(pid)) {
+                throw new IllegalArgumentException("Objekt s PID " + pid + " nebyl nalezen; export FOXML nelze provést.");
+            }
             String root = pid;
             while (true) {
                 OwnedAndFosteredParents parents = repository.pi().getOwnedAndFosteredParents(root);
@@ -141,7 +151,9 @@ public class ExportFoxmlStarter {
             if (n instanceof Element && RepositoryNamespaces.KRAMERIUS_URI.equals(n.getNamespaceURI()) && treePredicates.contains(n.getLocalName())) {
                 Element relation = (Element)n;
                 String target = relation.getAttributeNS("http://www.w3.org/1999/02/22-rdf-syntax-ns#", "resource");
-                if (!target.isEmpty() && !target.endsWith("/" + childPid) && !target.equals("info:fedora/" + childPid)) node.removeChild(n);
+                if (target.isEmpty() || (!target.endsWith("/" + childPid) && !target.equals("info:fedora/" + childPid))) {
+                    node.removeChild(n);
+                }
             } else prune(n, childPid, treePredicates);
             n = next;
         }
