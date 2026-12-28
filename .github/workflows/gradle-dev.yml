@@ -17,38 +17,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check that this is a dev version
+        id: version
+        shell: bash
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties | head -n 1)
+          if [[ "$version" == *dev* ]]; then
+            echo "is_dev=true" >> "$GITHUB_OUTPUT"
+            echo "Building dev version: $version"
+          else
+            echo "is_dev=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping build because version '$version' does not contain 'dev'."
+          fi
+
       - name: Set up JDK 21
+        if: steps.version.outputs.is_dev == 'true'
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: temurin
 
       - name: Set up Gradle
+        if: steps.version.outputs.is_dev == 'true'
         uses: gradle/actions/setup-gradle@v4
 
       - name: Log in to Docker Hub
+        if: steps.version.outputs.is_dev == 'true'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build distribution
+        if: steps.version.outputs.is_dev == 'true'
         run: ./gradlew clean build distZip
         env:
           USERNAME: ${{ secrets.USER }}
           TOKEN: ${{ secrets.PAS }}
-
       - name: Publish dev images to Docker Hub
+        if: steps.version.outputs.is_dev == 'true'
         run: |
-          ./gradlew :search:jib --image=ceskaexpedice/kramerius:dev
-          ./gradlew :processes:platform:cdk:worker:jib --image=ceskaexpedice/cdk-worker:dev
-          ./gradlew :processes:platform:curator:worker:jib --image=ceskaexpedice/curator-worker:dev
-          ./gradlew :processes:platform:public:worker:jib --image=ceskaexpedice/public-worker:dev
+          ./gradlew :search:jib
+          ./gradlew :processes:platform:cdk:worker:jib
+          ./gradlew :processes:platform:curator:worker:jib
+          ./gradlew :processes:platform:public:worker:jib
         env:
           USERNAME: ${{ secrets.USER }}
           TOKEN: ${{ secrets.PAS }}
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: search.zip
-          path: search/build/libs
