@@ -76,7 +76,11 @@ public class ExportFoxmlStarter {
             String dirSetting = KConfiguration.getInstance().getProperty("export.directory");
             if (dirSetting == null || dirSetting.isBlank()) throw new IOException("Missing configuration: export.directory");
             Path directory = Path.of(dirSetting, safe(root));
+            boolean outputDirectoryAlreadyExists = Files.exists(directory);
             Files.createDirectories(directory);
+            if (outputDirectoryAlreadyExists) {
+                LOG.warning("Output directory already existed; existing unrelated files are kept: " + directory.toAbsolutePath());
+            }
             for (String objectPid : exportPids) {
                 Document foxml = repository.export(objectPid).asDom(true);
                 if (!Boolean.TRUE.equals(fullParents) && pathParents.containsKey(objectPid)) {
@@ -94,7 +98,10 @@ public class ExportFoxmlStarter {
                 String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
                 Path archive = publishedDirectory.resolve("foxml-" + safe(root) + "-" + timestamp + "-" + UUID.randomUUID() + ".zip");
                 createZip(directory, archive, exportPids);
-                LOG.info("Published FOXML export to " + archive);
+                LOG.info("FOXML export directory: " + directory.toAbsolutePath());
+                LOG.info("Published FOXML ZIP: " + archive.toAbsolutePath());
+            } else {
+                LOG.info("FOXML export directory: " + directory.toAbsolutePath());
             }
         } finally {
             repository.shutdown();

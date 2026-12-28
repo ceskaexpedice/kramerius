@@ -208,7 +208,7 @@ public class ApiServletModule extends JerseyServletModule {
         bind(cz.incad.kramerius.rest.apiNew.exts.v70.ExtsTokensResource.class);
         
         // Generated download links
-        bind(cz.incad.kramerius.rest.apiNew.admin.v70.files.GenerateDownloadLinks.class).asEagerSingleton();
+        bind(cz.incad.kramerius.rest.apiNew.admin.v70.files.DownloadLinkService.class).asEagerSingleton();
         
         // Kramerius folders
         bind(EndpointFolders.class);
