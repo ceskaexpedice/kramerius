@@ -14,6 +14,7 @@ import org.apache.pdfbox.rendering.PDFRenderer;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.pdfbox.text.TextPosition;
 import org.junit.Assert;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.w3c.dom.Document;
 
@@ -36,6 +37,7 @@ import java.util.Locale;
  * Local diagnostic test for comparing ALTO word boxes with an existing PDF.
  * Run this test in the debugger and inspect the generated overlay PDF/PNG and CSV.
  */
+@Ignore
 public class AltoPdfPositionDebugTest {
     private static final Path INPUT_DIR = Path.of("test", "resources");
     private static final String ALTO_FILE = "response_1796296513268.xml";

@@ -1843,6 +1843,21 @@ paths:
       responses:
         '200':
            description: Úspěšné získání souboru
+           headers:
+             Content-Disposition:
+               description: Název souboru pro stažení
+               schema:
+                 type: string
+               example: attachment; filename="foxml-example.zip"; filename*=UTF-8''foxml-example.zip
+           content:
+             application/zip:
+               schema:
+                 type: string
+                 format: binary
+             application/octet-stream:
+               schema:
+                 type: string
+                 format: binary
         '403':
           description: Uživatel nemá oprávnění k požadované akci
   

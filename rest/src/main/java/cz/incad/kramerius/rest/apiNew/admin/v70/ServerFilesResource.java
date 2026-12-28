@@ -27,6 +27,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Arrays;
@@ -247,13 +249,37 @@ public class ServerFilesResource extends AdminApiResource {
                     IOUtils.copy(is, output);
                     IOUtils.closeQuietly(is);
                 };
-                return Response.ok().entity(stream).type("application/octet-stream").build();
+                return Response.ok()
+                        .entity(stream)
+                        .type(downloadContentType(generatedTmpFile))
+                        .header("Content-Disposition", downloadContentDisposition(generatedTmpFile.getName()))
+                        .build();
                 
             } else return Response.status(Response.Status.NOT_FOUND).build();
         } catch (FileNotFoundException e) {
             LOGGER.log(Level.SEVERE,e.getMessage(),e);
             return Response.status(Response.Status.NOT_FOUND).build();
         }
+    }
+
+    private String downloadContentType(File file) {
+        if (file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
+            return "application/zip";
+        }
+        try {
+            String probedType = Files.probeContentType(file.toPath());
+            return probedType == null ? "application/octet-stream" : probedType;
+        } catch (IOException e) {
+            return "application/octet-stream";
+        }
+    }
+
+    private String downloadContentDisposition(String fileName) {
+        String fallbackName = fileName.replaceAll("[^A-Za-z0-9._-]", "_");
+        String encodedName = URLEncoder.encode(fileName, StandardCharsets.UTF_8)
+                .replace("+", "%20")
+                .replace("%7E", "~");
+        return "attachment; filename=\"" + fallbackName + "\"; filename*=UTF-8''" + encodedName;
     }
     
     
