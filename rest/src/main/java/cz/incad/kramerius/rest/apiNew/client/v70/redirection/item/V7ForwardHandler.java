@@ -268,7 +268,7 @@ public class V7ForwardHandler extends V7RedirectHandler {
         String baseurl = this.forwardUrl();
         String url = baseurl + (baseurl.endsWith("/") ? "" : "/") + "api/cdk/v7.0/forward/userspace/" + token + "/" + docType;
         if (owner != null) url += "?owner=" + java.net.URLEncoder.encode(owner, java.nio.charset.StandardCharsets.UTF_8);
-        return buildForwardApacheResponseGET(url, apiKey(), null, this.pid, true, true, null, null);
+        return buildForwardApacheStreamingResponseGET(url, apiKey(), null, true);
     }
 
     @Override

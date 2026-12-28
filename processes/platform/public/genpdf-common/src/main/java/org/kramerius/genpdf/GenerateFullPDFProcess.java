@@ -49,8 +49,38 @@ public class GenerateFullPDFProcess {
             @ParameterName("notificationCallbackUrl") String notificationCallbackUrl,
             @ParameterName("notificationSource") String notificationSource
     ) {
+        execute(pid, user, roles, providedByLicenses, locale, email, notificationMode, notificationCallbackUrl, notificationSource, false);
+    }
 
-        LOGGER.info("Generating PDF");
+    @ProcessMethod
+    public static void generateAltoTextOnly(
+            @ParameterName("pid") @IsRequired String pid,
+            @ParameterName("user") @IsRequired String user,
+            @ParameterName("roles") @IsRequired String roles,
+            @ParameterName("providedByLicense") String providedByLicenses,
+            @ParameterName("locale") String locale,
+            @ParameterName("email") String email,
+            @ParameterName("notificationMode") String notificationMode,
+            @ParameterName("notificationCallbackUrl") String notificationCallbackUrl,
+            @ParameterName("notificationSource") String notificationSource
+    ) {
+        execute(pid, user, roles, providedByLicenses, locale, email, notificationMode, notificationCallbackUrl, notificationSource, true);
+    }
+
+    private static void execute(
+            @ParameterName("pid") @IsRequired String pid,
+            @ParameterName("user") @IsRequired String user,
+            @ParameterName("roles") @IsRequired String roles,
+            @ParameterName("providedByLicense") String providedByLicenses,
+            @ParameterName("locale") String locale,
+            @ParameterName("email") String email,
+            @ParameterName("notificationMode") String notificationMode,
+            @ParameterName("notificationCallbackUrl") String notificationCallbackUrl,
+            @ParameterName("notificationSource") String notificationSource,
+            boolean textOnly
+    ) {
+
+        LOGGER.info(textOnly ? "Generating PDF from ALTO text only" : "Generating PDF");
         LOGGER.info("pid: " + pid);
         LOGGER.info("user: " + user);
         LOGGER.info("roles: " + roles);
@@ -85,9 +115,15 @@ public class GenerateFullPDFProcess {
 
             //String pid, String user, String providedByLicense
             PluginContext pluginContext = PluginContextHolder.getContext();
-            pluginContext.updateProcessName(String.format("Generování pdf pro  %s, pid %s, pod licencí %s, jazyková mutace %s", user, pid, providedByLicenses, locale));
+            if (textOnly) {
+                pluginContext.updateProcessName("Generování PDF pouze z pozicovaného ALTO textu, PID " + pid);
+            } else {
+                pluginContext.updateProcessName(String.format("Generování pdf pro  %s, pid %s, pod licencí %s, jazyková mutace %s", user, pid, providedByLicenses, locale));
+            }
 
-            String token = serv.generate(pid, user, providedByLicenses);
+            String token = textOnly
+                    ? serv.generateAltoTextOnly(pid, user)
+                    : serv.generate(pid, user, providedByLicenses);
 
 
             String api = KConfiguration.getInstance().getConfiguration().getString("api.client.point");

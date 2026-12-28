@@ -735,8 +735,13 @@ paths:
         - Uživatelské požadavky
       summary: Naplánování nového požadavku pro PID
       description: >
-        Endpoint slouží ke spuštění specifických operací (např. 'generate_pdf') nad daným objektem. 
-        Vytvoří proces v Process Manageru a připraví výstupní adresář v dočasném úložišti.
+        Spustí proces podle ID profilu v Process Manageru nad daným objektem.
+        Exportní profily implementované pro uživatelský download jsou 'generate_pdf',
+        'special_needs_ebook' a 'special_needs_text'. Další profily lze povolit
+        konfigurací 'api.client.requests'; pokud není nastavena, endpoint seznam profilů neomezuje.
+        Profil musí existovat v Process Manageru. Profil 'generate_alto_text_pdf' je v repozitáři
+        registrován, ale není mapován na typ souboru v uživatelském prostoru.
+        Výstupní soubor je dostupný v uživatelském prostoru pouze pro profily s podporovaným typem exportu.
       operationId: postRequest
       parameters:
         - in: path
@@ -749,11 +754,17 @@ paths:
         - in: path
           name: reqid
           required: true
-          description: Typ požadavku (aktuálně podporováno "generate_pdf", "special_needs_ebook")
+          description: ID profilu Process Manageru. Viz známé uživatelské exporty v popisu operace; další profily mohou být povoleny konfigurací.
           schema:
             type: string
-            enum: [generate_pdf, special_needs_ebook]
             example: "generate_pdf"
+          examples:
+            pdf:
+              value: generate_pdf
+            ebook:
+              value: special_needs_ebook
+            text:
+              value: special_needs_text
         - in: query
           name: lang
           example: "cs"
@@ -786,9 +797,9 @@ paths:
                   processId:
                     type: string
                     description: ID vytvořeného procesu v Process Manageru
-                  output:
+                  token:
                     type: string
-                    description: Cesta k vygenerovanému adresáři v systému
+                    description: Token pro kontrolu stavu a stažení výstupu v uživatelském prostoru
               example:
                 processId: "12345"
         '400':
@@ -817,7 +828,7 @@ paths:
         - in: path
           name: reqid
           required: true
-          description: Request type, for example "generate_pdf"
+          description: Process Manager profile ID. Common user export profiles are generate_pdf, special_needs_ebook and special_needs_text; other IDs depend on installed profiles and api.client.requests (if configured).
           schema:
             type: string
             example: "generate_pdf"
@@ -840,10 +851,10 @@ paths:
                     type: string
                   supported:
                     type: boolean
-                    description: True if the request type is supported by configuration.
+                    description: True if allowed by the request configuration. generate_pdf is always supported; when api.client.requests is unset or empty, this check does not restrict profile IDs.
                   available:
                     type: boolean
-                    description: True if the request can currently be started.
+                    description: Configuration-level availability only; it does not verify the Process Manager profile or the user's license.
                   reason:
                     type: string
                     description: Reason code when supported or available is false.
@@ -884,7 +895,22 @@ paths:
           description: Identifikátor PID 
       responses:
         '200':
-          description: Plný obraz je dostunpný
+          description: Plný obraz je dostupný. U PDF odpověď obsahuje hlavičku X-PDF-Linearized s hodnotou true, false nebo unknown.
+          headers:
+            Accept-Ranges:
+              description: U PDF s podporou náhodného čtení má hodnotu bytes.
+              schema:
+                type: string
+            Content-Length:
+              description: Délka datastreamu v bajtech, pokud ji Akubra poskytuje přes range API.
+              schema:
+                type: integer
+                format: int64
+            X-PDF-Linearized:
+              description: Zda začátek PDF obsahuje linearizační slovník; unknown znamená, že stav nešel zjistit pouze z hlavičky přes range API.
+              schema:
+                type: string
+                enum: ["true", "false", "unknown"]
         '400':
           description: Chybný formát nebo hodnota PID identifikátoru
         '403':
@@ -904,9 +930,52 @@ paths:
             type: string
           required: true
           description: Identifikátor PID 
+        - in: header
+          name: Range
+          schema:
+            type: string
+          required: false
+          description: Jediný bajtový rozsah pro PDF, například bytes=0-65535. Použije se, pokud Akubra umí daný datastream číst po částech.
       responses:
         '200':
-          description: Úspěšné získání  plného skenu
+          description: Úspěšné získání plného skenu. U PDF odpověď obsahuje X-PDF-Linearized true, false nebo unknown; při nepodporovaném range čtení se stav zjistí z prefixu streamu.
+          headers:
+            Accept-Ranges:
+              description: U PDF s podporou náhodného čtení má hodnotu bytes.
+              schema:
+                type: string
+            Content-Length:
+              description: Délka PDF datastreamu v bajtech, pokud ji Akubra poskytuje přes range API.
+              schema:
+                type: integer
+                format: int64
+            X-PDF-Linearized:
+              description: Zda začátek PDF obsahuje linearizační slovník.
+              schema:
+                type: string
+                enum: ["true", "false", "unknown"]
+        '206':
+          description: Částečný obsah PDF vrácený na základě hlavičky Range.
+          headers:
+            Accept-Ranges:
+              schema:
+                type: string
+                example: bytes
+            Content-Range:
+              schema:
+                type: string
+                example: bytes 0-65535/11384
+            X-PDF-Linearized:
+              schema:
+                type: string
+                enum: ["true", "false", "unknown"]
+        '416':
+          description: Požadovaný rozsah je mimo délku PDF.
+          headers:
+            Content-Range:
+              schema:
+                type: string
+                example: bytes */11384
         '400':
           description: Chybný formát nebo hodnota PID identifikátoru.
         '403':
@@ -1889,8 +1958,8 @@ paths:
                   "locale": "und",
                   "user": "111@some.org"
                 },
-                "profileId": "special_needs_pdf",
-                "description": "Main process for the profile special_needs_pdf",
+                "profileId": "generate_pdf",
+                "description": "Main process for the profile generate_pdf",
                 "pid": 35252,
                 "started": 1770253964637,
                 "finished": 1770253973502,

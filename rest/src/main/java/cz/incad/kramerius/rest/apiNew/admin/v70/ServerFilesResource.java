@@ -91,6 +91,48 @@ public class ServerFilesResource extends AdminApiResource {
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
         }
     }    
+
+    /** Published FOXML export archives. */
+    @GET
+    @Path("/output-data-dir-for_export-foxml")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response listPublishedFoxmlExports(@QueryParam("generatedownloads") Boolean downloadLinks) {
+        User user = this.userProvider.get();
+        if (!permitImportFolders(user)) {
+            throw new ForbiddenException("user '%s' is not allowed to list published FOXML exports (missing action '%s')",
+                    user == null ? "not_logged" : user.getLoginname(), SecuredActions.A_IMPORT.getFormalName());
+        }
+
+        String exportRoot = KConfiguration.getInstance().getProperty("export.directory");
+        if (exportRoot == null || exportRoot.trim().isEmpty()) {
+            throw new BadRequestException("no property found with name 'export.directory'");
+        }
+        File publishedDirectory = new File(exportRoot, "foxml-published");
+        File[] archives = publishedDirectory.listFiles(file -> file.isFile() && file.getName().endsWith(".zip"));
+        if (archives == null) archives = new File[0];
+        Arrays.sort(archives, Comparator.comparingLong(File::lastModified).reversed());
+
+        try {
+            JSONArray files = new JSONArray();
+            for (File archive : archives) {
+                JSONObject fileJson = new JSONObject();
+                fileJson.put("name", archive.getName());
+                fileJson.put("isDir", false);
+                fileInfo(archive, fileJson);
+                if (Boolean.TRUE.equals(downloadLinks)) {
+                    fileJson.put("downloadlink", genDownloadLinks.generateTmpLink(archive));
+                }
+                files.put(fileJson);
+            }
+            JSONObject result = new JSONObject();
+            result.put("rootDir", publishedDirectory.getAbsolutePath());
+            result.put("files", files);
+            return Response.ok(result).build();
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            throw new InternalErrorException(e.getMessage());
+        }
+    }
     
     /** Output from nkplogs */
     @GET

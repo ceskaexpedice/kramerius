@@ -223,6 +223,48 @@ public class SecuredAkubraRepositoryImpl implements SecuredAkubraRepository {
     }
 
     @Override
+    public DatastreamRange getDatastreamContentRange(String pid, String dsId, long offset, long length) {
+        try {
+            if (KnownDatastreams.IMG_PREVIEW.toString().equals(dsId)) {
+                return akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+            }
+            if (isDefaultSecuredStream(dsId)) {
+                ObjectPidsPath[] paths = this.solrAccess.getPidPaths(pid);
+                paths = ensurePidPathForUnindexedObjects(pid, paths);
+                for (ObjectPidsPath path : paths) {
+                    if (this.rightsResolver.isActionAllowed(
+                            SecuredActions.A_READ.getFormalName(), pid, dsId, path).flag()) {
+                        return akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+                    }
+                }
+                throw new SecurityException(new SecurityException.SecurityExceptionInfo(SecuredActions.A_READ, pid, dsId));
+            }
+
+            String[] securedStreamsExtension = KConfiguration.getInstance().getSecuredAditionalStreams();
+            if (Arrays.asList(securedStreamsExtension).contains(dsId)) {
+                ObjectPidsPath[] paths = this.solrAccess.getPidPaths(pid + "/" + dsId);
+                paths = ensurePidPathForUnindexedObjects(pid, paths);
+                for (ObjectPidsPath path : paths) {
+                    if (this.rightsResolver.isActionAllowed(
+                            SecuredActions.A_READ.getFormalName(), pid, dsId, path).flag()) {
+                        return akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+                    }
+                }
+                throw new SecurityException(new SecurityException.SecurityExceptionInfo(SecuredActions.A_READ, pid, dsId));
+            }
+            return akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+        } catch (IOException e) {
+            throw new RepositoryException(e);
+        }
+    }
+
+    @Override
+    public DatastreamRange getDatastreamContentRange(
+            String pid, KnownDatastreams dsId, long offset, long length) {
+        return getDatastreamContentRange(pid, dsId.toString(), offset, length);
+    }
+
+    @Override
     public void deleteDatastream(String pid, String dsId) {
         akubraRepository.deleteDatastream(pid, dsId);
     }

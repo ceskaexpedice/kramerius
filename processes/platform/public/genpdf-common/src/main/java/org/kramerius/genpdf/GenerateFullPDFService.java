@@ -12,6 +12,8 @@ public interface GenerateFullPDFService {
 
     public String generate(String pid, String user, String providedByLicense) throws DocumentException, IOException, OutOfRangeException;
 
+    public String generateAltoTextOnly(String pid, String user) throws DocumentException, IOException, OutOfRangeException;
+
 
     public void sendEmailNotification(String emailFrom, List<Object> recipients, String subject, String text) throws MessagingException;
 }

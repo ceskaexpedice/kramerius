@@ -1876,7 +1876,7 @@ public class ItemsResource extends AbstractItemsResource {
         }
         String apiBase = config.getString("api.client.point", "");
         while (apiBase.endsWith("/")) apiBase = apiBase.substring(0, apiBase.length() - 1);
-        String statusUrl = apiBase + "/userrequests/status/" + source + ":" + processId;
+        String statusUrl = apiBase + "/userrequests/status/" + UsersRequestsResource.statusToken(source, processId);
         String clientUrl = KConfiguration.getInstance().getConfiguration().getString("client", "");
         while (clientUrl.endsWith("/")) clientUrl = clientUrl.substring(0, clientUrl.length() - 1);
         String documentUrl = StringUtils.isAnyString(clientUrl) ? clientUrl + "/uuid/" + pid : "";

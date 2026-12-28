@@ -79,6 +79,7 @@ include 'processes:platform:curator:processing-index-object'
 include 'processes:platform:curator:processing-check'
 
 include 'processes:platform:curator:delete-tree'
+include 'processes:platform:curator:export-foxml'
 
 include 'processes:platform:curator:license-add'
 include 'processes:platform:curator:license-remove'
@@ -116,6 +117,8 @@ include 'processes:platform:cdk:worker'
 // public pdf main
 
 include 'processes:platform:public:genpdf'
+include 'processes:platform:public:genpdf-common'
+include 'processes:platform:public:genpdf-alto'
 include 'processes:platform:public:genebook'
 include 'processes:platform:public:gentext'
 include 'processes:platform:public:cleanup'

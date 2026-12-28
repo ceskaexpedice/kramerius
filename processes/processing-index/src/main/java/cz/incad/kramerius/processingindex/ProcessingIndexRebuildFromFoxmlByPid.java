@@ -67,7 +67,9 @@ public class ProcessingIndexRebuildFromFoxmlByPid {
             pluginContext.updateProcessName(String.format("Aktualizace Processing indexu z FOXML pro objekty %s", String.join(", ", pids)));
         }
 
-        boolean commitAfterRecord = KConfiguration.getInstance().getConfiguration().getBoolean("processing.index.afterRecordCommit",false);
+        boolean commitEnabled = KConfiguration.getInstance().getConfiguration().getBoolean("processing.index.commitEnabled", true);
+        boolean commitAfterRecord = commitEnabled
+                && KConfiguration.getInstance().getConfiguration().getBoolean("processing.index.afterRecordCommit", false);
         final ProcessingIndexRebuildFromFoxmlByPid pir = new ProcessingIndexRebuildFromFoxmlByPid();
         AtomicBoolean problems = new AtomicBoolean(false);
         for (String pid : pids) {
@@ -93,10 +95,12 @@ public class ProcessingIndexRebuildFromFoxmlByPid {
             }
         }
 
-        if (!commitAfterRecord) {
+        if (commitEnabled && !commitAfterRecord) {
             pir.akubraRepository.pi().doWithCommit(() -> {
                 LOGGER.info("After batch commit");
             });
+        } else if (!commitEnabled) {
+            LOGGER.info("Processing index commit disabled by configuration");
         }
 
         if (problems.get()) {

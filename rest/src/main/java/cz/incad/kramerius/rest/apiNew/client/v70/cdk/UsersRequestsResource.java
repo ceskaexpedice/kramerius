@@ -97,7 +97,7 @@ public class UsersRequestsResource extends ClientApiResource {
         String apiBase = KConfiguration.getInstance().getConfiguration().getString("api.client.point", "");
         while (apiBase.endsWith("/")) apiBase = apiBase.substring(0, apiBase.length() - 1);
         String statusUrl = StringUtils.isAnyString(processId) && StringUtils.isAnyString(apiBase)
-                ? apiBase + "/userrequests/status/" + source + DELIMITER + processId : "";
+                ? apiBase + "/userrequests/status/" + statusToken(source, processId) : "";
 
         LOGGER.fine("Payload "+payload.toString()+"\n\n");
 
@@ -113,8 +113,13 @@ public class UsersRequestsResource extends ClientApiResource {
                         .downloadCDKToken(downloadCDKToken)
                         .filename(payload.optString("filename", null))
                         .downloadToken(downloadToken)
-                        .downloadUrl(link)
+                        .downloadUrl(StringUtils.isAnyString(statusUrl) ? statusUrl : link)
                         .title(payload.optString("title", payload.optString("filename", null)))
+                        .author(payload.optString("author", null))
+                        .publisher(payload.optString("publisher", null))
+                        .publicationPlace(payload.optString("publicationPlace", null))
+                        .year(payload.optString("year", null))
+                        .clientUrl(payload.optString("clientUrl", null))
                         .source(source)
                         .processId(processId)
                         .statusUrl(statusUrl)
@@ -214,9 +219,13 @@ public class UsersRequestsResource extends ClientApiResource {
             if (payload != null) {
                 String pid = payload.optString("pid", null);
                 if (pid != null) {
-                    String client = KConfiguration.getInstance().getConfiguration()
-                            .getString("cdk.collections.sources." + source + ".client", "");
+                    org.apache.commons.configuration.Configuration configuration = KConfiguration.getInstance().getConfiguration();
+                    String client = configuration.getString("client", "");
                     String workUrl = UserRequestStatusPageHtml.workUrl(client, pid);
+                    if (workUrl == null) {
+                        String sourceClient = configuration.getString("cdk.collections.sources." + source + ".client", "");
+                        workUrl = UserRequestStatusPageHtml.workUrl(sourceClient, pid);
+                    }
                     if (workUrl != null) result.put("workUrl", workUrl);
                     try {
                         JSONObject metadata = GenerationMetadata.fromSolrResponse(solrAccess.getJSONSolrDataByPid(pid), pid);
@@ -265,6 +274,15 @@ public class UsersRequestsResource extends ClientApiResource {
     private static boolean isSuccessfulStatus(String status) {
         return "SUCCESS".equals(status) || "SUCCEEDED".equals(status)
                 || "FINISHED".equals(status) || "COMPLETED".equals(status) || "SUCCESSED".equals(status);
+    }
+
+    static String statusToken(String source, String processId) {
+        String prefix = source + DELIMITER;
+        String normalizedProcessId = processId;
+        while (normalizedProcessId != null && normalizedProcessId.startsWith(prefix)) {
+            normalizedProcessId = normalizedProcessId.substring(prefix.length());
+        }
+        return prefix + normalizedProcessId;
     }
 
     private static String documentType(String profileId) {

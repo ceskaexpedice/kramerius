@@ -1,0 +1,11 @@
+plugins {
+    id 'java-library'
+}
+
+description "Shared PDF generation implementation"
+
+dependencies {
+    implementation project(":shared:common")
+    implementation project(":document-hub:content")
+    implementation "org.ceskaexpedice:process-api:${processapiversion}"
+}

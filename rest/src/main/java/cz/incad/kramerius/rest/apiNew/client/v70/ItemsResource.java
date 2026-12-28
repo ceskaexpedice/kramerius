@@ -549,7 +549,20 @@ public class ItemsResource extends AbstractItemsResource {
             KnownDatastreams dsId = KnownDatastreams.IMG_FULL;
             checkObjectAndDatastreamExist(pid, dsId.toString());
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
-            return Response.ok().build();
+            Response.ResponseBuilder response = Response.ok();
+            String mimeType = akubraRepository.getDatastreamMetadata(pid, dsId).getMimetype();
+            if (ImageMimeType.PDF.getValue().equals(mimeType)) {
+                PdfByteRangeSupport.RangeReader rangeReader =
+                        (offset, length) -> akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+                response.header("X-PDF-Linearized", PdfByteRangeSupport.headerValue(
+                        PdfByteRangeSupport.isLinearized(rangeReader)));
+                Long totalSize = PdfByteRangeSupport.totalSize(
+                        rangeReader);
+                if (totalSize != null) {
+                    response.header("Accept-Ranges", "bytes").header("Content-Length", totalSize);
+                }
+            }
+            return response.build();
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -584,6 +597,23 @@ public class ItemsResource extends AbstractItemsResource {
                         AccessLogFields.image(ImageAccessKind.FULL, mimeType));
             }
 
+            Long pdfSize = null;
+            Boolean pdfLinearized = null;
+            if (ImageMimeType.PDF.getValue().equals(mimeType)) {
+                PdfByteRangeSupport.RangeReader rangeReader =
+                        (offset, length) -> akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+                pdfLinearized = PdfByteRangeSupport.isLinearized(rangeReader);
+                Response rangeResponse = PdfByteRangeSupport.response(
+                        requestProvider.get().getHeader("Range"),
+                        mimeType,
+                        rangeReader,
+                        pdfLinearized);
+                if (rangeResponse != null) {
+                    return rangeResponse;
+                }
+                pdfSize = PdfByteRangeSupport.totalSize(rangeReader);
+            }
+
             if (ImageMimeType.JPEG2000.getValue().equals(mimeType)) {
                 StreamingOutput stream = output -> {
                     ImageIO.setUseCache(true);
@@ -612,12 +642,32 @@ public class ItemsResource extends AbstractItemsResource {
                 };
                 return Response.ok(stream).type("image/jpeg").build();
             } else {
+                if (ImageMimeType.PDF.getValue().equals(mimeType) && pdfLinearized == null) {
+                    DatastreamContentWrapper datastream = akubraRepository.getDatastreamContent(pid, dsId);
+                    PdfLinearizationDetector.Inspection inspection =
+                            PdfLinearizationDetector.inspect(datastream.asInputStream());
+                    StreamingOutput stream = output -> {
+                        try (InputStream is = inspection.getContent()) {
+                            IOUtils.copy(is, output);
+                        }
+                    };
+                    Response.ResponseBuilder response = Response.ok(stream).type(mimeType)
+                            .header("X-PDF-Linearized", Boolean.toString(inspection.isLinearized()));
+                    return response.build();
+                }
                 StreamingOutput stream = output -> {
                     try (InputStream is = akubraRepository.getDatastreamContent(pid, dsId).asInputStream()) {
                         IOUtils.copy(is, output);
                     }
                 };
-                return Response.ok(stream).type(mimeType).build();
+                Response.ResponseBuilder response = Response.ok(stream).type(mimeType);
+                if (pdfSize != null) {
+                    response.header("Accept-Ranges", "bytes").header("Content-Length", pdfSize);
+                }
+                if (pdfLinearized != null) {
+                    response.header("X-PDF-Linearized", pdfLinearized.toString());
+                }
+                return response.build();
             }
         } catch (WebApplicationException e) {
             throw e;

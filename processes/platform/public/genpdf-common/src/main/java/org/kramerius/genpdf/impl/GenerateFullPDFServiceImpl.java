@@ -5,10 +5,14 @@ import com.google.inject.name.Named;
 import com.lowagie.text.DocumentException;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Rectangle;
+import com.lowagie.text.Document;
+import com.lowagie.text.pdf.PdfWriter;
 import cz.incad.kramerius.ObjectPidsPath;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.document.DocumentService;
 import cz.incad.kramerius.document.model.AkubraDocument;
+import cz.incad.kramerius.document.model.ImagePage;
+import cz.incad.kramerius.document.model.PageDimension;
 import cz.incad.kramerius.pdf.FirstPagePDFService;
 import cz.incad.kramerius.pdf.GeneratePDFService;
 import cz.incad.kramerius.pdf.OutOfRangeException;
@@ -25,6 +29,9 @@ import org.apache.pdfbox.multipdf.PDFMergerUtility;
 import org.ceskaexpedice.processplatform.api.context.PluginContext;
 import org.ceskaexpedice.processplatform.api.context.PluginContextHolder;
 import org.kramerius.genpdf.GenerateFullPDFService;
+import cz.incad.kramerius.pdf.impl.AbstractPDFRenderSupport.ScaledImageOptions;
+import cz.knav.pdf.alto.AltoTextLayer;
+import cz.knav.pdf.alto.AltoTextLayerService;
 
 import javax.mail.Message;
 import javax.mail.MessagingException;
@@ -61,10 +68,91 @@ public class GenerateFullPDFServiceImpl implements GenerateFullPDFService {
     SimplePDFService simplePdfService;
 
     @Inject
+    AltoTextLayerService altoTextLayerService;
+
+    @Inject
     PermanentContentSpace permanentContentSpace;
 
     @Inject
     UserContentSpace userContentSpace;
+
+    @Override
+    public String generateAltoTextOnly(String pid, String user) throws DocumentException, IOException, OutOfRangeException {
+        this.documentService.setUseAlto(true);
+        ObjectPidsPath[] paths = solrAccess.getPidPaths(pid);
+        ObjectPidsPath path = paths.length > 0 ? paths[0] : new ObjectPidsPath(pid);
+        AkubraDocument source = documentService.buildDocumentAsFlat(path, pid, 1000,
+                new float[]{PageSize.A4.getWidth(), PageSize.A4.getHeight()});
+        if (source.getPages().isEmpty()) throw new IOException("No viewable image pages found for " + pid);
+
+        File generated = File.createTempFile("alto-text-", ".pdf");
+        try {
+            boolean hasAltoText = false;
+            Rectangle firstSize = pageSize((ImagePage) source.getPages().get(0));
+            Document pdf = new Document(firstSize, 0, 0, 0, 0);
+            try (OutputStream output = new FileOutputStream(generated)) {
+                PdfWriter writer = PdfWriter.getInstance(pdf, output);
+                pdf.open();
+                for (int i = 0; i < source.getPages().size(); i++) {
+                    ImagePage page = (ImagePage) source.getPages().get(i);
+                    Rectangle size = pageSize(page);
+                    if (i > 0) {
+                        pdf.setPageSize(size);
+                        pdf.newPage();
+                    }
+                    if (page.getAltoXML() == null) {
+                        LOGGER.warning("No ALTO datastream for " + page.getUuid() + "; creating an empty page");
+                        continue;
+                    }
+                    AltoTextLayer layer;
+                    try {
+                        layer = altoTextLayerService.parse(page.getAltoXML());
+                    } catch (RuntimeException e) {
+                        LOGGER.warning("Unable to parse ALTO for " + page.getUuid() + ": " + e.getMessage());
+                        continue;
+                    }
+                    if (layer.getWidth() <= 0 || layer.getHeight() <= 0) {
+                        LOGGER.warning("Invalid ALTO page dimensions for " + page.getUuid());
+                        continue;
+                    }
+                    if (!layer.getRuns().isEmpty()) hasAltoText = true;
+                    ScaledImageOptions options = new ScaledImageOptions();
+                    options.setXoffset(0);
+                    options.setYoffset(0);
+                    options.setSourceWidth(Math.max(1, Math.round(layer.getWidth())));
+                    options.setSourceHeight(Math.max(1, Math.round(layer.getHeight())));
+                    options.setScaleFactor(size.getWidth() / options.getSourceWidth());
+                    options.setScaleFactorY(size.getHeight() / options.getSourceHeight());
+                    options.setWidth(Math.round(size.getWidth()));
+                    options.setHeight(Math.round(size.getHeight()));
+                    altoTextLayerService.render(pdf, writer, layer, options, false);
+                }
+                pdf.close();
+            }
+            if (!hasAltoText) throw new IOException("No positioned ALTO text found for " + pid);
+            String token = userContentSpace.getToken(pid, user);
+            if (userContentSpace.exists(token, DocumentType.PDF)) {
+                userContentSpace.deleteBundle(token, DocumentType.PDF);
+            }
+            try (InputStream input = new FileInputStream(generated)) {
+                userContentSpace.storeBundle(input, user, pid, DocumentType.PDF, "{audit}");
+            }
+            return userContentSpace.getToken(pid, user);
+        } finally {
+            deleteTemporaryFile(generated);
+        }
+    }
+
+    private static Rectangle pageSize(ImagePage page) {
+        PageDimension dimension = page.getPageDimension();
+        if (dimension != null && dimension.width() > 0 && dimension.height() > 0) {
+            return new Rectangle(dimension.width(), dimension.height());
+        }
+        if (page.getWidth() > 0 && page.getHeight() > 0) {
+            return new Rectangle((float) (page.getWidth() * 72d / 300d), (float) (page.getHeight() * 72d / 300d));
+        }
+        return PageSize.A4;
+    }
 
 
     public String generate(String pid, String user, String providedByLicense) throws DocumentException, IOException, OutOfRangeException {

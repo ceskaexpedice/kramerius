@@ -5,6 +5,7 @@ plugins {
 
 dependencies {
     implementation project(":processes:platform:public:genpdf")
+    implementation project(":processes:platform:public:genpdf-alto")
 }
 
 
@@ -18,6 +19,7 @@ processWorker {
             project(":processes:platform:public:genebook"),
             project(":processes:platform:public:gentext"),
             project(":processes:platform:public:genpdf"),
+            project(":processes:platform:public:genpdf-alto"),
             project(":processes:platform:public:cleanup")
     ]
 }

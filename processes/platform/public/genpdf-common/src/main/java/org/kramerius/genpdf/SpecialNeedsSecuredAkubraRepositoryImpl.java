@@ -170,6 +170,17 @@ public class SpecialNeedsSecuredAkubraRepositoryImpl implements SecuredAkubraRep
     }
 
     @Override
+    public DatastreamRange getDatastreamContentRange(String pid, String dsId, long offset, long length) {
+        return akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+    }
+
+    @Override
+    public DatastreamRange getDatastreamContentRange(
+            String pid, KnownDatastreams dsId, long offset, long length) {
+        return akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+    }
+
+    @Override
     public void deleteDatastream(String s, String s1) {
         akubraRepository.deleteDatastream(s, s1);
     }
