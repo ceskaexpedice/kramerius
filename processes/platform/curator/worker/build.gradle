@@ -48,6 +48,7 @@ dependencies {
     implementation project(":processes:platform:curator:solr-logs-index-copy-p")
     implementation project(":processes:platform:curator:solr-processing-index-copy-p")
     implementation project(":processes:platform:curator:solr-search-index-copy-p")
+    implementation project(":processes:platform:curator:export-foxml")
 
 
 }
@@ -90,7 +91,8 @@ processWorker {
             project(":processes:platform:curator:solr-index-copy-p"),
             project(":processes:platform:curator:solr-logs-index-copy-p"),
             project(":processes:platform:curator:solr-processing-index-copy-p"),
-            project(":processes:platform:curator:solr-search-index-copy-p")
+            project(":processes:platform:curator:solr-search-index-copy-p"),
+            project(":processes:platform:curator:export-foxml")
 
     ]
 }

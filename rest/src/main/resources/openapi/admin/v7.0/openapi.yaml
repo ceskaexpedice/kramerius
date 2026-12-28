@@ -4814,7 +4814,7 @@ paths:
                 description: |
                   Exportuje FOXML objektů podle processing indexu.
                   - **pid**: PID objektu, jehož podstrom se exportuje.
-                  - **fullParents**: Pokud je true, exportuje celý strom od nejvyššího vlastního předka. Pokud je false, exportuje podstrom PIDu a pouze cestu jeho vlastních předků.
+                  - **fullParents**: Pokud je true, exportuje pouze podstrom zadaného PIDu a cestu jeho předků, ale RELS-EXT rodičů ponechá beze změny včetně odkazů na neexportované objekty. Pokud je false, RELS-EXT rodičů omezí na vazbu po exportované cestě.
                   - **publishDownload**: Pokud je true, vytvoří ZIP tohoto běhu a zveřejní jej v seznamu publikovaných FOXML exportů v admin UI.
                 value: {"defid":"export_foxml_tree","params":{"pid":"uuid:1c8fc53b-9c82-4bc7-8e1f-038d92749b1f","fullParents":false,"publishDownload":false}}
 
@@ -4842,14 +4842,6 @@ paths:
                 summary: Rebuild a search collection from the processing index
                 description: Iterates unique repository PIDs from the processing index and indexes each object into destinationUrl.
                 value: {"defid":"search-index-processing","params":{"destinationUrl":"http://localhost:8983/solr/search_rebuilt","batchSize":1000,"ignoreInconsistentObjects":false}}
-
-              generate_alto_text_pdf:
-                summary: Generate PDF from positioned ALTO text without page images
-                description: |
-                  Creates a PDF containing the positioned text from ALTO datastreams. Page images are not included.
-                  Pages without ALTO remain blank so the document page order is preserved.
-                  Uses the same user, roles, locale and notification parameters as generate_pdf.
-                value: {"defid":"generate_alto_text_pdf","params":{"pid":"uuid:1c8fc53b-9c82-4bc7-8e1f-038d92749b1f","user":"user","roles":"","providedByLicense":"public","locale":"cs","email":"user@example.org","notificationMode":"email"}}
 
       responses:
         '200':

@@ -13,6 +13,7 @@ import cz.incad.kramerius.utils.XMLUtils;
 import cz.incad.kramerius.utils.conf.KConfiguration;
 import cz.incad.kramerius.utils.pid.LexerException;
 import cz.incad.kramerius.utils.pid.PIDParser;
+import org.ceskaexpedice.akubra.AkubraRepository;
 import org.ceskaexpedice.akubra.RepositoryNamespaces;
 import org.ceskaexpedice.processplatform.api.annotations.ParameterName;
 import org.ceskaexpedice.processplatform.api.annotations.ProcessMethod;
@@ -35,7 +36,7 @@ public class ExportServiceImpl implements ExportService {
     private static int BUFFER_SIZE = 1024;
 
     @Inject
-    SecuredAkubraRepository akubraRepository;
+    AkubraRepository akubraRepository;
 
     KConfiguration configuration = KConfiguration.getInstance();
     @Inject
@@ -170,53 +171,7 @@ public class ExportServiceImpl implements ExportService {
 
     }
 
-    /**
-     * args[0] uuid of the root object (without uuid: prefix)
-     *
-     * @throws IOException
-     */
-    @ProcessMethod
-    public static void exportServiceMain(
-            @ParameterName("exportParents") Boolean exportParents
-    ) {
-        //LOGGER.info("Export service: " + Arrays.toString(args));
-        PluginContext pluginContext = PluginContextHolder.getContext();
-        com.google.inject.Injector injector = com.google.inject.Guice.createInjector(new cz.incad.kramerius.solr.SolrModule(), new cz.incad.kramerius.fedora.RepoModule(), new cz.incad.kramerius.statistics.NullStatisticsModule());
-        SecuredAkubraRepository akubraRepository = injector.getInstance(com.google.inject.Key.get(SecuredAkubraRepository.class));
-        /* TODO refactor
-        if (exportParents != null) {
-            args = restArgs(args, 1);
-        }
 
-        try {
-            for (int i = 0; i < args.length; i++) {
-                ExportServiceImpl inst = new ExportServiceImpl();
-                inst.akubraRepository = akubraRepository;
-                inst.configuration = KConfiguration.getInstance();
-                inst.solrAccess = new SolrAccessImplNewIndex();
-                inst.exportTree(args[i]);
-
-                if (exportParents == null) {
-                    String property = inst.configuration.getProperty("export.parents");
-                    if (Boolean.valueOf(property)) {
-                        inst.exportParents(args[i]);
-                    }
-                } else {
-                    ProcessStarter.updateName("Export FOXML, příznak pro export rodičů: " + exportParents + ", pro titul " + args[i]);
-                    if (exportParents == true) {
-                        inst.exportParents(args[i]);
-                    }
-                }
-
-                LOGGER.info("ExportService finished.");
-            }
-        }finally {
-            akubraRepository.shutdown();
-        }
-
-         */
-    }
-    
     static String[] restArgs(String[] args, int i) {
         String[] nargs = new String[args.length - i];
         System.arraycopy(args, 0, nargs, 0, args.length-i);

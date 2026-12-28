@@ -3,10 +3,12 @@ package org.kramerius.plugin;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 import cz.incad.kramerius.fedora.RepoModule;
+import cz.incad.kramerius.fedora.RepoSecureModule;
 import cz.incad.kramerius.security.SecuredAkubraRepository;
 import cz.incad.kramerius.solr.SolrModule;
 import cz.incad.kramerius.statistics.NullStatisticsModule;
 import cz.incad.kramerius.utils.conf.KConfiguration;
+import org.ceskaexpedice.akubra.AkubraRepository;
 import org.ceskaexpedice.akubra.processingindex.OwnedAndFosteredChildren;
 import org.ceskaexpedice.akubra.processingindex.OwnedAndFosteredParents;
 import org.ceskaexpedice.akubra.processingindex.ProcessingIndexItem;
@@ -39,8 +41,8 @@ public class ExportFoxmlStarter {
     public static void exportMain(@ParameterName("pid") @IsRequired String pid,
                                   @ParameterName("fullParents") Boolean fullParents,
                                   @ParameterName("publishDownload") Boolean publishDownload) throws Exception {
-        Injector injector = Guice.createInjector(new SolrModule(), new RepoModule(), new NullStatisticsModule());
-        SecuredAkubraRepository repository = injector.getInstance(SecuredAkubraRepository.class);
+        Injector injector = Guice.createInjector(new SolrModule(), new RepoModule(),  new NullStatisticsModule());
+        AkubraRepository repository = injector.getInstance(AkubraRepository.class);
         try {
             String root = pid;
             while (true) {
@@ -61,11 +63,6 @@ public class ExportFoxmlStarter {
                 exportPids.add(parent);
                 child = parent;
             }
-            if (Boolean.TRUE.equals(fullParents)) {
-                exportPids.clear();
-                collect(repository, root, exportPids);
-            }
-
             String dirSetting = KConfiguration.getInstance().getProperty("export.directory");
             if (dirSetting == null || dirSetting.isBlank()) throw new IOException("Missing configuration: export.directory");
             Path directory = Path.of(dirSetting, safe(root));
@@ -116,7 +113,7 @@ public class ExportFoxmlStarter {
         }
     }
 
-    private static void collect(SecuredAkubraRepository repository, String pid, Set<String> result) {
+    private static void collect(AkubraRepository repository, String pid, Set<String> result) {
         if (!result.add(pid)) return;
         OwnedAndFosteredChildren children = repository.pi().getOwnedAndFosteredChildren(pid);
         if (children == null) return;
@@ -151,4 +148,5 @@ public class ExportFoxmlStarter {
     }
 
     private static String safe(String pid) { return pid.replace("uuid:", "").replace(':', '_').replace('/', '_'); }
+
 }
