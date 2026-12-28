@@ -3,13 +3,13 @@ package cz.knav.pdf.alto;
 import com.lowagie.text.Document;
 import com.lowagie.text.Chunk;
 import com.lowagie.text.Font;
-import com.lowagie.text.FontFactory;
 import com.lowagie.text.Phrase;
 import com.lowagie.text.pdf.BaseFont;
 import com.lowagie.text.pdf.ColumnText;
 import com.lowagie.text.pdf.PdfContentByte;
 import com.lowagie.text.pdf.PdfWriter;
 import cz.incad.kramerius.pdf.impl.AbstractPDFRenderSupport.ScaledImageOptions;
+import cz.knav.pdf.PdfTextUnderImage;
 import java.awt.Color;
 import java.io.IOException;
 import java.io.InputStream;
@@ -80,7 +80,7 @@ public class AltoTextLayerServiceImpl implements AltoTextLayerService {
             // ALTO FONTSIZE is in points; fit the actual glyph metrics to the
             // per-word box instead of applying a document-wide font scale.
             float fontSize = run.getFontSize();
-            Font font = FontFactory.getFont(family, BaseFont.IDENTITY_H, BaseFont.EMBEDDED,
+            Font font = PdfTextUnderImage.getFont(family, BaseFont.IDENTITY_H, BaseFont.EMBEDDED,
                     fontSize, style, color);
             Chunk chunk = new Chunk(run.getText(), font);
             BaseFont baseFont = font.getCalculatedBaseFont(true);
@@ -115,12 +115,12 @@ public class AltoTextLayerServiceImpl implements AltoTextLayerService {
     private static String resolveFontFamily(String altoFamily) {
         String family = altoFamily != null && !altoFamily.trim().isEmpty()
                 ? altoFamily.trim() : "Arial";
-        if (FontFactory.isRegistered(family)) return family;
+        if (PdfTextUnderImage.isFontRegistered(family)) return family;
 
         String replacement = FONT_REMAP.get(family.toLowerCase(Locale.ROOT));
-        if (replacement != null && FontFactory.isRegistered(replacement)) return replacement;
-        if (FontFactory.isRegistered("Gentium Plus")) return "Gentium Plus";
-        if (FontFactory.isRegistered("Arial")) return "Arial";
+        if (replacement != null && PdfTextUnderImage.isFontRegistered(replacement)) return replacement;
+        if (PdfTextUnderImage.isFontRegistered("Gentium Plus")) return "Gentium Plus";
+        if (PdfTextUnderImage.isFontRegistered("Arial")) return "Arial";
         return family;
     }
 
