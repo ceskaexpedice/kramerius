@@ -23,6 +23,9 @@ import cz.incad.kramerius.rest.apiNew.utils.ExtractDataInfoUtils;
 import cz.incad.kramerius.security.*;
 import cz.incad.kramerius.security.licenses.License;
 import cz.incad.kramerius.security.licenses.limits.LimitConfiguration;
+import cz.incad.kramerius.statistics.ReportedAction;
+import cz.incad.kramerius.statistics.AccessLogFields;
+import cz.incad.kramerius.statistics.ImageAccessKind;
 import cz.incad.kramerius.utils.XMLUtils;
 import cz.inovatika.dochub.UserContentSpace;
 import cz.inovatika.monitoring.APICallMonitor;
@@ -34,6 +37,7 @@ import cz.incad.kramerius.utils.FedoraUtils;
 import cz.incad.kramerius.utils.RESTHelper;
 import cz.incad.kramerius.utils.StringUtils;
 import cz.incad.kramerius.utils.conf.KConfiguration;
+import cz.incad.kramerius.service.impl.MailerImpl;
 import cz.incad.kramerius.utils.imgs.ImageMimeType;
 import cz.incad.kramerius.utils.imgs.KrameriusImageSupport;
 import cz.incad.kramerius.utils.java.Pair;
@@ -81,7 +85,7 @@ import java.util.zip.ZipInputStream;
  * ItemsResource
  */
 @Path("/client/v7.0/items")
-public class ItemsResource extends ClientApiResource {
+public class ItemsResource extends AbstractItemsResource {
 
     //TODO: uklid
     //(ne-admin) client je neautentizovany, jenom cte data a mela by pred nim byt do urcite miry skryta implementece, takze:
@@ -127,11 +131,11 @@ public class ItemsResource extends ClientApiResource {
 
     // Specificke endpointy; funguji pouze pro konkretni mimethype 
     // GET/HEAD {pid}/specific/epub
-    
+
 
     //private static final int MAX_TIME_SIZE = KConfiguration.getInstance().getConfiguration().getInt("iiif.tile.maxsize",512);
-    
-    
+
+
     public static final Logger LOGGER = Logger.getLogger(ItemsResource.class.getName());
     /**
      * Serve audio data through proxy from Audio repository, not through Kramerius Repository (Akubra).
@@ -172,13 +176,13 @@ public class ItemsResource extends ClientApiResource {
 
     @Inject
     RightsResolver rightsResolver;
-    
+
     @Inject
     AggregatedAccessLogs accessLog;
-    
+
     @Inject
     LicensesManager licensesManager;
-    
+
     @Inject
     protected transient HttpAsyncClient client;
 
@@ -233,15 +237,7 @@ public class ItemsResource extends ClientApiResource {
     public Response getInfo(@PathParam("pid") String pid) {
         ApiCallEvent event = this.apiCallMonitor.start("/client/v7.0/items", String.format("/client/v7.0/items/%s/info", pid), "", "GET", pid);
         try {
-            checkSupportedObjectPid(pid);
-            checkObjectExists(pid);
-            JSONObject json = new JSONObject();
-            json.put("data", ExtractDataInfoUtils.extractAvailableDataInfo(akubraRepository, pid));
-            json.put("image", ExtractDataInfoUtils.extractImageSourceInfo(akubraRepository, pid));
-            RuntimeInformation extracrtedInformation = RightRuntimeInformations.extractInformations(this.rightsResolver, this.solrAccess, pid);
-            json.put(RightRuntimeInformations.PROVIDED_BY_LICENSES, extracrtedInformation.getProvidingLicensesAsJSONArray());
-            json.put(RightRuntimeInformations.ACCESSIBLE_LOCSK, extracrtedInformation.getLockAsJSONArray());
-            return Response.ok(json).build();
+            return localInfo(pid);
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -260,9 +256,7 @@ public class ItemsResource extends ClientApiResource {
     public Response getInfoData(@PathParam("pid") String pid) {
         ApiCallEvent event = this.apiCallMonitor.start("/client/v7.0/items", String.format("/client/v7.0/items/%s/info/data", pid), "", "GET", pid);
         try {
-            checkSupportedObjectPid(pid);
-            checkObjectExists(pid);
-            return Response.ok(ExtractDataInfoUtils.extractAvailableDataInfo(akubraRepository,pid)).build();
+            return localInfoData(pid);
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -281,12 +275,7 @@ public class ItemsResource extends ClientApiResource {
     public Response getProvidingLicenses(@PathParam("pid") String pid) {
         ApiCallEvent event = this.apiCallMonitor.start("/client/v7.0/items", String.format("/client/v7.0/items/%s/info/providedByLicenses", pid), "", "GET", pid);
         try {
-            checkSupportedObjectPid(pid);
-            checkObjectExists(pid);
-            JSONObject responseJson = new JSONObject();
-            RuntimeInformation extracrtedInformation = RightRuntimeInformations.extractInformations(this.rightsResolver, this.solrAccess, pid);
-            responseJson.put("licenses", extracrtedInformation.getLockAsJSONArray());
-            return Response.ok(responseJson).build();
+            return localInfoProvidedByLicenses(pid);
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -310,9 +299,7 @@ public class ItemsResource extends ClientApiResource {
     public Response getInfoStructure(@PathParam("pid") String pid) {
         ApiCallEvent event = this.apiCallMonitor.start("/client/v7.0/items", String.format("/client/v7.0/items/%s/info/structure", pid), "", "GET", pid);
         try {
-            checkSupportedObjectPid(pid);
-            checkObjectExists(pid);
-            return Response.ok(akubraRepository.pi().extractStructureInfo(pid)).build();
+            return localInfoStructure(pid);
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -335,9 +322,7 @@ public class ItemsResource extends ClientApiResource {
     public Response getInfoImage(@PathParam("pid") String pid) {
         ApiCallEvent event = this.apiCallMonitor.start("/client/v7.0/items", String.format("/client/v7.0/items/%s/info/image", pid), "", "GET", pid);
         try {
-            checkSupportedObjectPid(pid);
-            checkObjectExists(pid);
-            return Response.ok(ExtractDataInfoUtils.extractImageSourceInfo(akubraRepository,pid)).build();
+            return localInfoImage(pid);
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -475,6 +460,10 @@ public class ItemsResource extends ClientApiResource {
             KnownDatastreams dsId = KnownDatastreams.OCR_TEXT;
             checkObjectAndDatastreamExist(pid, dsId.toString());
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
+            if (!isHeadRequest()) {
+                // Jersey routes HEAD here too (the GET method wins by @Produces); clients use HEAD only as an availability probe
+                this.accessLog.reportAccess(pid, dsId.toString(), ReportedAction.READ.name());
+            }
             String ocrText = akubraRepository.getDatastreamContent(pid, dsId.toString()).asString();
             return Response.ok().entity(ocrText).build();
         } catch (WebApplicationException e) {
@@ -522,6 +511,10 @@ public class ItemsResource extends ClientApiResource {
             KnownDatastreams dsId = KnownDatastreams.OCR_ALTO;
             checkObjectAndDatastreamExist(pid, dsId.toString());
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
+            if (!isHeadRequest()) {
+                // Jersey routes HEAD here too (the GET method wins by @Produces); clients use HEAD only as an availability probe
+                this.accessLog.reportAccess(pid, dsId.toString(), ReportedAction.READ.name());
+            }
             StreamingOutput stream = output -> {
                 try (InputStream is = akubraRepository.getDatastreamContent(pid, KnownDatastreams.OCR_ALTO).asInputStream()) {
                     IOUtils.copy(is, output);
@@ -552,7 +545,20 @@ public class ItemsResource extends ClientApiResource {
             KnownDatastreams dsId = KnownDatastreams.IMG_FULL;
             checkObjectAndDatastreamExist(pid, dsId.toString());
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
-            return Response.ok().build();
+            Response.ResponseBuilder response = Response.ok();
+            String mimeType = akubraRepository.getDatastreamMetadata(pid, dsId).getMimetype();
+            if (ImageMimeType.PDF.getValue().equals(mimeType)) {
+                PdfByteRangeSupport.RangeReader rangeReader =
+                        (offset, length) -> akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+                response.header("X-PDF-Linearized", PdfByteRangeSupport.headerValue(
+                        PdfByteRangeSupport.isLinearized(rangeReader)));
+                Long totalSize = PdfByteRangeSupport.totalSize(
+                        rangeReader);
+                if (totalSize != null) {
+                    response.header("Accept-Ranges", "bytes").header("Content-Length", totalSize);
+                }
+            }
+            return response.build();
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -581,7 +587,28 @@ public class ItemsResource extends ClientApiResource {
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
             String mimeType = akubraRepository.getDatastreamMetadata(pid, KnownDatastreams.IMG_FULL).getMimetype();
 
-            this.accessLog.reportAccess(pid, KnownDatastreams.IMG_FULL.toString());
+            // the stream may be an image, a pdf or an epub; the mime type tells them apart in the access log
+            if (!isRangeContinuation()) {
+                this.accessLog.reportAccess(pid, KnownDatastreams.IMG_FULL.toString(), ReportedAction.READ.name(),
+                        AccessLogFields.image(ImageAccessKind.FULL, mimeType));
+            }
+
+            Long pdfSize = null;
+            Boolean pdfLinearized = null;
+            if (ImageMimeType.PDF.getValue().equals(mimeType)) {
+                PdfByteRangeSupport.RangeReader rangeReader =
+                        (offset, length) -> akubraRepository.getDatastreamContentRange(pid, dsId, offset, length);
+                pdfLinearized = PdfByteRangeSupport.isLinearized(rangeReader);
+                Response rangeResponse = PdfByteRangeSupport.response(
+                        requestProvider.get().getHeader("Range"),
+                        mimeType,
+                        rangeReader,
+                        pdfLinearized);
+                if (rangeResponse != null) {
+                    return rangeResponse;
+                }
+                pdfSize = PdfByteRangeSupport.totalSize(rangeReader);
+            }
 
             if (ImageMimeType.JPEG2000.getValue().equals(mimeType)) {
                 StreamingOutput stream = output -> {
@@ -611,12 +638,32 @@ public class ItemsResource extends ClientApiResource {
                 };
                 return Response.ok(stream).type("image/jpeg").build();
             } else {
+                if (ImageMimeType.PDF.getValue().equals(mimeType) && pdfLinearized == null) {
+                    DatastreamContentWrapper datastream = akubraRepository.getDatastreamContent(pid, dsId);
+                    PdfLinearizationDetector.Inspection inspection =
+                            PdfLinearizationDetector.inspect(datastream.asInputStream());
+                    StreamingOutput stream = output -> {
+                        try (InputStream is = inspection.getContent()) {
+                            IOUtils.copy(is, output);
+                        }
+                    };
+                    Response.ResponseBuilder response = Response.ok(stream).type(mimeType)
+                            .header("X-PDF-Linearized", Boolean.toString(inspection.isLinearized()));
+                    return response.build();
+                }
                 StreamingOutput stream = output -> {
                     try (InputStream is = akubraRepository.getDatastreamContent(pid, dsId).asInputStream()) {
                         IOUtils.copy(is, output);
                     }
                 };
-                return Response.ok(stream).type(mimeType).build();
+                Response.ResponseBuilder response = Response.ok(stream).type(mimeType);
+                if (pdfSize != null) {
+                    response.header("Accept-Ranges", "bytes").header("Content-Length", pdfSize);
+                }
+                if (pdfLinearized != null) {
+                    response.header("X-PDF-Linearized", pdfLinearized.toString());
+                }
+                return response.build();
             }
         } catch (WebApplicationException e) {
             throw e;
@@ -740,7 +787,12 @@ public class ItemsResource extends ClientApiResource {
                              @PathParam("reqid") String reqid,
                              @QueryParam("lang") String lang,
                              @HeaderParam("Accept-Language") Locale locale, String reqDefinition) {
-        return requests(pid, reqid, lang, locale, parseRequestDefinition(pid, reqid, reqDefinition));
+        Response response = requests(pid, reqid, lang, locale, parseRequestDefinition(pid, reqid, reqDefinition));
+        if ("generate_pdf".equals(reqid) && response.getStatus() < 300) {
+            // the whole document as a pdf, generated later and sent by e-mail: one record per accepted request
+            reportAccess(pid, KnownDatastreams.IMG_FULL.toString(), ReportedAction.PDF.name(), AccessLogFields.kind(ImageAccessKind.PDF_DOCUMENT));
+        }
+        return response;
     }
 
     @GET
@@ -829,6 +881,8 @@ public class ItemsResource extends ClientApiResource {
 
                         LOGGER.fine("Scheduler process -> " + process.toString());
                         String processId = processManagerClient.scheduleProcess(process);
+                        sendQueuedExportEmail(reqid, pid, requestedEmail(safeReqDefinition, user), processId,
+                                safeReqDefinition.optString("notificationMode", null));
                         JSONObject result = new JSONObject();
                         result.put(ProcessManagerMapper.PCP_PROCESS_ID, processId);
                         String token = this.userContentSpace.getToken(pid, user.getLoginname());
@@ -915,6 +969,8 @@ public class ItemsResource extends ClientApiResource {
 
                         LOGGER.fine("Scheduler process -> " + process.toString());
                         String processId = processManagerClient.scheduleProcess(process);
+                        sendQueuedExportEmail(reqid, pid, requestedEmail(safeReqDefinition, user), processId,
+                                safeReqDefinition.optString("notificationMode", null));
                         JSONObject result = new JSONObject();
                         result.put(ProcessManagerMapper.PCP_PROCESS_ID, processId);
                         String token = this.userContentSpace.getToken(pid, user.getLoginname());
@@ -1030,121 +1086,7 @@ public class ItemsResource extends ClientApiResource {
     @Path("{pid}/foxml")
     @Produces(MediaType.APPLICATION_XML)
     public Response getFoxml(@PathParam("pid") String pid) {
-        try {
-            checkSupportedObjectPid(pid);
-            //checkUserIsAllowedToReadObject(pid); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
-            checkObjectExists(pid);
-            Document foxml = akubraRepository.get(pid).asDom4j(true);
-            // remove streams
-            Document modifiedFoxml = removeSecuredDatastreams(foxml);
-            if (modifiedFoxml != null) {
-                String model = model(modifiedFoxml);
-                if (StringUtils.isAnyString(model) && model.equals("info:fedora/model:collection")) {
-                    String streamName = "COLLECTION_CLIPS";
-                    String collectionClipsContent = null;
-                    // clipping_items
-                    if (akubraRepository.datastreamExists(pid, streamName)) {
-                        try (InputStream cutters = akubraRepository.getDatastreamContent(pid, streamName).asInputStream()) {
-                            if (cutters != null) {
-                                byte[] content = replaceLocationByBinaryContent(modifiedFoxml, cutters, streamName);
-                                collectionClipsContent = new String(content, "UTF-8");
-                            }
-                        }
-                    }
-                    // thumbs from cutters
-                    if (collectionClipsContent != null) {
-                        org.json.JSONArray jsonArray = new org.json.JSONArray(collectionClipsContent);
-
-                        List<CutItem> cutItems = CutItem.fromJSONArray(jsonArray);
-                        for (CutItem cutItem : cutItems) {
-                            try {
-                                cutItem.initGeneratedThumbnail(akubraRepository, pid);
-                            } catch (NoSuchAlgorithmException | IOException e) {
-                                LOGGER.log(Level.SEVERE, e.getMessage(), e);
-                            }
-
-                            if (cutItem.containsGeneratedThumbnail()) {
-                                String clipThumbName = cutItem.getThumbnailmd5();
-                                // clipThumbName
-                                try (InputStream cutters = akubraRepository.getDatastreamContent(pid, clipThumbName).asInputStream()) {
-                                    if (cutters != null) {
-                                        replaceLocationByBinaryContent(modifiedFoxml, cutters, clipThumbName);
-                                    }
-                                }
-
-                            }
-                        }
-                    }
-                    // thumb
-                    if (this.akubraRepository.datastreamExists(pid, KnownDatastreams.IMG_THUMB)) {
-                        try (InputStream imgThumb = akubraRepository.getDatastreamContent(pid, KnownDatastreams.IMG_THUMB).asInputStream()) {
-                            if (imgThumb != null) {
-                                String streamThumbName = "IMG_THUMB";
-                                replaceLocationByBinaryContent(modifiedFoxml, imgThumb, streamThumbName);
-                            }
-                        }
-                    }
-                }
-                return Response.ok().entity(modifiedFoxml.asXML()).build();
-            } else {
-                throw new InternalErrorException("I cannot return the foxml object => Not all protected datastreams could be removed.");
-            }
-
-        } catch (WebApplicationException e) {
-            throw e;
-        } catch (Throwable e) {
-            LOGGER.log(Level.SEVERE, e.getMessage(), e);
-            throw new InternalErrorException(e.getMessage());
-        }
-    }
-
-    private byte[] replaceLocationByBinaryContent(Document modifiedFoxml, InputStream imgThumb, String streamName)
-            throws IOException {
-        String datastreamXPath = String.format("/foxml:digitalObject/foxml:datastream[@ID='%s']/foxml:datastreamVersion", streamName);
-        Node thumbNode = Dom4jUtils.buildXpath(datastreamXPath).selectSingleNode(modifiedFoxml.getRootElement());
-
-        byte[] bytes = IOUtils.toByteArray(imgThumb);
-        if (thumbNode != null) {
-            List<Node> contentLocation = Dom4jUtils.buildXpath("//foxml:contentLocation").selectNodes(thumbNode);
-            for (Node node : contentLocation) {
-                node.detach();
-            }
-            Element thumbElement = (Element) thumbNode;
-            Element binaryContent = thumbElement.addElement("binaryContent", thumbElement.getNamespaceURI());
-            binaryContent.setText(new String(Base64.encodeBase64(bytes)));
-        }
-        return bytes;
-    }
-
-    private String model(Document modifiedFoxml) {
-        Element modelNode = (Element) Dom4jUtils.buildXpath("//model:hasModel").selectSingleNode(modifiedFoxml.getRootElement());
-        if (modelNode != null) {
-            Namespace ns = new Namespace("rdf", Dom4jUtils.NAMESPACE_URIS.get("rdf"));
-            QName qname = new QName("resource", ns);
-            Attribute attribute = modelNode.attribute(qname);
-            if (attribute != null) {
-                return attribute.getStringValue();
-            }
-        }
-        return null;
-    }
-
-    private static Document removeSecuredDatastreams(Document foxmlDoc) {
-        synchronized (foxmlDoc) {
-            List<String> allSecuredStreams = FedoraUtils.getSecuredStreams();
-            List<Node> toRemove = new ArrayList<>();
-            for (String dsId : allSecuredStreams) {
-                String xpath = String.format("//foxml:datastream[@ID='%s']", dsId);
-                //String xpath = String.format("//foxml:datastream");
-                List<Node> streamsEls = Dom4jUtils.buildXpath(xpath).selectNodes(foxmlDoc);
-                toRemove.addAll(streamsEls);
-            }
-            toRemove.stream().forEach(it -> {
-                Node detach = it.detach();
-
-            });
-            return foxmlDoc;
-        }
+        return localFoxml(pid);
     }
 
     /***
@@ -1247,7 +1189,8 @@ public class ItemsResource extends ClientApiResource {
             if (imgPreview == null) {
                 throw new NotFoundException("no image/preview available for object %s (and it's descendants)", pid);
             } else {
-                this.accessLog.reportAccess(pid, KnownDatastreams.IMG_PREVIEW.toString());
+                this.accessLog.reportAccess(pid, KnownDatastreams.IMG_PREVIEW.toString(), ReportedAction.READ.name(),
+                        AccessLogFields.image(ImageAccessKind.PREVIEW, imgPreview.getSecond()));
                 StreamingOutput stream = output -> {
                     IOUtils.copy(imgPreview.getFirst(), output);
                     IOUtils.closeQuietly(imgPreview.getFirst());
@@ -1323,14 +1266,14 @@ public class ItemsResource extends ClientApiResource {
             checkObjectAndDatastreamExist(pid, dsId.toString());
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
             if (shouldUseAudioServer(pid, AudioFormat.MP3)) {
-                this.accessLog.reportAccess(pid, KnownDatastreams.AUDIO_MP3.toString());
+                reportAudioAccess(pid, KnownDatastreams.AUDIO_MP3);
                 HttpServletRequest request = this.requestProvider.get();
                 AudioStreamId audioStreamId = new AudioStreamId(pid, AudioFormat.MP3);
                 Response.ResponseBuilder builder = Response.ok(); //status code will be replaced
                 audioHelper.forwardHttpGET(audioStreamId, request, builder);
                 return builder.build();
             } else {
-                this.accessLog.reportAccess(pid, KnownDatastreams.AUDIO_MP3.toString());
+                reportAudioAccess(pid, KnownDatastreams.AUDIO_MP3);
                 String mimeType = akubraRepository.getDatastreamMetadata(pid, KnownDatastreams.AUDIO_MP3).getMimetype();
                 InputStream is = akubraRepository.getDatastreamContent(pid, KnownDatastreams.AUDIO_MP3).asInputStream();
                 return getAudioDataFromAkubra(mimeType, is, pid);
@@ -1429,14 +1372,14 @@ public class ItemsResource extends ClientApiResource {
             checkObjectAndDatastreamExist(pid, dsId.toString());
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
             if (shouldUseAudioServer(pid, AudioFormat.OGG)) {
-                this.accessLog.reportAccess(pid, KnownDatastreams.AUDIO_OGG.toString());
+                reportAudioAccess(pid, KnownDatastreams.AUDIO_OGG);
                 HttpServletRequest request = this.requestProvider.get();
                 AudioStreamId audioStreamId = new AudioStreamId(pid, AudioFormat.OGG);
                 Response.ResponseBuilder builder = Response.ok(); //status code will be replaced
                 audioHelper.forwardHttpGET(audioStreamId, request, builder);
                 return builder.build();
             } else {
-                this.accessLog.reportAccess(pid, KnownDatastreams.AUDIO_OGG.toString());
+                reportAudioAccess(pid, KnownDatastreams.AUDIO_OGG);
                 String mimeType = akubraRepository.getDatastreamMetadata(pid, KnownDatastreams.AUDIO_OGG).getMimetype();
                 InputStream is = akubraRepository.getDatastreamContent(pid, KnownDatastreams.AUDIO_OGG).asInputStream();
                 return getAudioDataFromAkubra(mimeType, is, pid);
@@ -1491,14 +1434,14 @@ public class ItemsResource extends ClientApiResource {
             checkObjectAndDatastreamExist(pid, dsId.toString());
             checkUserIsAllowedToReadDatastream(pid, dsId); //autorizace podle zdroje přístupu, POLICY apod. (by JSESSIONID)
             if (shouldUseAudioServer(pid, AudioFormat.WAV)) {
-                this.accessLog.reportAccess(pid, KnownDatastreams.AUDIO_WAV.toString());
+                reportAudioAccess(pid, KnownDatastreams.AUDIO_WAV);
                 HttpServletRequest request = this.requestProvider.get();
                 AudioStreamId audioStreamId = new AudioStreamId(pid, AudioFormat.WAV);
                 Response.ResponseBuilder builder = Response.ok(); //status code will be replaced
                 audioHelper.forwardHttpGET(audioStreamId, request, builder);
                 return builder.build();
             } else {
-                this.accessLog.reportAccess(pid, KnownDatastreams.AUDIO_WAV.toString());
+                reportAudioAccess(pid, KnownDatastreams.AUDIO_WAV);
                 String mimeType = akubraRepository.getDatastreamMetadata(pid, KnownDatastreams.AUDIO_WAV).getMimetype();
                 InputStream is = akubraRepository.getDatastreamContent(pid, KnownDatastreams.AUDIO_WAV).asInputStream();
                 return getAudioDataFromAkubra(mimeType, is, pid);
@@ -1522,7 +1465,7 @@ public class ItemsResource extends ClientApiResource {
         try {
             pid = URLDecoder.decode(pid, "UTF-8");
             checkUserIsAllowedToReadObject(pid);
-            reportAccess(pid, null);
+            reportAccess(pid, KnownDatastreams.IMG_FULL.toString(), AccessLogFields.kind(ImageAccessKind.IIIF_INFO));
             String u = IIIFUtils.iiifImageEndpoint(pid, akubraRepository);
             if (u != null) {
                 if (!u.endsWith("/")) {
@@ -1530,9 +1473,7 @@ public class ItemsResource extends ClientApiResource {
                 }
                 u = u + "info.json";
 
-                HttpURLConnection con = (HttpURLConnection) RESTHelper.openConnection(u, "", "");
-                InputStream inputStream = con.getInputStream();
-                String json = IOUtils.toString(inputStream, Charset.defaultCharset());
+                String json = IIIFUtils.fetchInfoJson(u);
                 JSONObject object = new JSONObject(json);
                 HttpServletRequest req = this.requestProvider.get();
                 String urlRequest = req.getRequestURL().toString();
@@ -1562,15 +1503,7 @@ public class ItemsResource extends ClientApiResource {
             /*,@Context HttpServletResponse response*/) throws IOException {
         try {
 
-            if (region.toLowerCase().trim().equals("full") || region.toLowerCase().trim().equals("square") || region.toLowerCase().trim().contains("pct:")) {
-                checkUserIsAllowedToReadObject(pid);
-            } else {
-                if (size.toLowerCase().trim().contains("max") || size.toLowerCase().trim().contains("pct:")) {
-                    checkUserIsAllowedToReadObject(pid);
-                } else {
-                    checkIIIFSize(pid, size);
-                }
-            }
+            checkUserByJsessionidIsAllowedToReadIIPTile(pid);
             String u = IIIFUtils.iiifImageEndpoint(pid, akubraRepository);
             if (u != null) {
                 // size can contain ^ or ! 
@@ -1708,12 +1641,36 @@ public class ItemsResource extends ClientApiResource {
         }
     }
 
-    private void reportAccess(String pid, String streamName) {
+    /**
+     * A request with a Range header that does not start at the first byte is a continuation of a
+     * download already logged (seeking in a player, chunked reading by a pdf viewer) and is not logged again.
+     */
+    private boolean isRangeContinuation() {
+        String range = this.requestProvider.get().getHeader("Range");
+        if (range == null || range.trim().isEmpty()) {
+            return false;
+        }
+        return !range.trim().toLowerCase(Locale.ROOT).startsWith("bytes=0-");
+    }
+
+    private boolean isHeadRequest() {
+        return "HEAD".equalsIgnoreCase(this.requestProvider.get().getMethod());
+    }
+
+    private void reportAudioAccess(String pid, KnownDatastreams audioStream) throws IOException {
+        if (!isRangeContinuation()) {
+            this.accessLog.reportAccess(pid, audioStream.toString(), ReportedAction.READ.name());
+        }
+    }
+
+    private void reportAccess(String pid, String streamName, Map<String, String> extraFields) {
+        reportAccess(pid, streamName, ReportedAction.READ.name(), extraFields);
+    }
+
+    private void reportAccess(String pid, String streamName, String actionName, Map<String, String> extraFields) {
         try {
             if (this.accessLog != null) {
-                this.accessLog.reportAccess(pid, streamName);
-            } else {
-                this.accessLog.reportAccess(pid, null);
+                this.accessLog.reportAccess(pid, streamName, actionName, extraFields);
             }
         } catch (Exception e) {
             LOGGER.log(Level.WARNING, "Can't write statistic records for " + pid + ", stream name: " + streamName, e);
@@ -1853,7 +1810,11 @@ public class ItemsResource extends ClientApiResource {
                 return Response.status(Response.Status.NOT_FOUND).build();
             }
 
-            this.accessLog.reportAccess(pid, dsId.toString());
+            // epub readers fetch the container first and exactly once per book; the other files (chapters, css, fonts) are not logged
+            if ("META-INF/container.xml".equals(path)) {
+                reportAccess(pid, dsId.toString(), ReportedAction.READ.name(),
+                        AccessLogFields.image(ImageAccessKind.FULL, akubraRepository.getDatastreamMetadata(pid, dsId).getMimetype()));
+            }
 
             try (InputStream is = akubraRepository.getDatastreamContent(pid, dsId.name()).asInputStream();
                  ZipInputStream zip = new ZipInputStream(is)) {
@@ -1961,6 +1922,75 @@ public class ItemsResource extends ClientApiResource {
 
     private String getPidOfFirstChild(String pid) {
         return akubraRepository.re().getPidOfFirstChild(pid);
+    }
+
+    private static String requestedEmail(JSONObject request, User user) {
+        String email = request.optString("email", null);
+        if (StringUtils.isAnyString(email)) return email.trim();
+        return user != null && StringUtils.isAnyString(user.getEmail()) ? user.getEmail().trim() : null;
+    }
+
+    private static void sendQueuedExportEmail(String profileId, String pid, String email, String processId,
+                                               String notificationMode) {
+        org.apache.commons.configuration.Configuration config = KConfiguration.getInstance().getConfiguration();
+        if (!config.getBoolean("generate.notification.queued.email.enabled", false)
+                || !isPublicWorkerExport(profileId) || !StringUtils.isAnyString(email)
+                || "cdk".equalsIgnoreCase(notificationMode)) return;
+
+        String sender = config.getString("generate.notification.queued.email.sender",
+                config.getString("administrator.email", null));
+        if (!StringUtils.isAnyString(sender)) {
+            LOGGER.warning("Queued export email skipped: no sender configured");
+            return;
+        }
+
+        String apiBase = config.getString("api.client.point", "");
+        while (apiBase.endsWith("/")) apiBase = apiBase.substring(0, apiBase.length() - 1);
+        String statusUrl = apiBase + "/userrequests/status/" + processId;
+        String clientUrl = KConfiguration.getInstance().getConfiguration().getString("client", "");
+        while (clientUrl.endsWith("/")) clientUrl = clientUrl.substring(0, clientUrl.length() - 1);
+        String documentUrl = StringUtils.isAnyString(clientUrl) ? clientUrl + "/uuid/" + pid : "";
+        String adminEmail = config.getString("generate.notification.queued.email.contact",
+                config.getString("administrator.email", ""));
+        String adminContact = StringUtils.isAnyString(adminEmail)
+                ? "V p\u0159\u00edpad\u011b dotaz\u016f kontaktujte spr\u00e1vce digit\u00e1ln\u00ed knihovny: $adminEmail$\n" : "";
+        String subject = config.getString("generate.notification.queued.email.subject",
+                "Potvrzen\u00ed za\u0159azen\u00ed exportu");
+        String body = config.getString("generate.notification.queued.email.body",
+                "Dobr\u00fd den,\n\nV\u00e1\u0161 po\u017eadavek na export byl p\u0159ijat a za\u0159azen do fronty.\n\n"
+                        + "Pr\u016fb\u011bh exportu m\u016f\u017eete sledovat na str\u00e1nce pr\u016fvodky:\n$statusUrl$\n\n"
+                        + "Pr\u016fvodku m\u016f\u017eete nechat otev\u0159enou, nebo ji zav\u0159\u00edt a vy\u010dkat na e-mail s informac\u00ed o dokon\u010den\u00ed exportu.\n\n"
+                        + (StringUtils.isAnyString(documentUrl) ? "D\u00edlo v digit\u00e1ln\u00ed knihovn\u011b: $clientUrl$\n" : "")
+                        + "$adminContact$\nPID: $pid$\n\nKramerius");
+        if (!body.contains("$statusUrl$")) {
+            body += "\n\nPr\u016fb\u011bh exportu m\u016f\u017eete sledovat na str\u00e1nce pr\u016fvodky:\n$statusUrl$";
+        }
+        body = body.replace("$pid$", pid).replace("$statusUrl$", statusUrl)
+                .replace("$clientUrl$", documentUrl)
+                .replace("$adminContact$", adminContact)
+                .replace("$adminEmail$", adminEmail);
+
+
+
+        try {
+            Session session = new MailerImpl().getSession(null, null);
+            MimeMessage message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(sender));
+            message.setRecipient(Message.RecipientType.TO, new InternetAddress(email, true));
+            message.setSubject(subject, "UTF-8");
+            message.setText(body, "UTF-8");
+            Transport.send(message);
+        } catch (Exception e) {
+            // Scheduling succeeded already; a mail transport error must not
+            // make the API report that the process was not queued.
+            LOGGER.log(Level.WARNING, "Queued export email could not be sent for process " + processId, e);
+        }
+    }
+
+    private static boolean isPublicWorkerExport(String profileId) {
+        return GENERATE_PDF_PROCESS.equals(profileId)
+                || "special_needs_ebook".equals(profileId)
+                || "special_needs_text".equals(profileId);
     }
 
 }

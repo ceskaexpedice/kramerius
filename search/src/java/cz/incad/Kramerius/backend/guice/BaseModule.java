@@ -8,7 +8,6 @@ import com.google.inject.name.Named;
 import com.google.inject.name.Names;
 
 import cz.incad.kramerius.Constants;
-import cz.incad.kramerius.MostDesirable;
 import cz.incad.kramerius.audio.CacheLifeCycleHook;
 import cz.incad.kramerius.audio.urlMapping.CachingFedoraUrlManager;
 import cz.incad.kramerius.audio.urlMapping.RepositoryUrlManager;
@@ -24,15 +23,14 @@ import cz.incad.kramerius.rest.api.guice.HttpAsyncClientLifeCycleHook;
 import cz.incad.kramerius.rest.api.guice.HttpAsyncClientProvider;
 import cz.incad.kramerius.rest.apiNew.client.v70.redirection.DeleteTriggerSupport;
 import cz.incad.kramerius.rest.apiNew.client.v70.redirection.impl.DeleteTriggerSupportImpl;
+import cz.incad.kramerius.statistics.accesslogs.AsyncStatisticsAccessLog;
 import cz.inovatika.monitoring.APICallMonitor;
 import cz.incad.kramerius.rest.apiNew.monitoring.impl.SolrAPICallMonitor;
 import cz.incad.kramerius.service.GoogleAnalytics;
 import cz.incad.kramerius.service.LifeCycleHook;
-import cz.incad.kramerius.service.METSService;
 import cz.incad.kramerius.service.impl.GoogleAnalyticsImpl;
 import cz.incad.kramerius.statistics.StatisticReport;
 import cz.incad.kramerius.statistics.StatisticsAccessLog;
-import cz.incad.kramerius.statistics.accesslogs.dnnt.DNNTStatisticsAccessLogImpl;
 import cz.incad.kramerius.statistics.accesslogs.solr.SolrStatisticsAccessLogImpl;
 import cz.incad.kramerius.statistics.impl.*;
 import cz.inovatika.cdk.cache.CDKRequestCacheSupport;
@@ -54,8 +52,11 @@ public class BaseModule extends AbstractModule {
     protected void configure() {
 
         // logs statistics
-        bind(StatisticsAccessLog.class).annotatedWith(Names.named("database")).to(SolrStatisticsAccessLogImpl.class).in(Scopes.SINGLETON);
-        bind(StatisticsAccessLog.class).annotatedWith(Names.named("dnnt")).to(DNNTStatisticsAccessLogImpl.class).in(Scopes.SINGLETON);
+        bind(SolrStatisticsAccessLogImpl.class).in(Scopes.SINGLETON);
+        bind(StatisticsAccessLog.class)
+                .annotatedWith(Names.named("solr-statistics"))
+                .to(AsyncStatisticsAccessLog.class)
+                .asEagerSingleton();
 
         // api monitoring
         bind(APICallMonitor.class).to(SolrAPICallMonitor.class).asEagerSingleton();
@@ -70,7 +71,6 @@ public class BaseModule extends AbstractModule {
         reports.addBinding().to(LangReport.class);
         reports.addBinding().to(LicenseReport.class);
         reports.addBinding().to(AnnualStatisticsReport.class);
-        reports.addBinding().to(PidsReport.class);
 
         reports.addBinding().to(MultimodelReport.class);
         reports.addBinding().to(NKPLogReport.class);
@@ -94,13 +94,6 @@ public class BaseModule extends AbstractModule {
         // TODO: MOVE
 
         bind(LocalizationContext.class).toProvider(CustomLocalizedContextProvider.class);
-
-        bind(MostDesirable.class).to(MostDesirableImpl.class);
-
-        // 
-        //bind(Collection.class).toProvider(VirtualCollectionProvider.class);
-        
-        //bind(CollectionsManager.class).annotatedWith(Names.named("fedora")).to(FedoraCollectionsManagerImpl.class);
 
         bind(RelationService.class).to(RelationServiceImpl.class).in(Scopes.SINGLETON);
         bind(GoogleAnalytics.class).to(GoogleAnalyticsImpl.class).in(Scopes.SINGLETON);

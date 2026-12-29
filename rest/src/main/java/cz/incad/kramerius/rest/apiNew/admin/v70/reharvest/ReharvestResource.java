@@ -18,7 +18,6 @@ import com.google.common.base.Functions;
 import com.google.common.collect.Lists;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.Instances;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.OneInstance;
-import cz.incad.kramerius.rest.apiNew.client.v70.redirection.DeleteTriggerSupport;
 import cz.incad.kramerius.rest.apiNew.client.v70.redirection.item.ProxyItemHandler;
 import cz.incad.kramerius.rest.apiNew.client.v70.redirection.utils.IntrospectUtils;
 import cz.incad.kramerius.utils.IPAddressUtils;
@@ -35,6 +34,10 @@ import cz.incad.kramerius.security.RightsResolver;
 import cz.incad.kramerius.security.SecuredActions;
 import cz.incad.kramerius.security.SpecialObjects;
 import cz.incad.kramerius.security.User;
+import cz.incad.kramerius.processes.client.ProcessManagerClient;
+import cz.incad.kramerius.processes.client.ProcessManagerMapper;
+import cz.incad.kramerius.processes.definition.ProcessDefinitionManager;
+import cz.incad.kramerius.rest.apiNew.admin.v70.processes.ForbiddenCheck;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -45,6 +48,7 @@ import com.google.inject.Inject;
 
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException;
+import cz.incad.kramerius.rest.apiNew.exceptions.InternalErrorException;
 import cz.incad.kramerius.utils.StringUtils;
 import cz.incad.kramerius.utils.XMLUtils;
 
@@ -78,6 +82,9 @@ public class ReharvestResource {
     @Inject
     private Provider<User> userProvider;
 
+    @Inject
+    private ProcessDefinitionManager definitionManager;
+
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
@@ -95,6 +102,48 @@ public class ReharvestResource {
         String str = this.reharvestManager.searchItems(iPage * iRows, iRows, filters);
 
         return Response.ok(str).build();
+    }
+
+    @GET
+    @Path("groups")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getConflictGroups(@QueryParam("page") String page,
+                                      @QueryParam("rows") String rows,
+                                      @QueryParam("filters") String filterString) {
+        if (!permit()) {
+            return Response.status(Response.Status.FORBIDDEN).build();
+        }
+        List<String> filters = new ArrayList<>();
+        if (StringUtils.isAnyString(filterString)) {
+            filters.addAll(Arrays.asList(filterString.split(";")));
+        }
+        int iPage = StringUtils.isAnyString(page) ? Integer.parseInt(page) : 0;
+        int iRows = StringUtils.isAnyString(rows) ? Integer.parseInt(rows) : 20;
+        return Response.ok(this.reharvestManager.searchConflictGroups(iPage * iRows, iRows, filters)).build();
+    }
+
+    @GET
+    @Path("groups/{conflictId}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getConflictGroupItems(@PathParam("conflictId") String conflictId) {
+        if (!permit()) {
+            return Response.status(Response.Status.FORBIDDEN).build();
+        }
+        JSONArray items = new JSONArray();
+        this.reharvestManager.getItemByConflictId(conflictId).forEach(item -> items.put(item.toJSON()));
+        return Response.ok(items.toString()).build();
+    }
+
+    @POST
+    @Path("backfill-conflict-ids")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response backfillConflictIds() {
+        if (!permit()) {
+            return Response.status(Response.Status.FORBIDDEN).build();
+        }
+        JSONObject result = new JSONObject();
+        result.put("updated", this.reharvestManager.backfillMissingConflictIds());
+        return Response.ok(result.toString()).build();
     }
 
     @GET
@@ -144,23 +193,17 @@ public class ReharvestResource {
         String conflictId = conflictUUID.toString();
 
         List<ReharvestItem> alreadySolvingConflict = this.reharvestManager.getItemByConflictId(conflictId);
-        if (alreadySolvingConflict.isEmpty() || alreadySolvingConflict.stream().noneMatch(item -> "waiting".equalsIgnoreCase(item.getState()))) {
+        boolean conflictAlreadyRecorded = alreadySolvingConflict.stream().anyMatch(item -> {
+            String state = item.getState();
+            return "waiting_for_approve".equalsIgnoreCase(state)
+                    || "scheduling".equalsIgnoreCase(state)
+                    || "waiting".equalsIgnoreCase(state)
+                    || "waiting_for".equalsIgnoreCase(state)
+                    || "open".equalsIgnoreCase(state)
+                    || "running".equalsIgnoreCase(state);
+        });
+        if (!conflictAlreadyRecorded) {
             String[] pidArray = pids.split(",");
-            for (String pid : pidArray) {
-
-                ReharvestItem deleteRoot = new ReharvestItem(UUID.randomUUID().toString());
-                deleteRoot.setTypeOfReharvest(ReharvestItem.TypeOfReharvset.delete_root);
-                deleteRoot.setName("Conflict - reharvest/delete invalid root");
-                deleteRoot.setRootPid(pid);
-                deleteRoot.setPid(pid);
-                deleteRoot.setState("waiting_for_approve");
-                deleteRoot.setConflictId(conflictId);
-                try {
-                    this.reharvestManager.register(deleteRoot);
-                } catch (AlreadyRegistedPidsException e) {
-                    throw new BadRequestException();
-                }
-            }
 
             List<ReharvestItem> rootItems = new ArrayList<>();
             List<ReharvestItem> childItems = new ArrayList<>();
@@ -200,50 +243,76 @@ public class ReharvestResource {
                         }
                     }
 
-                    if (models.size() == 1) {
-                        // ok
+                    if (models.size() == 1 && rootPids.size() == 1 && pidPaths.size() == 1) {
                         String model = models.iterator().next();
 
                         ReharvestItem rItem = new ReharvestItem(UUID.randomUUID().toString());
                         String rPid = rootPids.iterator().next();
+                        List<String> sortedLibraries = new ArrayList<>(libs);
+                        Collections.sort(sortedLibraries);
+                        String librariesDescription = String.join(", ", sortedLibraries);
+                        String ownPidPath = pidPaths.iterator().next();
                         rItem.setRootPid(rPid);
-                        rItem.setLibraries(new ArrayList<>(libs));
-                        rItem.setTypeOfReharvest(topLevelModels.contains(model) ? TypeOfReharvset.root : TypeOfReharvset.children);
-                        rItem.setName(topLevelModels.contains(model) ? "Conflict - reharvest/root" : "Conflict - reharvest/children");
+                        rItem.setLibraries(sortedLibraries);
+                        boolean topLevel = topLevelModels.contains(model);
+                        rItem.setTypeOfReharvest(topLevel ? TypeOfReharvset.root : TypeOfReharvset.children);
+                        rItem.setName(topLevel
+                                ? String.format("Znovu sklidit celý titul %s z knihoven: %s", rPid, librariesDescription)
+                                : String.format("Znovu sklidit podstrom %s (root.pid %s) z knihoven: %s", ownPidPath, rPid, librariesDescription));
                         rItem.setConflictId(conflictId);
                         rItem.setState("waiting_for_approve");
                         rItem.setPid(rPid);
-                        rItem.setOwnPidPath(pidPaths.iterator().next());
+                        rItem.setOwnPidPath(ownPidPath);
 
-                        if (topLevelModels.contains(model)) {
+                        if (topLevel) {
                             rootItems.add(rItem);
                         } else {
                             childItems.add(rItem);
                         }
-
-                        // root items first
-                        rootItems.forEach(item -> {
-                            try {
-                                this.reharvestManager.register(item, false);
-                            } catch (AlreadyRegistedPidsException e) {
-                                LOGGER.log(Level.SEVERE, e.getMessage(), e);
-                            }
-                        });
-
-                        // child items second
-                        childItems.forEach(item -> {
-                            try {
-                                this.reharvestManager.register(item, false);
-                            } catch (AlreadyRegistedPidsException e) {
-                                LOGGER.log(Level.SEVERE, e.getMessage(), e);
-                            }
-                        });
                     } else {
-                        // live conflict
-                        throw new BadRequestException("Live conflict");
+                        List<String> sortedLibraries = new ArrayList<>(libs);
+                        Collections.sort(sortedLibraries);
+                        String reason = String.format("Nelze automaticky určit jednoznačný zdroj (modely: %s; root PID: %s; cesty: %s)",
+                                models, rootPids, pidPaths);
+                        LOGGER.log(Level.SEVERE, String.format("Ambiguous or incomplete source data for pid %s (%s)", pid, reason));
+
+                        ReharvestItem liveConflict = new ReharvestItem(UUID.randomUUID().toString());
+                        liveConflict.setTypeOfReharvest(TypeOfReharvset.live_conflict);
+                        liveConflict.setName(String.format("Nelze reharvestovat PID %s: konflikt mezi knihovnami %s. %s",
+                                pid, String.join(", ", sortedLibraries), reason));
+                        liveConflict.setRootPid(pid);
+                        liveConflict.setPid(pid);
+                        liveConflict.setLibraries(sortedLibraries);
+                        liveConflict.setState("live_conflict");
+                        liveConflict.setConflictId(conflictId);
+                        try {
+                            this.reharvestManager.register(liveConflict);
+                        } catch (AlreadyRegistedPidsException e) {
+                            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+                            //throw new BadRequestException();
+                        }
+
+                        //throw new BadRequestException("Live conflict");
                     }
 
                 } catch (UnsupportedEncodingException e) {
+                    LOGGER.log(Level.SEVERE, e.getMessage(), e);
+                }
+            });
+
+            // Register only after all input PIDs have been introspected. Roots first,
+            // then children, without re-registering previously collected items.
+            rootItems.forEach(item -> {
+                try {
+                    this.reharvestManager.register(item, false);
+                } catch (AlreadyRegistedPidsException e) {
+                    LOGGER.log(Level.SEVERE, e.getMessage(), e);
+                }
+            });
+            childItems.forEach(item -> {
+                try {
+                    this.reharvestManager.register(item, false);
+                } catch (AlreadyRegistedPidsException e) {
                     LOGGER.log(Level.SEVERE, e.getMessage(), e);
                 }
             });
@@ -435,15 +504,17 @@ public class ReharvestResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response changeState(@PathParam("id") String id, @QueryParam("state") String state) {
         if (permit()) {
+            ReharvestItem itemById = reharvestManager.getItemById(id);
+            if (itemById == null) {
+                return Response.status(Response.Status.NOT_FOUND).build();
+            }
+            if ("open".equalsIgnoreCase(state)) {
+                return scheduleApprovedReharvest(itemById);
+            }
             try {
-                ReharvestItem itemById = reharvestManager.getItemById(id);
-                if (itemById != null) {
-                    itemById.setState(state);
-                    this.reharvestManager.update(itemById);
-                    return Response.ok(itemById.toJSON().toString()).build();
-                } else {
-                    return Response.status(Response.Status.NOT_FOUND).build();
-                }
+                itemById.setState(state);
+                ReharvestItem updated = this.reharvestManager.update(itemById);
+                return Response.ok((updated != null ? updated : itemById).toJSON().toString()).build();
             } catch (UnsupportedEncodingException | JSONException | ParseException e) {
                 LOGGER.log(Level.SEVERE, e.getMessage(), e);
                 return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
@@ -451,6 +522,96 @@ public class ReharvestResource {
         } else {
             return Response.ok(Response.Status.FORBIDDEN).build();
         }
+    }
+
+    private Response scheduleApprovedReharvest(ReharvestItem item) {
+        if (StringUtils.isAnyString(item.getProcessId())) {
+            return Response.status(Response.Status.ACCEPTED).entity(item.toJSON().toString()).build();
+        }
+        if ("scheduling".equalsIgnoreCase(item.getState())) {
+            return Response.status(Response.Status.CONFLICT).build();
+        }
+        if (item.getTypeOfReharvest() == TypeOfReharvset.live_conflict) {
+            throw new BadRequestException("A live conflict cannot be scheduled as a reharvest");
+        }
+
+        String scheduledProcessId = null;
+        boolean claimedForScheduling = false;
+        try {
+            item.setState("scheduling");
+            if (this.reharvestManager.update(item) == null) {
+                return Response.status(Response.Status.CONFLICT).build();
+            }
+            claimedForScheduling = true;
+
+            scheduledProcessId = scheduleReharvestProcess(item);
+            if (!StringUtils.isAnyString(scheduledProcessId)) {
+                throw new IllegalStateException("Process Platform returned no process ID");
+            }
+            ReharvestItem latest = this.reharvestManager.getItemById(item.getId());
+            if (latest == null) {
+                throw new IllegalStateException("Reharvest item disappeared after process scheduling");
+            }
+            latest.setProcessId(scheduledProcessId);
+            if ("scheduling".equalsIgnoreCase(latest.getState())) {
+                latest.setState("running");
+            }
+            ReharvestItem updated = this.reharvestManager.update(latest);
+            if (updated == null) {
+                throw new IllegalStateException("Process was scheduled but its ID could not be stored on the reharvest item");
+            }
+            return Response.status(Response.Status.ACCEPTED)
+                    .entity(updated.toJSON().toString()).build();
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Unable to schedule reharvest item " + item.getId(), e);
+            if (claimedForScheduling && scheduledProcessId == null) {
+                try {
+                    ReharvestItem latest = this.reharvestManager.getItemById(item.getId());
+                    if (latest != null && "scheduling".equalsIgnoreCase(latest.getState())) {
+                        latest.setState("open");
+                        this.reharvestManager.update(latest);
+                    }
+                } catch (Exception rollbackError) {
+                    LOGGER.log(Level.SEVERE, "Unable to release reharvest item " + item.getId(), rollbackError);
+                }
+            }
+            throw new InternalErrorException(e.getMessage());
+        }
+    }
+
+    private String scheduleReharvestProcess(ReharvestItem item) {
+        KConfiguration configuration = KConfiguration.getInstance();
+        String adminApi = configuration.getConfiguration().getString("api.admin.v7.point");
+        if (!StringUtils.isAnyString(adminApi)) {
+            throw new IllegalStateException("Missing api.admin.v7.point configuration");
+        }
+        adminApi = adminApi.replaceAll("/+$", "");
+
+        JSONObject payload = new JSONObject();
+        payload.put("destinationUrl", configuration.getSolrSearchHost());
+        payload.put("proxyApiUrl", adminApi + "/connected");
+        payload.put("pid", item.getPid());
+        payload.put("ownPidPath", StringUtils.isAnyString(item.getOwnPidPath()) ? item.getOwnPidPath() : item.getPid());
+        if (item.getRootPid() != null) {
+            payload.put("rootPid", item.getRootPid());
+        }
+        payload.put("type", item.getTypeOfReharvest().name());
+        payload.put("libraries", item.getLibraries() == null ? "" : String.join(",", item.getLibraries()));
+        payload.put("reharvestItemId", item.getId());
+        payload.put("successState", "closed");
+
+        JSONObject schedule = new JSONObject();
+        schedule.put(ProcessManagerMapper.PCP_PROFILE_ID, "cdk-reharvest");
+        schedule.put(ProcessManagerMapper.PCP_PAYLOAD, payload);
+        User user = this.userProvider.get();
+        schedule.put(ProcessManagerMapper.PCP_OWNER_ID_SCH, user != null ? user.getLoginname() : "system");
+        ProcessManagerClient processManagerClient = new ProcessManagerClient(this.apacheClient);
+        JSONObject profile = processManagerClient.getProfile("cdk-reharvest");
+        JSONObject plugin = processManagerClient.getPlugin(profile.getString(ProcessManagerMapper.PCP_PLUGIN_ID));
+        JSONArray scheduledProfiles = plugin.optJSONArray(ProcessManagerMapper.PCP_SCHEDULED_PROFILES);
+        ForbiddenCheck.checkByProfileAndParamsPids(
+                user, this.rightsResolver, this.definitionManager, "cdk-reharvest", payload, scheduledProfiles, this.solrAccess);
+        return processManagerClient.scheduleProcess(schedule);
     }
 
     @PUT
@@ -487,12 +648,12 @@ public class ReharvestResource {
 
     @GET
     @Path("deleteTrigger")
-    @Produces(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.TEXT_PLAIN)
     public Response deleteTrigger(@QueryParam("pid") String pid) {
-        deleteTriggerSupport.executeDeleteTrigger(pid);
-        JSONObject retval = new JSONObject();
-        retval.put("message", "planned");
-        return Response.ok(retval.toString()).build();
+        return Response.status(Response.Status.GONE)
+                .entity("Delete-trigger reharvest scheduling is disabled; schedule reharvests explicitly.")
+                .type(MediaType.TEXT_PLAIN)
+                .build();
     }
 
 }

@@ -99,11 +99,11 @@
         <field name="own_pid_path.children" type="children_path_hierarchy" indexed="true" stored="false" multiValued="false"  docValues="false"/>
         <field name="own_pid_path.parents" type="parents_path_hierarchy" indexed="true" stored="false" multiValued="false"  docValues="false"/>
 
-        <field name="own_model_path" type="string" indexed="true" stored="true" multiValued="false" docValues="true"/>
-        <field name="own_model_path.children" type="children_path_hierarchy" indexed="true" stored="false" multiValued="false"  docValues="false"/>
+		<field name="own_model_path" type="string" indexed="true" stored="true" multiValued="false" docValues="true"/>
+		<field name="own_model_path.children" type="children_path_hierarchy" indexed="true" stored="false" multiValued="false"  docValues="false"/>
         <field name="own_model_path.parents" type="parents_path_hierarchy" indexed="true" stored="false" multiValued="false"  docValues="false"/>
 
-
+ 		
 
         <!--position of this object within it's own parent's children-->
         <field name="rels_ext_index.sort" type="int" indexed="true" stored="true" docValues="true"/>
@@ -329,7 +329,6 @@
         <copyField source="pid_paths" dest="pid_paths.children" />
         <copyField source="pid_paths" dest="pid_paths.parents" />
 
-        <copyField source="physical_locations.facet" dest="physical_locations.search" />
 
 </fields>
 

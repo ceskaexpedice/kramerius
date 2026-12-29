@@ -1,0 +1,3 @@
+uuid:20000000-0000-4000-8000-000000000011	model:hasModel -> info:fedora/model:map	oai:itemID = uuid:20000000-0000-4000-8000-000000000011	kramerius:policy = policy:public	kramerius:hasUnit -> info:fedora/uuid:20000000-0000-4000-8000-000000000012
+uuid:20000000-0000-4000-8000-000000000012	model:hasModel -> info:fedora/model:mapunit	oai:itemID = uuid:20000000-0000-4000-8000-000000000012	kramerius:hasPage -> info:fedora/uuid:20000000-0000-4000-8000-000000000013	kramerius:policy = policy:public
+uuid:20000000-0000-4000-8000-000000000013	model:hasModel -> info:fedora/model:page	oai:itemID = uuid:20000000-0000-4000-8000-000000000013	kramerius:policy = policy:public

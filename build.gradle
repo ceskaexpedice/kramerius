@@ -102,8 +102,8 @@ allprojects {
     ext.servletapiversion ='6.1.0'
 
     ext.hazelcastversion='2.0'
-    ext.akubraversion='1.7'
-    ext.processapiversion='1.5.1'
+    ext.akubraversion='1.9'
+    ext.processapiversion='1.5.3'
 
     ext.generatedSources = "generated-sources"
 

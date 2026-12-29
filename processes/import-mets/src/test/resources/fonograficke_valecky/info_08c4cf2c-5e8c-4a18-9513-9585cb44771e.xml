@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?><info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ndk.cz/standardy-digitalizace/info11.xsd">
+    <created>2023-05-15T14:45:23Z</created>
+    <metadataversion>0.3</metadataversion>
+    <packageid>08c4cf2c-5e8c-4a18-9513-9585cb44771e</packageid>
+    <mainmets>main_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e.xml</mainmets>
+    <validation version="2.3">Valid</validation>
+    <titleid type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</titleid>
+    <titleid type="urnnbn">urn:nbn:cz:nk-001a2b</titleid>
+    <collection>Digitalizace národní knihovny</collection>
+    <institution>Česká národní knihovna</institution>
+    <creator>ABA001</creator>
+    <size>213647</size>
+    <itemlist itemtotal="22">
+		<item>/mastercopy_audio/mca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.wav</item>
+		<item>/source_audio/sa_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.wav</item>
+		<item>/usercopy_audio/uca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.mp3</item>
+		<item>/mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.jp2</item>
+		<item>/mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002.jp2</item>
+		<item>/mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003.jp2</item>
+		<item>/mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004.jp2</item>
+		<item>/mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005.jp2</item>
+		<item>/usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.jp2</item>
+		<item>/usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002.jp2</item>
+		<item>/usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003.jp2</item>
+		<item>/usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004.jp2</item>
+		<item>/usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005.jp2</item>
+		<item>/amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.xml</item>
+		<item>/amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002.xml</item>
+		<item>/amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003.xml</item>
+		<item>/amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004.xml</item>
+		<item>/amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005.xml</item>
+		<item>/amdsec/amd_mets_audio_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.xml</item>
+		<item>/info_08c4cf2c-5e8c-4a18-9513-9585cb44771e.xml</item>
+		<item>/main_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e.xml</item>
+		<item>/md5_08c4cf2c-5e8c-4a18-9513-9585cb44771e.md5</item>	    
+    </itemlist>
+    <checksum checksum="da202ed2bfd30367c1ce97f282238cda" type="md5">md5_08c4cf2c-5e8c-4a18-9513-9585cb44771e.md5</checksum>
+</info>
+
+

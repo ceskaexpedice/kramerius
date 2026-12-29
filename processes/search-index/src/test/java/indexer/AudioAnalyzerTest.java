@@ -43,33 +43,11 @@ public class AudioAnalyzerTest {
         analyzeWav("file_example_WAV_10MG.wav", 59);
     }
 
-    /*
-    private void analyzeMp3(String filename, int expectedLength) throws IOException, UnsupportedAudioFileException {
-        File mp3File = new File(samplesDir, filename);
-        assertTrue(mp3File.exists());
-        assertEquals(expectedLength, analyzer.analyze(mp3File, AudioAnalyzer.Format.MP3).duration);
-    }
-
     @Test
-    public void analyzeMp3_1() throws IOException, UnsupportedAudioFileException {
-        analyzeMp3("file_example_MP3_700KB.mp3", 27);
+    public void roundsMp3DurationUpToWholeSeconds() throws IOException, UnsupportedAudioFileException {
+        File mp3File = new File(samplesDir, "file_example_MP3_700KB.mp3");
+        assertEquals(28, analyzer.analyze(mp3File, AudioAnalyzer.Format.MP3).duration);
     }
-
-    @Test
-    public void analyzeMp3_2() throws IOException, UnsupportedAudioFileException {
-        analyzeMp3("file_example_MP3_1MG.mp3", 27);
-    }
-
-    @Test
-    public void analyzeMp3_3() throws IOException, UnsupportedAudioFileException {
-        analyzeMp3("file_example_MP3_2MG.mp3", 53);
-    }
-
-    @Test
-    public void analyzeMp3_4() throws IOException, UnsupportedAudioFileException {
-        analyzeMp3("file_example_MP3_5MG.mp3", 172);
-    }
-    */
 
 
     /*

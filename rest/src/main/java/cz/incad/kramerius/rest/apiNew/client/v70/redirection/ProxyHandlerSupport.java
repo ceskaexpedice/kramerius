@@ -156,9 +156,6 @@ public abstract class ProxyHandlerSupport {
      */
     public Response buildForwardApacheResponseHEAD(String apiKey, String url, String mimetype, String pid, boolean deleteTrigger, boolean shibHeaders) {
         HttpHead head = apacheHead(url, apiKey, shibHeaders);
-        if (apiKey != null && !apiKey.isEmpty()) {
-            head.addHeader("X-API-KEY", apiKey);
-        }
         try (CloseableHttpResponse response = apacheClient.execute(head)) {
             int code = response.getCode();
             return Response.status(code).build();
@@ -238,14 +235,59 @@ public abstract class ProxyHandlerSupport {
                 // event for reharvest
                 if (code == 404) {
                     LOGGER.log(Level.FINE, String.format(" NOT FOUND -> code %s,  %d", url, code));
-                    if (deleteTrigger && this.deleteTriggerSupport != null) {
-                        this.deleteTriggerSupport.executeDeleteTrigger(pid);
-                    }
+                    // A source-side 404 must not create a runnable reharvest item.
+                    // Reharvests are initiated explicitly by the curator.
                 }
                 return Response.status(code).build();
             }
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    protected Response buildForwardApacheStreamingResponseGET(String url, String apiKey, String mimetype, boolean shibHeaders) {
+        HttpGet get = apacheGet(url, apiKey, shibHeaders);
+        CloseableHttpResponse response = null;
+        try {
+            response = apacheClient.execute(get);
+            int code = response.getCode();
+            if (code != Response.Status.OK.getStatusCode()) {
+                response.close();
+                return Response.status(code).build();
+            }
+
+            HttpEntity entity = response.getEntity();
+            CloseableHttpResponse streamingResponse = response;
+            ResponseBuilder result = Response.ok((StreamingOutput) output -> {
+                try (CloseableHttpResponse openResponse = streamingResponse;
+                     InputStream content = entity.getContent()) {
+                    content.transferTo(output);
+                    output.flush();
+                } catch (IOException e) {
+                    LOGGER.log(Level.SEVERE, "Unable to stream forwarded response from " + url, e);
+                    throw new javax.ws.rs.WebApplicationException(e);
+                }
+            });
+            if (mimetype != null) {
+                result.type(mimetype);
+            } else if (entity.getContentType() != null) {
+                result.type(entity.getContentType());
+            }
+            long contentLength = entity.getContentLength();
+            if (contentLength >= 0) {
+                result.header("Content-Length", contentLength);
+            }
+            return result.build();
+        } catch (IOException e) {
+            if (response != null) {
+                try {
+                    response.close();
+                } catch (IOException closeError) {
+                    e.addSuppressed(closeError);
+                }
+            }
+            LOGGER.log(Level.SEVERE, "Unable to open forwarded response from " + url, e);
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
         }
     }

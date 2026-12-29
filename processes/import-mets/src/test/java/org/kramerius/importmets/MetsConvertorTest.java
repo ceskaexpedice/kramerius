@@ -64,11 +64,8 @@ public class MetsConvertorTest {
         System.out.println("Spouštím konverzi z: " + args[1]);
         MetsConvertor.main(args);
 
-        // Najít vygenerovaný soubor (měl by tam být jeden)
-        File[] files = outputFolder.toFile().listFiles((dir, name) -> name.endsWith(".xml"));
-        Assert.assertNotNull(files);
-        Assert.assertTrue(files.length > 0);
-        File outputFile = files[0];
+        File outputFile = outputFolder.resolve("10000000-0000-4000-8000-000000000005.xml").toFile();
+        Assert.assertTrue("Page FOXML was not generated", outputFile.isFile());
 
         // Parsování XML a ověření ORCIDu pomocí XPath
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();

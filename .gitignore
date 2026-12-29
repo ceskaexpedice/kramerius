@@ -52,3 +52,5 @@ deploy
 
 
 /time
+/shared/common-intest/src/test/resources/cz/incad/kramerius/resourceindex/IT/processing/data/
+/processes/import-mets/docs/

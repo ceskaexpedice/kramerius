@@ -8,6 +8,15 @@ sourceSets {
     }
 }
 
+// Package the canonical field declarations so runtime schema checks do not
+// depend on the repository's installation/ directory being present.
+processResources {
+    from(rootProject.file('installation/_common_schema')) {
+        include 'logs/fields.xml', 'search/fields.xml', 'processing/fields.xml'
+        into 'common-schema'
+    }
+}
+
 configurations {
     testImplementation {
         exclude group: 'com.sun.jersey', module: 'jersey-core'

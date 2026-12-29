@@ -27,6 +27,7 @@ import cz.incad.kramerius.utils.XMLUtils;
 import cz.incad.kramerius.utils.conf.KConfiguration;
 import cz.incad.kramerius.utils.imgs.ImageMimeType;
 import cz.knav.pdf.PdfTextUnderImage;
+import cz.knav.pdf.alto.AltoTextLayerService;
 
 import org.ceskaexpedice.akubra.AkubraRepository;
 import org.ceskaexpedice.akubra.KnownDatastreams;
@@ -68,6 +69,7 @@ public class GeneratePDFServiceImpl extends AbstractPDFRenderSupport implements
     private DocumentService documentService;
 
     private Provider<File> fontDirectory;
+    private AltoTextLayerService altoTextLayerService;
 
     @Inject
     public GeneratePDFServiceImpl(
@@ -76,7 +78,8 @@ public class GeneratePDFServiceImpl extends AbstractPDFRenderSupport implements
             Provider<Locale> localeProvider, TextsService textsService,
             ResourceBundleService resourceBundleService,
             DocumentService documentService,
-            @Named("fontsDir") Provider<File> fontDirectoryProvider) {
+            @Named("fontsDir") Provider<File> fontDirectoryProvider,
+            AltoTextLayerService altoTextLayerService) {
         super();
         this.akubraRepository = akubraRepository;
         this.localeProvider = localeProvider;
@@ -85,6 +88,7 @@ public class GeneratePDFServiceImpl extends AbstractPDFRenderSupport implements
         this.solrAccess = solrAccess;
         this.documentService = documentService;
         this.fontDirectory = fontDirectoryProvider;
+        this.altoTextLayerService = altoTextLayerService;
 
         this.fontRegistration();
     }
@@ -401,7 +405,7 @@ public class GeneratePDFServiceImpl extends AbstractPDFRenderSupport implements
                                 .forName("UTF-8"))), true).getDocumentElement(),
                 cmnds);
 
-        RenderPDF render = new RenderPDF(pdfContext.getFontMap(), akubraRepository);
+        RenderPDF render = new RenderPDF(pdfContext.getFontMap(), akubraRepository, altoTextLayerService);
         render.render(document, pdfWriter, cmnds);
 
     }

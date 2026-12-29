@@ -1,0 +1,3 @@
+Test fixture: PDFium's 11,384-byte linearized PDF test resource.
+Source: https://pdfium.googlesource.com/pdfium/+/refs/heads/chromium/4927/testing/resources/linearized.pdf
+PDFium is distributed under a BSD-style license; see https://pdfium.googlesource.com/pdfium/+/refs/heads/chromium/4927/LICENSE.

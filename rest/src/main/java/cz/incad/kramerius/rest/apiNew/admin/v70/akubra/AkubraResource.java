@@ -2,6 +2,7 @@ package cz.incad.kramerius.rest.apiNew.admin.v70.akubra;
 
 import cz.incad.kramerius.ObjectPidsPath;
 import cz.incad.kramerius.rest.apiNew.admin.v70.AdminApiResource;
+import cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException;
 import cz.incad.kramerius.rest.apiNew.exceptions.ForbiddenException;
 import cz.incad.kramerius.rest.apiNew.exceptions.InternalErrorException;
 import cz.incad.kramerius.security.RightsResolver;
@@ -359,6 +360,103 @@ public class AkubraResource extends AdminApiResource {
         } catch (Throwable e) {
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
             throw new InternalErrorException(e.getMessage());
+        }
+    }
+
+    @PUT
+    @Path("/updateXMLDatastream")
+    @Consumes(MediaType.APPLICATION_OCTET_STREAM)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response updateXMLDatastream(@QueryParam("pid") String pid, @QueryParam("dsId") String dsId,
+                                        @QueryParam("mimeType") String mimeType, InputStream inputStream) {
+        try {
+            if (!permitAction(this.rightsResolver, false)) {
+                throw new ForbiddenException("user '%s' is not allowed to update a stream (action '%s')", this.userProvider.get(),
+                        SecuredActions.A_AKUBRA_EDIT);
+            }
+            checkSupportedObjectPid(pid);
+            checkObjectAndDatastreamExist(pid, dsId);
+            checkDatastreamControlGroup(pid, dsId, "X");
+            akubraRepository.updateXMLDatastream(pid, dsId, mimeType, inputStream);
+            JSONObject retVal = new JSONObject();
+            retVal.put("dsId", dsId);
+            return Response.ok(retVal.toString()).build();
+        } catch (WebApplicationException e) {
+            throw e;
+        } catch (DistributedLocksException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            handleWorkMode(e);
+            throw e;
+        } catch (Throwable e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            throw new InternalErrorException(e.getMessage());
+        }
+    }
+
+    @PUT
+    @Path("/updateManagedDatastream")
+    @Consumes(MediaType.APPLICATION_OCTET_STREAM)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response updateManagedDatastream(@QueryParam("pid") String pid, @QueryParam("dsId") String dsId,
+                                            @QueryParam("mimeType") String mimeType, InputStream inputStream) {
+        try {
+            if (!permitAction(this.rightsResolver, false)) {
+                throw new ForbiddenException("user '%s' is not allowed to update a stream (action '%s')", this.userProvider.get(),
+                        SecuredActions.A_AKUBRA_EDIT);
+            }
+            checkSupportedObjectPid(pid);
+            checkObjectAndDatastreamExist(pid, dsId);
+            checkDatastreamControlGroup(pid, dsId, "M");
+            akubraRepository.updateManagedDatastream(pid, dsId, mimeType, inputStream);
+            JSONObject retVal = new JSONObject();
+            retVal.put("dsId", dsId);
+            return Response.ok(retVal.toString()).build();
+        } catch (WebApplicationException e) {
+            throw e;
+        } catch (DistributedLocksException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            handleWorkMode(e);
+            throw e;
+        } catch (Throwable e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            throw new InternalErrorException(e.getMessage());
+        }
+    }
+
+    @PUT
+    @Path("/updateExternalDatastream")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response updateExternalDatastream(@QueryParam("pid") String pid, @QueryParam("dsId") String dsId,
+                                             @QueryParam("mimeType") String mimeType, @QueryParam("url") String url) {
+        try {
+            if (!permitAction(this.rightsResolver, false)) {
+                throw new ForbiddenException("user '%s' is not allowed to update a stream (action '%s')", this.userProvider.get(),
+                        SecuredActions.A_AKUBRA_EDIT);
+            }
+            checkSupportedObjectPid(pid);
+            checkObjectAndDatastreamExist(pid, dsId);
+            checkDatastreamControlGroup(pid, dsId, "E");
+            akubraRepository.updateExternalDatastream(pid, dsId, url, mimeType);
+            JSONObject retVal = new JSONObject();
+            retVal.put("dsId", dsId);
+            return Response.ok(retVal.toString()).build();
+        } catch (WebApplicationException e) {
+            throw e;
+        } catch (DistributedLocksException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            handleWorkMode(e);
+            throw e;
+        } catch (Throwable e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            throw new InternalErrorException(e.getMessage());
+        }
+    }
+
+    private void checkDatastreamControlGroup(String pid, String dsId, String expectedControlGroup) {
+        DatastreamMetadata metadata = akubraRepository.getDatastreamMetadata(pid, dsId);
+        if (metadata == null || !expectedControlGroup.equals(metadata.getControlGroup())) {
+            throw new BadRequestException("Datastream %s of object %s is not of the expected type %s",
+                    dsId, pid, expectedControlGroup);
         }
     }
 

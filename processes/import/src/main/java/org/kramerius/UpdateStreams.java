@@ -77,69 +77,72 @@ public class UpdateStreams {
 
         Injector injector = Guice.createInjector(new SolrModule(), new RepoModule(), new NullStatisticsModule(), new ImportModule());
         AkubraRepository akubraRepository = injector.getInstance(Key.get(AkubraRepository.class));
+        try{
+            ImportInventoryFactory factory = new ImportInventoryFactory(unmarshaller, marshallingLock, akubraRepository.pi());
+            ImportInventory importInventory = factory.createIndexMap(new File(importDirFromArgs), ImportInventoryItem.TypeOfInstance.FULL);
+            LOGGER.info("- PRINT INVENTORY - ");
+            importInventory.printInventory();
 
-        ImportInventoryFactory factory = new ImportInventoryFactory(unmarshaller, marshallingLock, akubraRepository.pi());
-        ImportInventory importInventory = factory.createIndexMap(new File(importDirFromArgs), ImportInventoryItem.TypeOfInstance.FULL);
-        LOGGER.info("- PRINT INVENTORY - ");
-        importInventory.printInventory();
+            if (datastreamToUpdate.size() > 0) {
+                List<ImportInventoryItem> items = importInventory.getIndexationPlanItems();
+                items.forEach(item -> {
+                    DigitalObject digitalObject = item.getDigitalObject();
+                    Map<String, DatastreamType> datastreamTypes = new HashMap<>();
+                    digitalObject.getDatastream().stream().forEach(ds -> {
+                        datastreamTypes.put(ds.getID().toLowerCase(), ds);
+                    });
+                    for (String dsName : datastreamToUpdate) {
+                        if (datastreamTypes.containsKey(dsName.toLowerCase())) {
+                            DatastreamType type = datastreamTypes.get(dsName.toLowerCase());
+                            DatastreamVersionType dsVersion = type.getDatastreamVersion().get(0);
+                            if (dsVersion.getXmlContent() != null) {
+                                Element element = dsVersion.getXmlContent().getAny().get(0);
+                                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                                Source xmlSource = new DOMSource(element);
+                                Result outputTarget = new StreamResult(outputStream);
+                                try {
+                                    TransformerFactory.newInstance().newTransformer().transform(xmlSource, outputTarget);
+                                } catch (TransformerException e) {
+                                    throw new RuntimeException(e);
+                                }
 
-        if (datastreamToUpdate.size() > 0) {
-            List<ImportInventoryItem> items = importInventory.getIndexationPlanItems();
-            items.forEach(item -> {
-                DigitalObject digitalObject = item.getDigitalObject();
-                Map<String, DatastreamType> datastreamTypes = new HashMap<>();
-                digitalObject.getDatastream().stream().forEach(ds -> {
-                    datastreamTypes.put(ds.getID().toLowerCase(), ds);
-                });
-                for (String dsName : datastreamToUpdate) {
-                    if (datastreamTypes.containsKey(dsName.toLowerCase())) {
-                        DatastreamType type = datastreamTypes.get(dsName.toLowerCase());
-                        DatastreamVersionType dsVersion = type.getDatastreamVersion().get(0);
-                        if (dsVersion.getXmlContent() != null) {
-                            Element element = dsVersion.getXmlContent().getAny().get(0);
-                            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                            Source xmlSource = new DOMSource(element);
-                            Result outputTarget = new StreamResult(outputStream);
-                            try {
-                                TransformerFactory.newInstance().newTransformer().transform(xmlSource, outputTarget);
-                            } catch (TransformerException e) {
-                                throw new RuntimeException(e);
+                                String mimeType = akubraRepository.getDatastreamMetadata(item.getPid(), dsName).getMimetype();
+                                akubraRepository.updateXMLDatastream(item.getPid(), dsName, mimeType, new ByteArrayInputStream(outputStream.toByteArray()));
+
+                                String str = String.format("Datastream '%s' updated for object %s", dsName, item.getPid());
+                                LOGGER.info(str);
+
+                            } else if (dsVersion.getBinaryContent() != null) {
+                                throw new RuntimeException("Update of managed binary datastream content is not supported.");
+                            } else if (dsVersion.getContentLocation() != null) {
+                                String mimeType = akubraRepository.getDatastreamMetadata(item.getPid(), dsName).getMimetype();
+                                akubraRepository.updateExternalDatastream(item.getPid(), dsName, dsVersion.getContentLocation().getREF(), mimeType);
+
+                                String str = String.format("External referenced datastream '%s' updated for object %s", dsName, item.getPid());
+                                LOGGER.info(str);
                             }
-
-                            String mimeType = akubraRepository.getDatastreamMetadata(item.getPid(), dsName).getMimetype();
-                            akubraRepository.updateXMLDatastream(item.getPid(), dsName, mimeType, new ByteArrayInputStream(outputStream.toByteArray()));
-
-                            String str = String.format("Datastream '%s' updated for object %s", dsName, item.getPid());
-                            LOGGER.info(str);
-
-                        } else if (dsVersion.getBinaryContent() != null) {
-                            throw new RuntimeException("Update of managed binary datastream content is not supported.");
-                        } else if (dsVersion.getContentLocation() != null) {
-                            String mimeType = akubraRepository.getDatastreamMetadata(item.getPid(), dsName).getMimetype();
-                            akubraRepository.updateExternalDatastream(item.getPid(), dsName, dsVersion.getContentLocation().getREF(), mimeType);
-
-                            String str = String.format("External referenced datastream '%s' updated for object %s", dsName, item.getPid());
-                            LOGGER.info(str);
                         }
                     }
-                }
-            });
+                });
 
-            if (startIndexer) {
-                for (ImportInventoryItem scheduleItem : ScheduleStrategy.indexRoots.scheduleItems(importInventory)) {
-                    ImportInventoryItem.TypeOfSchedule schedule = scheduleItem.getIndexationPlanType();
+                if (startIndexer) {
+                    for (ImportInventoryItem scheduleItem : ScheduleStrategy.indexRoots.scheduleItems(importInventory)) {
+                        ImportInventoryItem.TypeOfSchedule schedule = scheduleItem.getIndexationPlanType();
 
-                    Map<String, String> payload = new HashMap<>();
-                    payload.put("pid", scheduleItem.getPid());
-                    payload.put("title", scheduleItem.getTitle());
-                    payload.put("type", "object");
-                    payload.put("ignoreInconsistentObjects", Boolean.toString(schedule == ImportInventoryItem.TypeOfSchedule.TREE));
+                        Map<String, String> payload = new HashMap<>();
+                        payload.put("pid", scheduleItem.getPid());
+                        payload.put("title", scheduleItem.getTitle());
+                        payload.put("type", "object");
+                        payload.put("ignoreInconsistentObjects", Boolean.toString(schedule == ImportInventoryItem.TypeOfSchedule.TREE));
 
-                    ScheduleSubProcess subProcess = new ScheduleSubProcess("new_indexer_index_object", payload);
-                    PluginContext pluginContext = PluginContextHolder.getContext();
-                    pluginContext.scheduleSubProcess(subProcess);
+                        ScheduleSubProcess subProcess = new ScheduleSubProcess("new_indexer_index_object", payload);
+                        PluginContext pluginContext = PluginContextHolder.getContext();
+                        pluginContext.scheduleSubProcess(subProcess);
+                    }
                 }
             }
+        }finally {
+           akubraRepository.shutdown();
         }
     }
 }

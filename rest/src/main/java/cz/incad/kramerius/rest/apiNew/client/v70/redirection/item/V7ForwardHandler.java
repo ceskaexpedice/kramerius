@@ -197,9 +197,16 @@ public class V7ForwardHandler extends V7RedirectHandler {
             String baseurl = this.forwardUrl();
             String url = baseurl + (baseurl.endsWith("/") ? "" : "/") + "api/cdk/v7.0/forward/item/" + this.pid
                     + "/streams/BIBLIO_MODS";
-            String modsString = super.cacheStringHit_PID_USER(url, this.pid, false, "mods", event);
+            boolean cacheEnabled = KConfiguration.getInstance().getConfiguration()
+                    .getBoolean("cdk.cache.bibliomods.enabled", false);
+            String modsString = cacheEnabled
+                    ? super.cacheStringHit_PID_USER(url, this.pid, false, "mods", event)
+                    : null;
             if (modsString == null) {
                 return buildForwardApacheResponseGET(url, apiKey(), null, this.pid, true, false, event, (data, mimeType) -> {
+                    if (!cacheEnabled) {
+                        return;
+                    }
                     CompletableFuture.runAsync(() -> {
                         try {
                             CDKRequestItem<String> cacheItem = (CDKRequestItem<String>) CDKRequestItemFactory.createCacheItem(
@@ -254,9 +261,22 @@ public class V7ForwardHandler extends V7RedirectHandler {
 
     @Override
     public Response requestsUserSpace(String token, String docType) throws ProxyHandlerException {
+        return requestsUserSpace(token, docType, null);
+    }
+
+    @Override
+    public Response requestsUserSpace(String token, String docType, String owner) throws ProxyHandlerException {
         String baseurl = this.forwardUrl();
         String url = baseurl + (baseurl.endsWith("/") ? "" : "/") + "api/cdk/v7.0/forward/userspace/" + token + "/" + docType;
-        return buildForwardApacheResponseGET(url, apiKey(), null, this.pid, true, true, null, null);
+        if (owner != null) url += "?owner=" + java.net.URLEncoder.encode(owner, java.nio.charset.StandardCharsets.UTF_8);
+        return buildForwardApacheStreamingResponseGET(url, apiKey(), null, true);
+    }
+
+    @Override
+    public Response requestsUserSpaceHead(String token, String docType) throws ProxyHandlerException {
+        String baseurl = this.forwardUrl();
+        String url = baseurl + (baseurl.endsWith("/") ? "" : "/") + "api/cdk/v7.0/forward/userspace/" + token + "/" + docType;
+        return buildForwardApacheResponseHEAD(apiKey(), url, null, this.pid, true, true);
     }
 
     @Override

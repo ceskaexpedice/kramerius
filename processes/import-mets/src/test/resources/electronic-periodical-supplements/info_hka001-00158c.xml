@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<info>
+    <created>2026-09-02T11:57:44.891Z</created>
+    <metadataversion>1.8</metadataversion>
+    <packageid>hka001-00158c</packageid>
+    <mainmets>mets_hka001-00158c.xml</mainmets>
+    <validation version="5.09">ProArc</validation>
+    <titleid type="issn">0862-9366</titleid>
+    <titleid type="ccnb">cnb000359763</titleid>
+    <titleid type="urnnbn">urn:nbn:cz:hka001-00158c</titleid>
+    <titleid type="urnnbn">urn:nbn:cz:hka001-001699</titleid>
+    <titleid type="urnnbn">urn:nbn:cz:hka001-00169a</titleid>
+    <creator>HKA001</creator>
+    <size>4911</size>
+    <itemlist itemtotal="6">
+        <item>/original/oc_hka001-00158c_issue_0001.pdf</item>
+        <item>/original/oc_hka001-00158c_suppl_0001.pdf</item>
+        <item>/original/oc_hka001-00158c_suppl_0002.pdf</item>
+        <item>/mets_hka001-00158c.xml</item>
+        <item>/md5_hka001-00158c.md5</item>
+        <item>/info_hka001-00158c.xml</item>
+    </itemlist>
+    <checksum type="md5" checksum="38536ae8ad47696e1304bb099f0f02a5">md5_hka001-00158c.md5</checksum>
+</info>

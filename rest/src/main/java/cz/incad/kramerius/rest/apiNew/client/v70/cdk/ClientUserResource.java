@@ -267,6 +267,11 @@ public class ClientUserResource {
     private Set<String> actionsForPid(String pid, ObjectPidsPath[] pidPaths, SecuredActions[] values) {
         Set<String> set = new LinkedHashSet<>();
         for (SecuredActions sa : values) {
+            if(pid.startsWith("cdk")){
+                set.add(sa.getFormalName());
+                continue;
+            }
+
             for (ObjectPidsPath pth : pidPaths) {
                 pth = pth.injectRepository();
                 RightsReturnObject actionAllowed = this.rightsResolver.isActionAllowed(userProvider.get(), sa.getFormalName(),pid,null,pth.injectRepository());
@@ -387,12 +392,13 @@ public class ClientUserResource {
     
     @GET
     @Path("auth/login")
-    public Response login(@QueryParam("redirect_uri") String redirectUri, @QueryParam("type") String type) {
+    public Response login(@QueryParam("redirect_uri") String redirectUri, @QueryParam("type") String type,
+                          @QueryParam("state") String state) {
         try {
             String path = WORKING_DIR + "/keycloak.json";
             String str = IOUtils.toString(new FileInputStream(path),"UTF-8");
             ClientKeycloakConfig cnf = ClientKeycloakConfig.load(new JSONObject(str));
-            URI uri = URI.create(cnf.loginKeycloak(redirectUri, type));
+            URI uri = URI.create(cnf.loginKeycloak(redirectUri, type, state));
             return Response.temporaryRedirect(uri).build();
         } catch (IOException e) {
             throw new GenericApplicationException(e.getMessage());

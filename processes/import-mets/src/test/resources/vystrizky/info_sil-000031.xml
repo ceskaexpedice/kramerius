@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<info>
+    <created>2026-11-10T09:39:20.499+01:00</created>
+    <metadataversion>0.1</metadataversion>
+    <packageid>sil-000031</packageid>
+    <mainmets>mets_sil-000031.xml</mainmets>
+    <validation version="5.15">ProArc</validation>
+    <titleid type="isbn">978-80-86188-73-7</titleid>
+    <titleid type="ccnb">cnb003345730</titleid>
+    <creator>Inovatika</creator>
+    <size>6725</size>
+    <itemlist itemtotal="8">
+        <item>/txt/txt_sil-000031_0001.txt</item>
+        <item>/usercopy/uc_sil-000031_0001.jp2</item>
+        <item>/alto/alto_sil-000031_0001.xml</item>
+        <item>/mastercopy/mc_sil-000031_0001.jp2</item>
+        <item>/amdsec/amd_mets_sil-000031_0001.xml</item>
+        <item>/mets_sil-000031.xml</item>
+        <item>/md5_sil-000031.md5</item>
+        <item>/info_sil-000031.xml</item>
+    </itemlist>
+    <checksum type="md5" checksum="a0b37ab16e05d2ff881f28f105c70906">md5_sil-000031.md5</checksum>
+</info>

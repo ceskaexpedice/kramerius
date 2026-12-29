@@ -116,10 +116,23 @@ public class PDFResource extends ClientApiResource {
 
     public ProxyItemHandler findRedirectHandler(String pid, String source) throws LexerException, IOException {
         if (source == null) {
-            source = documentSourceProvider.getDocumentSource(pid);
+            java.util.List<String> sources = documentSourceProvider.getDocumentSources(pid);
+            if (sources != null && !sources.isEmpty()) {
+                source = sources.stream().filter(instances::isEnabledInstance).findFirst().orElse(sources.get(0));
+            } else {
+                source = documentSourceProvider.getDocumentSource(pid);
+            }
         }
         OneInstance found = instances.find(source);
         if (found!= null) {
+            if (!found.isConnected()) {
+                org.json.JSONObject error = new org.json.JSONObject()
+                        .put("code", "source_disabled")
+                        .put("source", source)
+                        .put("message", "The requested source is currently disabled");
+                throw new WebApplicationException(Response.status(Response.Status.SERVICE_UNAVAILABLE)
+                        .type(MediaType.APPLICATION_JSON_TYPE).entity(error.toString()).build());
+            }
             String remoteAddress = IPAddressUtils.getRemoteAddress(this.requestProvider.get(), KConfiguration.getInstance().getConfiguration());
             ProxyItemHandler proxyHandler = found.createProxyItemHandler(this.userProvider.get(), this.apacheClient, null, this.solrAccess, source, pid, remoteAddress);
             return proxyHandler;

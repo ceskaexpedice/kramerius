@@ -21,6 +21,7 @@ public class ClientClosedRequestFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {
+        CriteriaLicenseUtils.currentThreadReturnObject.remove();
         try {
             chain.doFilter(req, res);
         } catch (IOException e) {
@@ -35,6 +36,8 @@ public class ClientClosedRequestFilter implements Filter {
             } else {
                 throw e;
             }
+        } finally {
+            CriteriaLicenseUtils.currentThreadReturnObject.remove();
         }
     }
 

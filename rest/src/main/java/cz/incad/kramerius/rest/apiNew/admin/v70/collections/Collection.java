@@ -42,6 +42,9 @@ public final class Collection {
     /** Content; pids of objects */
     public List<String> items;
     public List<CutItem> clippingItems;
+
+    /** Private collection notes, stored outside the public MODS metadata. */
+    public List<PrivateNote> privateNotes;
     
     
     public String author;
@@ -75,6 +78,7 @@ public final class Collection {
         
         this.thumbnailInfo = original.thumbnailInfo;
         this.clippingItems = original.clippingItems;
+        this.privateNotes = original.privateNotes == null ? null : new ArrayList<>(original.privateNotes);
     }
 
     public Collection(JSONObject definition) throws JSONException {
@@ -108,6 +112,14 @@ public final class Collection {
                 items.add(CutItem.fromJSONObject(clippingDef));
             }
             this.clippingItems = items;
+        }
+
+        if (definition.has("privateNotes")) {
+            JSONArray notes = definition.getJSONArray("privateNotes");
+            this.privateNotes = new ArrayList<>();
+            for (int i = 0; i < notes.length(); i++) {
+                this.privateNotes.add(PrivateNote.fromJson(notes.getJSONObject(i)));
+            }
         }
     }
 
@@ -158,7 +170,7 @@ public final class Collection {
         }
     }
 
-    Collection withUpdatedDataModifiableByClient(Collection updateSource) {
+    public Collection withUpdatedDataModifiableByClient(Collection updateSource) {
         Collection updated = new Collection(this);
         updated.names = updateSource.names;
         updated.descriptions = updateSource.descriptions;
@@ -167,6 +179,10 @@ public final class Collection {
         updated.standalone = updateSource.standalone;
         
         updated.author = updateSource.author;
+
+        if (updateSource.privateNotes != null) {
+            updated.privateNotes = new ArrayList<>(updateSource.privateNotes);
+        }
         
         return updated;
     }
@@ -208,7 +224,45 @@ public final class Collection {
             });
             json.put("clippingitems", jsonArr);
         }
+        if (this.privateNotes != null) {
+            JSONArray notes = new JSONArray();
+            this.privateNotes.forEach(note -> notes.put(note.toJson()));
+            json.put("privateNotes", notes);
+        }
         return json;
+    }
+
+    public static final class PrivateNote {
+        public final String user;
+        public final String date;
+        public final String text;
+
+        public PrivateNote(String user, String date, String text) {
+            this.user = user;
+            this.date = date;
+            this.text = text;
+        }
+
+        static PrivateNote fromJson(JSONObject json) throws JSONException {
+            return new PrivateNote(json.getString("user"), json.getString("date"), json.getString("text"));
+        }
+
+        JSONObject toJson() {
+            return new JSONObject().put("user", user).put("date", date).put("text", text);
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            if (this == other) return true;
+            if (!(other instanceof PrivateNote)) return false;
+            PrivateNote that = (PrivateNote) other;
+            return Objects.equals(user, that.user) && Objects.equals(date, that.date) && Objects.equals(text, that.text);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(user, date, text);
+        }
     }
 
     private void simpleMapToObj(JSONObject json, String masterKey, Map<String, String> map) {

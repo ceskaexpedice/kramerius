@@ -20,6 +20,8 @@ import cz.incad.kramerius.rest.api.k5.client.pdf.PDFResourceBadRequestException;
 import cz.incad.kramerius.security.*;
 import cz.incad.kramerius.security.SecurityException;
 import cz.incad.kramerius.service.TextsService;
+import cz.incad.kramerius.statistics.AccessLogFields;
+import cz.incad.kramerius.statistics.ImageAccessKind;
 import cz.incad.kramerius.statistics.ReportedAction;
 import cz.incad.kramerius.statistics.accesslogs.AggregatedAccessLogs;
 import cz.incad.kramerius.utils.FedoraUtils;
@@ -92,11 +94,6 @@ public class AbstractPDFResource {
     @Inject
     SimplePDFService simplePdfService;
 
-
-    @Inject
-    MostDesirable mostDesirable;
-
-
     @Inject
     RightsResolver rightsResolver;
 
@@ -126,7 +123,6 @@ public class AbstractPDFResource {
 
             // most desirable
             for (String p : pids) {
-                this.mostDesirable.saveAccess(p, new Date());
                 reportAccess(p);
             }
 
@@ -171,7 +167,6 @@ public class AbstractPDFResource {
 
             checkRenderedPDFDoc(rdoc);
 
-            this.mostDesirable.saveAccess(pid, new Date());
             for (AbstractPage p : rdoc.getPages()) {
                 reportAccess(p.getUuid());
             }
@@ -249,7 +244,8 @@ public class AbstractPDFResource {
 
     private void reportAccess(String pid) {
         try {
-            this.statisticsAccessLog.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM, ReportedAction.PDF.name());
+            this.statisticsAccessLog.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM, ReportedAction.PDF.name(),
+                    AccessLogFields.kind(ImageAccessKind.PDF_PAGE));
         } catch (Exception e) {
             LOGGER.log(Level.WARNING, "Can't write statistic records for " + pid, e);
         }

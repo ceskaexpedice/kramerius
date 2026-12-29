@@ -40,6 +40,9 @@ import javax.xml.xpath.XPathExpressionException;
 
 import com.google.inject.name.Named;
 import cz.incad.kramerius.rest.apiNew.client.v70.ZoomifyHelper;
+import cz.incad.kramerius.statistics.ReportedAction;
+import cz.incad.kramerius.statistics.AccessLogFields;
+import cz.incad.kramerius.statistics.ImageAccessKind;
 import cz.incad.kramerius.statistics.accesslogs.AggregatedAccessLogs;
 import org.antlr.stringtemplate.StringTemplate;
 import org.w3c.dom.Document;
@@ -51,7 +54,6 @@ import com.google.inject.Provider;
 
 import cz.incad.Kramerius.AbstractImageServlet;
 import cz.incad.Kramerius.imaging.utils.ZoomChangeFromReplicated;
-import cz.incad.kramerius.MostDesirable;
 import cz.incad.kramerius.ObjectPidsPath;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.imaging.DeepZoomCacheService;
@@ -94,10 +96,6 @@ public class ZoomifyServlet extends AbstractImageServlet {
     @Inject
     @Named("new-index")
     SolrAccess solrAccess;
-    
-    @Inject
-    MostDesirable mostDesirable;
-
     
     @Override
     public ScalingMethod getScalingMethod() {
@@ -165,7 +163,6 @@ public class ZoomifyServlet extends AbstractImageServlet {
 
         setDateHaders(pid,FedoraUtils.IMG_FULL_STREAM, resp);
         setResponseCode(pid,FedoraUtils.IMG_FULL_STREAM, req, resp);
-        mostDesirable.saveAccess(pid, new java.util.Date());
 
         String relsExtUrl = akubraRepository.re().getTilesUrl(pid);
         if (relsExtUrl != null) {
@@ -366,7 +363,8 @@ public class ZoomifyServlet extends AbstractImageServlet {
 
     private void reportAccess(String pid) {
         try {
-            this.aggregatedAccessLogs.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM);
+            this.aggregatedAccessLogs.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM, ReportedAction.READ.name(),
+                    AccessLogFields.kind(ImageAccessKind.ZOOMIFY_DESCRIPTOR));
         } catch (Exception e) {
             LOGGER.log(Level.WARNING, "Can't write statistic records for " + pid, e);
         }

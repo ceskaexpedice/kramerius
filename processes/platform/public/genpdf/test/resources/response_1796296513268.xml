@@ -1,0 +1,1045 @@
+<?xml version="1.0" encoding="utf-8"?>
+  <alto xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v2# http://www.loc.gov/standards/alto/v2/alto-2-0.xsd" xmlns="http://www.loc.gov/standards/alto/ns-v2#">
+    <Description>
+      <MeasurementUnit>pixel</MeasurementUnit>
+      <sourceImageInformation>
+        <fileName>0018.tif</fileName>
+      </sourceImageInformation>
+      <OCRProcessing ID="Processing">
+        <ocrProcessingStep>
+          <processingStepSettings>Image Resolution:400</processingStepSettings>
+          <processingSoftware>
+            <softwareCreator>I2S</softwareCreator>
+            <softwareName>Limb</softwareName>
+            <softwareVersion>4.3.0.0</softwareVersion>
+            <applicationDescription>Abbyy11 OCR Engine</applicationDescription>
+          </processingSoftware>
+        </ocrProcessingStep>
+      </OCRProcessing>
+    </Description>
+    <Styles>
+      <TextStyle ID="StyleId-0" FONTSIZE="9" FONTFAMILY="Times New Roman" />
+      <TextStyle ID="StyleId-1" FONTSIZE="7" FONTFAMILY="Times New Roman" />
+    </Styles>
+    <Layout>
+      <Page ID="P17" PHYSICAL_IMG_NR="17" HEIGHT="3100" WIDTH="2020" ACCURACY="0.8718735" QUALITY_DETAIL="479 words, 2808 chars, 2515 with recognition greater than 50% (89,57%)">
+        <TopMargin ID="P17_TM00001" HPOS="0" VPOS="0" WIDTH="2020" HEIGHT="169" />
+        <LeftMargin ID="P17_LM00001" HPOS="0" VPOS="169" WIDTH="96" HEIGHT="2706" />
+        <RightMargin ID="P17_RM00001" HPOS="1960" VPOS="169" WIDTH="0" HEIGHT="2706" />
+        <BottomMargin ID="P17_BM00001" HPOS="0" VPOS="2875" WIDTH="2020" HEIGHT="225" />
+        <PrintSpace ID="P17_PS00001" HPOS="96" VPOS="169" WIDTH="1924" HEIGHT="2706">
+          <TextBlock ID="P17_TB00001" HPOS="96" VPOS="169" WIDTH="1864" HEIGHT="2606" IDNEXT="P17_TB00002">
+            <TextLine ID="P17_TL00001" HPOS="110" VPOS="177" WIDTH="1838" HEIGHT="47">
+              <String ID="P17_S00001" HPOS="110" VPOS="178" WIDTH="74" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="tak" WC="0.813333333" CC="050" />
+              <SP ID="P17_SP00001" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00002" HPOS="216" VPOS="178" WIDTH="192" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="získával" WC="0.85875" CC="00003061" />
+              <SP ID="P17_SP00002" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00003" HPOS="442" VPOS="179" WIDTH="154" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="dojem," WC="0.8466667" CC="405000" />
+              <SP ID="P17_SP00003" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00004" HPOS="629" VPOS="179" WIDTH="47" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="že" WC="0.825" CC="30" />
+              <SP ID="P17_SP00004" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00005" HPOS="709" VPOS="188" WIDTH="49" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="ve" WC="0.975" CC="00" />
+              <SP ID="P17_SP00005" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00006" HPOS="790" VPOS="178" WIDTH="258" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="jmenované" WC="0.8811111" CC="400000005" />
+              <SP ID="P17_SP00006" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00007" HPOS="1081" VPOS="178" WIDTH="181" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="lokalitě" WC="0.80625" CC="50050102" />
+              <SP ID="P17_SP00007" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00008" HPOS="1296" VPOS="179" WIDTH="101" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="není" WC="0.9125" CC="0011" />
+              <SP ID="P17_SP00008" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00009" HPOS="1430" VPOS="177" WIDTH="96" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="vůle" WC="0.7475" CC="0360" />
+              <SP ID="P17_SP00009" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00010" HPOS="1560" VPOS="180" WIDTH="171" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="pomoci" WC="0.9066667" CC="000005" />
+              <SP ID="P17_SP00010" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00011" HPOS="1765" VPOS="179" WIDTH="183" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="postiže-" WC="0.90375" CC="00005002" />
+            </TextLine>
+            <TextLine ID="P17_TL00002" HPOS="110" VPOS="231" WIDTH="1837" HEIGHT="47">
+              <String ID="P17_S00012" HPOS="110" VPOS="233" WIDTH="99" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="ným" WC="0.8" CC="060" />
+              <SP ID="P17_SP00011" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00013" HPOS="244" VPOS="231" WIDTH="238" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="krajanům." WC="0.73" CC="067050301" />
+              <SP ID="P17_SP00012" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00014" HPOS="516" VPOS="233" WIDTH="55" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="To" WC="0.78" CC="40" />
+              <SP ID="P17_SP00013" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00015" HPOS="603" VPOS="232" WIDTH="297" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="samozřejmě," WC="0.87" CC="07000004020" />
+              <SP ID="P17_SP00014" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00016" HPOS="934" VPOS="233" WIDTH="72" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="jak" WC="0.636666656" CC="460" />
+              <SP ID="P17_SP00015" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00017" HPOS="1040" VPOS="235" WIDTH="107" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="jsme" WC="0.865" CC="4000" />
+              <SP ID="P17_SP00016" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00018" HPOS="1181" VPOS="232" WIDTH="170" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="později" WC="0.7814286" CC="0502430" />
+              <SP ID="P17_SP00017" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00019" HPOS="1385" VPOS="233" WIDTH="162" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="zjistili," WC="0.9088889" CC="040000300" />
+              <SP ID="P17_SP00018" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00020" HPOS="1582" VPOS="233" WIDTH="157" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="nebyla" WC="0.908333361" CC="401000" />
+              <SP ID="P17_SP00019" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00021" HPOS="1773" VPOS="235" WIDTH="174" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="pravda." WC="0.9742857" CC="0100000" />
+            </TextLine>
+            <TextLine ID="P17_TL00003" HPOS="215" VPOS="285" WIDTH="1732" HEIGHT="46">
+              <String ID="P17_S00022" HPOS="215" VPOS="286" WIDTH="136" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="Město" WC="0.882" CC="05000" />
+              <SP ID="P17_SP00020" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00023" HPOS="389" VPOS="287" WIDTH="107" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="jsme" WC="0.8525" CC="4001" />
+              <SP ID="P17_SP00021" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00024" HPOS="534" VPOS="285" WIDTH="219" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="navštívili" WC="0.821" CC="0400010541" />
+              <SP ID="P17_SP00022" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00025" HPOS="792" VPOS="286" WIDTH="169" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="celkem" WC="0.928333342" CC="004000" />
+              <SP ID="P17_SP00023" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00026" HPOS="1000" VPOS="286" WIDTH="167" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="třikrát." WC="0.7775" CC="00505600" />
+              <SP ID="P17_SP00024" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00027" HPOS="1207" VPOS="286" WIDTH="162" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="Poprvé" WC="0.776666641" CC="220305" />
+              <SP ID="P17_SP00025" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00028" HPOS="1408" VPOS="288" WIDTH="43" HEIGHT="42" STYLEREFS="StyleId-0" CONTENT="to" WC="1" CC="00" />
+              <SP ID="P17_SP00026" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00029" HPOS="1488" VPOS="286" WIDTH="99" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="bylo" WC="0.65" CC="7042" />
+              <SP ID="P17_SP00027" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00030" HPOS="1626" VPOS="288" WIDTH="64" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="asi" WC="0.646666646" CC="604" />
+              <SP ID="P17_SP00028" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00031" HPOS="1729" VPOS="285" WIDTH="72" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="půl" WC="0.803333342" CC="005" />
+              <SP ID="P17_SP00029" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00032" HPOS="1840" VPOS="288" WIDTH="107" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="roku" WC="0.9075" CC="3000" />
+            </TextLine>
+            <TextLine ID="P17_TL00004" HPOS="112" VPOS="339" WIDTH="1837" HEIGHT="47">
+              <String ID="P17_S00033" HPOS="112" VPOS="340" WIDTH="104" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="před" WC="0.9875" CC="0000" />
+              <SP ID="P17_SP00030" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00034" HPOS="244" VPOS="340" WIDTH="294" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="přesídlením." WC="0.93416667" CC="000020100004" />
+              <SP ID="P17_SP00031" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00035" HPOS="565" VPOS="339" WIDTH="133" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="Cílem" WC="0.824" CC="20600" />
+              <SP ID="P17_SP00032" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00036" HPOS="724" VPOS="340" WIDTH="89" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="této" WC="0.92" CC="0300" />
+              <SP ID="P17_SP00033" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00037" HPOS="841" VPOS="339" WIDTH="209" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="návštěvy" WC="0.83875" CC="06000600" />
+              <SP ID="P17_SP00034" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00038" HPOS="1076" VPOS="340" WIDTH="99" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="bylo" WC="0.7325" CC="5050" />
+              <SP ID="P17_SP00035" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00039" HPOS="1202" VPOS="341" WIDTH="133" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="zjistit" WC="0.832857132" CC="0350020" />
+              <SP ID="P17_SP00036" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00040" HPOS="1363" VPOS="340" WIDTH="159" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="názory" WC="0.896666646" CC="000060" />
+              <SP ID="P17_SP00037" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00041" HPOS="1550" VPOS="340" WIDTH="205" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="místních" WC="0.99375" CC="00000000" />
+              <SP ID="P17_SP00038" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00042" HPOS="1782" VPOS="339" WIDTH="167" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="občanů" WC="0.7916667" CC="014500" />
+            </TextLine>
+            <TextLine ID="P17_TL00005" HPOS="112" VPOS="393" WIDTH="1837" HEIGHT="47">
+              <String ID="P17_S00043" HPOS="112" VPOS="402" WIDTH="54" HEIGHT="27" STYLEREFS="StyleId-0" CONTENT="na" WC="0.785" CC="04" />
+              <SP ID="P17_SP00039" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00044" HPOS="207" VPOS="394" WIDTH="290" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="přesídlovací" WC="0.935" CC="000000200400" />
+              <SP ID="P17_SP00040" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00045" HPOS="537" VPOS="394" WIDTH="98" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="akci" WC="0.91" CC="1002" />
+              <SP ID="P17_SP00041" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00046" HPOS="676" VPOS="403" WIDTH="23" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="a" WC="0.36" CC="6" />
+              <SP ID="P17_SP00042" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00047" HPOS="741" VPOS="396" WIDTH="141" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="postoj" WC="0.826666653" CC="021006" />
+              <SP ID="P17_SP00043" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00048" HPOS="925" VPOS="394" WIDTH="53" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="ke" WC="1" CC="00" />
+              <SP ID="P17_SP00044" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00049" HPOS="1020" VPOS="393" WIDTH="239" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="krajanům," WC="0.8377778" CC="003602010" />
+              <SP ID="P17_SP00045" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00050" HPOS="1301" VPOS="393" WIDTH="135" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="chtěli" WC="0.78" CC="020442" />
+              <SP ID="P17_SP00046" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00051" HPOS="1477" VPOS="396" WIDTH="106" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="jsme" WC="0.855" CC="5000" />
+              <SP ID="P17_SP00047" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00052" HPOS="1625" VPOS="395" WIDTH="140" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="získat" WC="0.9433333" CC="020010" />
+              <SP ID="P17_SP00048" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00053" HPOS="1807" VPOS="395" WIDTH="142" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="jakýsi" WC="0.695" CC="650600" />
+            </TextLine>
+            <TextLine ID="P17_TL00006" HPOS="113" VPOS="447" WIDTH="1837" HEIGHT="47">
+              <String ID="P17_S00054" HPOS="113" VPOS="448" WIDTH="127" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="obraz" WC="0.594" CC="25750" />
+              <SP ID="P17_SP00049" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00055" HPOS="265" VPOS="449" WIDTH="194" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="krajana," WC="0.755" CC="05034050" />
+              <SP ID="P17_SP00050" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00056" HPOS="485" VPOS="448" WIDTH="74" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="tak" WC="0.886666656" CC="030" />
+              <SP ID="P17_SP00051" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00057" HPOS="585" VPOS="448" WIDTH="71" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="jak" WC="0.613333344" CC="650" />
+              <SP ID="P17_SP00052" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00058" HPOS="681" VPOS="457" WIDTH="46" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+              <SP ID="P17_SP00053" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00059" HPOS="753" VPOS="447" WIDTH="230" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="nejčastěji" WC="0.835" CC="0044000240" />
+              <SP ID="P17_SP00054" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00060" HPOS="1010" VPOS="449" WIDTH="196" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="objevuje" WC="0.79625" CC="05410040" />
+              <SP ID="P17_SP00055" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00061" HPOS="1231" VPOS="457" WIDTH="50" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="ve" WC="0.97" CC="00" />
+              <SP ID="P17_SP00056" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00062" HPOS="1306" VPOS="448" WIDTH="171" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="vědomí" WC="0.923333347" CC="030000" />
+              <SP ID="P17_SP00057" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00063" HPOS="1502" VPOS="448" WIDTH="89" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="lidí." WC="0.82" CC="53000" />
+              <SP ID="P17_SP00058" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00064" HPOS="1619" VPOS="449" WIDTH="140" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="Druhé" WC="0.752" CC="02062" />
+              <SP ID="P17_SP00059" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00065" HPOS="1784" VPOS="449" WIDTH="166" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="šetření" WC="0.952857137" CC="0000003" />
+            </TextLine>
+            <TextLine ID="P17_TL00007" HPOS="112" VPOS="501" WIDTH="1838" HEIGHT="46">
+              <String ID="P17_S00066" HPOS="112" VPOS="502" WIDTH="98" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="bylo" WC="0.785" CC="5020" />
+              <SP ID="P17_SP00060" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00067" HPOS="241" VPOS="501" WIDTH="276" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="realizováno" WC="0.907272756" CC="00504000000" />
+              <SP ID="P17_SP00061" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00068" HPOS="548" VPOS="512" WIDTH="23" HEIGHT="34" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00062" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00069" HPOS="603" VPOS="502" WIDTH="108" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="době" WC="0.7525" CC="0125" />
+              <SP ID="P17_SP00063" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00070" HPOS="742" VPOS="501" WIDTH="259" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="usídlování," WC="0.813636363" CC="00405200502" />
+              <SP ID="P17_SP00064" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00071" HPOS="1034" VPOS="502" WIDTH="86" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="kdy" WC="1" CC="000" />
+              <SP ID="P17_SP00065" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00072" HPOS="1151" VPOS="502" WIDTH="239" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="rozhovory" WC="0.9633333" CC="000200000" />
+              <SP ID="P17_SP00066" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00073" HPOS="1423" VPOS="502" WIDTH="72" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="jak" WC="0.626666665" CC="460" />
+              <SP ID="P17_SP00067" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00074" HPOS="1525" VPOS="511" WIDTH="19" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="s" WC="0.79" CC="2" />
+              <SP ID="P17_SP00068" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00075" HPOS="1576" VPOS="502" WIDTH="266" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="příchozími," WC="0.9190909" CC="00000005002" />
+              <SP ID="P17_SP00069" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00076" HPOS="1874" VPOS="503" WIDTH="76" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="tak" WC="0.81" CC="050" />
+            </TextLine>
+            <TextLine ID="P17_TL00008" HPOS="110" VPOS="554" WIDTH="1840" HEIGHT="47">
+              <String ID="P17_S00077" HPOS="110" VPOS="564" WIDTH="47" HEIGHT="27" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+              <SP ID="P17_SP00070" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00078" HPOS="189" VPOS="554" WIDTH="322" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="starousedlíky" WC="0.896153867" CC="0040020005000" />
+              <SP ID="P17_SP00071" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00079" HPOS="544" VPOS="555" WIDTH="100" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="byly" WC="0.93" CC="1000" />
+              <SP ID="P17_SP00072" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00080" HPOS="678" VPOS="554" WIDTH="277" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="zjišťováním" WC="0.8881818" CC="04300000040" />
+              <SP ID="P17_SP00073" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00081" HPOS="990" VPOS="554" WIDTH="145" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="pocitů" WC="0.9916667" CC="000000" />
+              <SP ID="P17_SP00074" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00082" HPOS="1168" VPOS="565" WIDTH="24" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="a" WC="0.59" CC="4" />
+              <SP ID="P17_SP00075" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00083" HPOS="1226" VPOS="555" WIDTH="131" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="nálad" WC="0.894" CC="00500" />
+              <SP ID="P17_SP00076" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00084" HPOS="1390" VPOS="556" WIDTH="321" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="vyplývajících" WC="0.843076944" CC="0000004500505" />
+              <SP ID="P17_SP00077" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00085" HPOS="1744" VPOS="565" WIDTH="21" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="z" WC="1" CC="0" />
+              <SP ID="P17_SP00078" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00086" HPOS="1798" VPOS="556" WIDTH="152" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="tohoto" WC="0.975" CC="000000" />
+            </TextLine>
+            <TextLine ID="P17_TL00009" HPOS="112" VPOS="608" WIDTH="1837" HEIGHT="47">
+              <String ID="P17_S00087" HPOS="112" VPOS="609" WIDTH="114" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="aktu." WC="1" CC="00000" />
+              <SP ID="P17_SP00079" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00088" HPOS="261" VPOS="609" WIDTH="112" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="Třetí" WC="0.844" CC="00033" />
+              <SP ID="P17_SP00080" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00089" HPOS="406" VPOS="609" WIDTH="206" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="návštěva" WC="0.89875" CC="00000205" />
+              <SP ID="P17_SP00081" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00090" HPOS="646" VPOS="618" WIDTH="46" HEIGHT="28" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+              <SP ID="P17_SP00082" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00091" HPOS="724" VPOS="608" WIDTH="277" HEIGHT="38" STYLEREFS="StyleId-0" CONTENT="uskutečnila" WC="0.8727273" CC="00000230340" />
+              <SP ID="P17_SP00083" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00092" HPOS="1033" VPOS="610" WIDTH="160" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="zhruba" WC="0.8283333" CC="005040" />
+              <SP ID="P17_SP00084" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00093" HPOS="1228" VPOS="609" WIDTH="71" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="půl" WC="1" CC="000" />
+              <SP ID="P17_SP00085" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00094" HPOS="1332" VPOS="610" WIDTH="108" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="roku" WC="0.84" CC="6000" />
+              <SP ID="P17_SP00086" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00095" HPOS="1474" VPOS="619" WIDTH="53" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="po" WC="0.86" CC="02" />
+              <SP ID="P17_SP00087" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00096" HPOS="1562" VPOS="609" WIDTH="250" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="přesídlení," WC="0.926363647" CC="00000000600" />
+              <SP ID="P17_SP00088" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00097" HPOS="1846" VPOS="610" WIDTH="103" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="tedy" WC="1" CC="0000" />
+            </TextLine>
+            <TextLine ID="P17_TL00010" HPOS="112" VPOS="662" WIDTH="1837" HEIGHT="47">
+              <String ID="P17_S00098" HPOS="112" VPOS="673" WIDTH="24" HEIGHT="26" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00089" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00099" HPOS="164" VPOS="664" WIDTH="120" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="době," WC="0.662" CC="03760" />
+              <SP ID="P17_SP00090" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00100" HPOS="317" VPOS="664" WIDTH="84" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="kdy" WC="1" CC="000" />
+              <SP ID="P17_SP00091" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00101" HPOS="432" VPOS="666" WIDTH="38" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="je" WC="0.8" CC="40" />
+              <SP ID="P17_SP00092" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00102" HPOS="501" VPOS="664" WIDTH="54" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="již" WC="0.81" CC="301" />
+              <SP ID="P17_SP00093" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00103" HPOS="585" VPOS="664" WIDTH="154" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="možno" WC="1" CC="00000" />
+              <SP ID="P17_SP00094" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00104" HPOS="768" VPOS="663" WIDTH="185" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="určitým" WC="0.9085714" CC="0410000" />
+              <SP ID="P17_SP00095" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00105" HPOS="983" VPOS="662" WIDTH="232" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="způsobem" WC="0.985" CC="00000100" />
+              <SP ID="P17_SP00096" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00106" HPOS="1245" VPOS="664" WIDTH="226" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="zhodnotit" WC="1" CC="000000000" />
+              <SP ID="P17_SP00097" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00107" HPOS="1501" VPOS="663" WIDTH="252" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="zkušenosti" WC="0.97" CC="0000000300" />
+              <SP ID="P17_SP00098" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00108" HPOS="1782" VPOS="673" WIDTH="21" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="z" WC="0.55" CC="4" />
+              <SP ID="P17_SP00099" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00109" HPOS="1834" VPOS="666" WIDTH="115" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="post-" WC="0.9" CC="04000" />
+            </TextLine>
+            <TextLine ID="P17_TL00011" HPOS="112" VPOS="717" WIDTH="545" HEIGHT="46">
+              <String ID="P17_S00110" HPOS="112" VPOS="717" WIDTH="347" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="reemigračního" WC="0.808461547" CC="4000145500201" />
+              <SP ID="P17_SP00100" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00111" HPOS="491" VPOS="718" WIDTH="166" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="období." WC="0.8057143" CC="0600600" />
+            </TextLine>
+            <TextLine ID="P17_TL00012" HPOS="217" VPOS="771" WIDTH="1732" HEIGHT="46">
+              <String ID="P17_S00112" HPOS="217" VPOS="772" WIDTH="82" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="Zde" WC="1" CC="000" />
+              <SP ID="P17_SP00101" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00113" HPOS="335" VPOS="772" WIDTH="110" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="bych" WC="0.8" CC="2005" />
+              <SP ID="P17_SP00102" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00114" HPOS="480" VPOS="781" WIDTH="46" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+              <SP ID="P17_SP00103" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00115" HPOS="562" VPOS="772" WIDTH="117" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="chtěl" WC="0.874" CC="00060" />
+              <SP ID="P17_SP00104" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00116" HPOS="714" VPOS="773" WIDTH="151" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="zmínit" WC="0.86" CC="500020" />
+              <SP ID="P17_SP00105" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00117" HPOS="901" VPOS="782" WIDTH="23" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="o" WC="0.95" CC="0" />
+              <SP ID="P17_SP00106" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00118" HPOS="960" VPOS="772" WIDTH="122" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="první" WC="0.948" CC="00002" />
+              <SP ID="P17_SP00107" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00119" HPOS="1118" VPOS="772" WIDTH="218" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="návštěvě," WC="0.8744444" CC="000005050" />
+              <SP ID="P17_SP00108" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00120" HPOS="1373" VPOS="772" WIDTH="101" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="tedy" WC="0.935" CC="2000" />
+              <SP ID="P17_SP00109" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00121" HPOS="1511" VPOS="772" WIDTH="105" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="před" WC="1" CC="0000" />
+              <SP ID="P17_SP00110" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00122" HPOS="1653" VPOS="771" WIDTH="296" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="přesídlením." WC="0.966666639" CC="000020000100" />
+            </TextLine>
+            <TextLine ID="P17_TL00013" HPOS="110" VPOS="824" WIDTH="1841" HEIGHT="46">
+              <String ID="P17_S00123" HPOS="110" VPOS="825" WIDTH="180" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="Formou" WC="0.978333354" CC="000000" />
+              <SP ID="P17_SP00111" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00124" HPOS="340" VPOS="825" WIDTH="348" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="dotazníkového" WC="0.9323077" CC="0100000000600" />
+              <SP ID="P17_SP00112" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00125" HPOS="739" VPOS="824" WIDTH="164" HEIGHT="38" STYLEREFS="StyleId-0" CONTENT="šetření" WC="0.9885714" CC="0000000" />
+              <SP ID="P17_SP00113" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00126" HPOS="954" VPOS="824" WIDTH="376" HEIGHT="38" STYLEREFS="StyleId-0" CONTENT="kombinovaného" WC="0.900769234" CC="0304001000100" />
+              <SP ID="P17_SP00114" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00127" HPOS="1380" VPOS="835" WIDTH="20" HEIGHT="27" STYLEREFS="StyleId-0" CONTENT="s" WC="1" CC="0" />
+              <SP ID="P17_SP00115" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00128" HPOS="1450" VPOS="825" WIDTH="211" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="řízenými" WC="1" CC="00000000" />
+              <SP ID="P17_SP00116" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00129" HPOS="1711" VPOS="825" WIDTH="240" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="rozhovory" WC="0.983333349" CC="100000000" />
+            </TextLine>
+            <TextLine ID="P17_TL00014" HPOS="112" VPOS="879" WIDTH="1837" HEIGHT="47">
+              <String ID="P17_S00130" HPOS="112" VPOS="882" WIDTH="106" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="jsme" WC="0.845" CC="6000" />
+              <SP ID="P17_SP00117" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00131" HPOS="245" VPOS="889" WIDTH="46" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+              <SP ID="P17_SP00118" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00132" HPOS="318" VPOS="879" WIDTH="169" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="snažili," WC="0.81125" CC="00300550" />
+              <SP ID="P17_SP00119" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00133" HPOS="514" VPOS="881" WIDTH="73" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="jak" WC="0.61" CC="650" />
+              <SP ID="P17_SP00120" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00134" HPOS="615" VPOS="880" WIDTH="54" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="již" WC="0.8066667" CC="500" />
+              <SP ID="P17_SP00121" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00135" HPOS="696" VPOS="880" WIDTH="99" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="bylo" WC="0.79" CC="3050" />
+              <SP ID="P17_SP00122" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00136" HPOS="823" VPOS="880" WIDTH="209" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="uvedeno," WC="0.95375" CC="00000003" />
+              <SP ID="P17_SP00123" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00137" HPOS="1060" VPOS="880" WIDTH="334" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="rekonstruovat" WC="0.9307692" CC="4000000102000" />
+              <SP ID="P17_SP00124" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00138" HPOS="1423" VPOS="880" WIDTH="127" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="obraz" WC="0.684" CC="04650" />
+              <SP ID="P17_SP00125" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00139" HPOS="1578" VPOS="880" WIDTH="183" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="krajana" WC="0.6942857" CC="0554005" />
+              <SP ID="P17_SP00126" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00140" HPOS="1789" VPOS="888" WIDTH="23" HEIGHT="38" STYLEREFS="StyleId-0" CONTENT="a" WC="0.6" CC="4" />
+              <SP ID="P17_SP00127" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00141" HPOS="1840" VPOS="889" WIDTH="21" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="z" WC="0.86" CC="1" />
+              <SP ID="P17_SP00128" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00142" HPOS="1888" VPOS="882" WIDTH="61" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="to-" WC="0.826666653" CC="310" />
+            </TextLine>
+            <TextLine ID="P17_TL00015" HPOS="111" VPOS="932" WIDTH="1838" HEIGHT="47">
+              <String ID="P17_S00143" HPOS="111" VPOS="934" WIDTH="54" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="ho" WC="1" CC="00" />
+              <SP ID="P17_SP00129" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00144" HPOS="196" VPOS="934" WIDTH="262" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="vyplývající" WC="0.917272747" CC="00020003003" />
+              <SP ID="P17_SP00130" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00145" HPOS="489" VPOS="935" WIDTH="152" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="možné" WC="0.938" CC="00003" />
+              <SP ID="P17_SP00131" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00146" HPOS="673" VPOS="935" WIDTH="172" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="dopady" WC="0.901666641" CC="000500" />
+              <SP ID="P17_SP00132" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00147" HPOS="876" VPOS="944" WIDTH="55" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="na" WC="0.765" CC="04" />
+              <SP ID="P17_SP00133" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00148" HPOS="961" VPOS="934" WIDTH="156" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="soužití" WC="0.9514286" CC="0000200" />
+              <SP ID="P17_SP00134" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00149" HPOS="1148" VPOS="935" WIDTH="110" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="obou" WC="0.9425" CC="0200" />
+              <SP ID="P17_SP00135" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00150" HPOS="1287" VPOS="934" WIDTH="171" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="skupin." WC="0.88" CC="0000503" />
+              <SP ID="P17_SP00136" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00151" HPOS="1490" VPOS="933" WIDTH="59" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="Dá" WC="0.71" CC="05" />
+              <SP ID="P17_SP00137" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00152" HPOS="1580" VPOS="942" WIDTH="47" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+              <SP ID="P17_SP00138" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00153" HPOS="1658" VPOS="932" WIDTH="91" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="říci," WC="0.97" CC="01000" />
+              <SP ID="P17_SP00139" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00154" HPOS="1782" VPOS="933" WIDTH="47" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="že" WC="1" CC="00" />
+              <SP ID="P17_SP00140" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00155" HPOS="1858" VPOS="936" WIDTH="91" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="toto" WC="0.865" CC="3001" />
+            </TextLine>
+            <TextLine ID="P17_TL00016" HPOS="109" VPOS="985" WIDTH="1841" HEIGHT="48">
+              <String ID="P17_S00156" HPOS="109" VPOS="987" WIDTH="163" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="šetření" WC="0.932857156" CC="0000040" />
+              <SP ID="P17_SP00141" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00157" HPOS="315" VPOS="988" WIDTH="192" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="přineslo" WC="0.835" CC="00630003" />
+              <SP ID="P17_SP00142" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00158" HPOS="551" VPOS="988" WIDTH="168" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="nejvíce" WC="0.9057143" CC="0060000" />
+              <SP ID="P17_SP00143" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00159" HPOS="763" VPOS="988" WIDTH="155" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="otázek" WC="1" CC="000000" />
+              <SP ID="P17_SP00144" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00160" HPOS="961" VPOS="996" WIDTH="23" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="a" WC="0.39" CC="6" />
+              <SP ID="P17_SP00145" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00161" HPOS="1027" VPOS="987" WIDTH="270" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="zajímavých" WC="0.797" CC="0640030005" />
+              <SP ID="P17_SP00146" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00162" HPOS="1341" VPOS="985" WIDTH="203" HEIGHT="48" STYLEREFS="StyleId-0" CONTENT="podnětů," WC="0.88125" CC="00005201" />
+              <SP ID="P17_SP00147" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00163" HPOS="1589" VPOS="987" WIDTH="123" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="které" WC="0.938" CC="00011" />
+              <SP ID="P17_SP00148" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00164" HPOS="1754" VPOS="988" WIDTH="53" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="by" WC="0.66" CC="60" />
+              <SP ID="P17_SP00149" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00165" HPOS="1850" VPOS="987" WIDTH="100" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="byly" WC="0.8275" CC="4020" />
+            </TextLine>
+            <TextLine ID="P17_TL00017" HPOS="110" VPOS="1041" WIDTH="1839" HEIGHT="46">
+              <String ID="P17_S00166" HPOS="110" VPOS="1042" WIDTH="170" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="vhodné" WC="0.865" CC="050003" />
+              <SP ID="P17_SP00150" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00167" HPOS="313" VPOS="1042" WIDTH="52" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="ke" WC="0.84" CC="03" />
+              <SP ID="P17_SP00151" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00168" HPOS="399" VPOS="1042" WIDTH="392" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="komplexnějšímu" WC="0.8842857" CC="00006000440000" />
+              <SP ID="P17_SP00152" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00169" HPOS="822" VPOS="1042" WIDTH="145" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="studiu" WC="0.92" CC="000040" />
+              <SP ID="P17_SP00153" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00170" HPOS="999" VPOS="1051" WIDTH="24" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="а" WC="0.78" CC="2" />
+              <SP ID="P17_SP00154" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00171" HPOS="1057" VPOS="1041" WIDTH="26" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="к" WC="1" CC="0" />
+              <SP ID="P17_SP00155" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00172" HPOS="1115" VPOS="1042" WIDTH="160" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="využití" WC="0.98" CC="0000001" />
+              <SP ID="P17_SP00156" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00173" HPOS="1309" VPOS="1042" WIDTH="64" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="při" WC="1" CC="000" />
+              <SP ID="P17_SP00157" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00174" HPOS="1406" VPOS="1041" WIDTH="170" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="dalších" WC="0.818571448" CC="0550100" />
+              <SP ID="P17_SP00158" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00175" HPOS="1609" VPOS="1041" WIDTH="157" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="akcích" WC="0.946666658" CC="000102" />
+              <SP ID="P17_SP00159" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00176" HPOS="1799" VPOS="1041" WIDTH="150" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="tohoto" WC="0.87833333" CC="000304" />
+            </TextLine>
+            <TextLine ID="P17_TL00018" HPOS="110" VPOS="1094" WIDTH="1839" HEIGHT="47">
+              <String ID="P17_S00177" HPOS="110" VPOS="1096" WIDTH="149" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="druhu." WC="0.8933333" CC="020003" />
+              <SP ID="P17_SP00160" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00178" HPOS="302" VPOS="1096" WIDTH="108" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="Mezi" WC="0.9" CC="0004" />
+              <SP ID="P17_SP00161" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00179" HPOS="449" VPOS="1096" WIDTH="180" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="zásadní" WC="0.998571455" CC="0000000" />
+              <SP ID="P17_SP00162" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00180" HPOS="670" VPOS="1097" WIDTH="218" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="poznatky" WC="0.8925" CC="00026000" />
+              <SP ID="P17_SP00163" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00181" HPOS="930" VPOS="1095" WIDTH="112" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="patří" WC="0.836" CC="03004" />
+              <SP ID="P17_SP00164" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00182" HPOS="1083" VPOS="1095" WIDTH="186" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="zjištění," WC="0.8233333" CC="042053000" />
+              <SP ID="P17_SP00165" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00183" HPOS="1311" VPOS="1096" WIDTH="47" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="že" WC="1" CC="00" />
+              <SP ID="P17_SP00166" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00184" HPOS="1398" VPOS="1095" WIDTH="157" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="velkou" WC="0.87833333" CC="004020" />
+              <SP ID="P17_SP00167" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00185" HPOS="1597" VPOS="1094" WIDTH="111" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="částí" WC="0.916" CC="30001" />
+              <SP ID="P17_SP00168" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00186" HPOS="1750" VPOS="1096" WIDTH="199" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="obyvatel" WC="0.8475" CC="35000003" />
+            </TextLine>
+            <TextLine ID="P17_TL00019" HPOS="116" VPOS="1148" WIDTH="1833" HEIGHT="47">
+              <String ID="P17_S00187" HPOS="116" VPOS="1150" WIDTH="44" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="(a" WC="0.3" CC="85" />
+              <SP ID="P17_SP00169" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00188" HPOS="197" VPOS="1152" WIDTH="44" HEIGHT="41" STYLEREFS="StyleId-0" CONTENT="to" WC="1" CC="00" />
+              <SP ID="P17_SP00170" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00189" HPOS="278" VPOS="1151" WIDTH="13" HEIGHT="42" STYLEREFS="StyleId-0" CONTENT="i" WC="1" CC="0" />
+              <SP ID="P17_SP00171" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00190" HPOS="329" VPOS="1149" WIDTH="114" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="těmi," WC="0.876" CC="05010" />
+              <SP ID="P17_SP00172" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00191" HPOS="483" VPOS="1149" WIDTH="111" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="kteří" WC="0.972" CC="00001" />
+              <SP ID="P17_SP00173" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00192" HPOS="632" VPOS="1152" WIDTH="153" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="nejsou" WC="0.78" CC="504030" />
+              <SP ID="P17_SP00174" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00193" HPOS="823" VPOS="1152" WIDTH="113" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="proti" WC="0.804" CC="04005" />
+              <SP ID="P17_SP00175" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00194" HPOS="975" VPOS="1149" WIDTH="259" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="přesídlení)" WC="0.8127273" CC="00300031038" />
+              <SP ID="P17_SP00176" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00195" HPOS="1278" VPOS="1149" WIDTH="101" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="není" WC="1" CC="0000" />
+              <SP ID="P17_SP00177" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00196" HPOS="1418" VPOS="1149" WIDTH="154" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="krajan" WC="0.755" CC="046300" />
+              <SP ID="P17_SP00178" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00197" HPOS="1611" VPOS="1148" WIDTH="251" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="považován" WC="0.946666658" CC="000400000" />
+              <SP ID="P17_SP00179" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00198" HPOS="1900" VPOS="1158" WIDTH="49" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="za" WC="0.985" CC="00" />
+            </TextLine>
+            <TextLine ID="P17_TL00020" HPOS="110" VPOS="1202" WIDTH="1839" HEIGHT="46">
+              <String ID="P17_S00199" HPOS="110" VPOS="1202" WIDTH="265" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="příslušníka" WC="0.866363645" CC="00004000406" />
+              <SP ID="P17_SP00180" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00200" HPOS="411" VPOS="1202" WIDTH="177" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="národa." WC="0.938571453" CC="0020010" />
+              <SP ID="P17_SP00181" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00201" HPOS="625" VPOS="1203" WIDTH="118" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="Fakt," WC="0.87" CC="06000" />
+              <SP ID="P17_SP00182" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00202" HPOS="780" VPOS="1204" WIDTH="47" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="že" WC="0.95" CC="01" />
+              <SP ID="P17_SP00183" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00203" HPOS="864" VPOS="1203" WIDTH="159" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="opustil" WC="0.9014286" CC="0000051" />
+              <SP ID="P17_SP00184" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00204" HPOS="1061" VPOS="1202" WIDTH="130" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="české" WC="0.88" CC="40001" />
+              <SP ID="P17_SP00185" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00205" HPOS="1228" VPOS="1202" WIDTH="173" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="etnické" WC="0.855714262" CC="0006003" />
+              <SP ID="P17_SP00186" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00206" HPOS="1436" VPOS="1203" WIDTH="139" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="území" WC="0.974" CC="00001" />
+              <SP ID="P17_SP00187" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00207" HPOS="1612" VPOS="1212" WIDTH="23" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="a" WC="1" CC="0" />
+              <SP ID="P17_SP00188" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00208" HPOS="1671" VPOS="1202" WIDTH="196" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="nepodílí" WC="0.8825" CC="00000305" />
+              <SP ID="P17_SP00189" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00209" HPOS="1903" VPOS="1212" WIDTH="46" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+            </TextLine>
+            <TextLine ID="P17_TL00021" HPOS="108" VPOS="1256" WIDTH="1842" HEIGHT="46">
+              <String ID="P17_S00210" HPOS="108" VPOS="1257" WIDTH="338" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="bezprostředně" WC="0.9176923" CC="0000220000006" />
+              <SP ID="P17_SP00190" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00211" HPOS="489" VPOS="1266" WIDTH="55" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="na" WC="0.885" CC="20" />
+              <SP ID="P17_SP00191" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00212" HPOS="587" VPOS="1257" WIDTH="185" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="jakémsi" WC="0.851428568" CC="4004001" />
+              <SP ID="P17_SP00192" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00213" HPOS="813" VPOS="1257" WIDTH="295" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="společenství" WC="0.891666651" CC="000003000305" />
+              <SP ID="P17_SP00193" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00214" HPOS="1151" VPOS="1266" WIDTH="55" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="na" WC="0.725" CC="05" />
+              <SP ID="P17_SP00194" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00215" HPOS="1249" VPOS="1259" WIDTH="135" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="tomto" WC="0.934" CC="00003" />
+              <SP ID="P17_SP00195" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00216" HPOS="1427" VPOS="1257" WIDTH="210" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="teritoriu," WC="0.857" CC="2050005001" />
+              <SP ID="P17_SP00196" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00217" HPOS="1681" VPOS="1256" WIDTH="188" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="zároveň" WC="0.8642857" CC="0630000" />
+              <SP ID="P17_SP00197" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00218" HPOS="1911" VPOS="1259" WIDTH="39" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="je" WC="0.775" CC="40" />
+            </TextLine>
+            <TextLine ID="P17_TL00022" HPOS="109" VPOS="1309" WIDTH="1842" HEIGHT="47">
+              <String ID="P17_S00219" HPOS="109" VPOS="1310" WIDTH="259" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="ovlivňován" WC="0.892" CC="1052001000" />
+              <SP ID="P17_SP00198" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00220" HPOS="403" VPOS="1310" WIDTH="318" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="každodenním" WC="0.96" CC="01000020000" />
+              <SP ID="P17_SP00199" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00221" HPOS="756" VPOS="1311" WIDTH="201" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="pobytem" WC="0.91" CC="0060000" />
+              <SP ID="P17_SP00200" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00222" HPOS="991" VPOS="1319" WIDTH="23" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00201" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00223" HPOS="1048" VPOS="1309" WIDTH="314" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="jinoetnickém" WC="0.848333359" CC="450200110030" />
+              <SP ID="P17_SP00202" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00224" HPOS="1396" VPOS="1310" WIDTH="228" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="prostředí," WC="0.906" CC="0600000001" />
+              <SP ID="P17_SP00203" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00225" HPOS="1659" VPOS="1312" WIDTH="40" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="je" WC="0.775" CC="40" />
+              <SP ID="P17_SP00204" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00226" HPOS="1734" VPOS="1309" WIDTH="217" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="dostateč-" WC="0.8655556" CC="010420002" />
+            </TextLine>
+            <TextLine ID="P17_TL00023" HPOS="110" VPOS="1364" WIDTH="1841" HEIGHT="46">
+              <String ID="P17_S00227" HPOS="110" VPOS="1366" WIDTH="101" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="ným" WC="1" CC="000" />
+              <SP ID="P17_SP00205" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00228" HPOS="250" VPOS="1364" WIDTH="210" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="důkazem" WC="0.8457143" CC="0505000" />
+              <SP ID="P17_SP00206" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00229" HPOS="501" VPOS="1374" WIDTH="76" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="pro" WC="0.8066667" CC="050" />
+              <SP ID="P17_SP00207" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00230" HPOS="615" VPOS="1367" WIDTH="56" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="to," WC="0.79" CC="060" />
+              <SP ID="P17_SP00208" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00231" HPOS="712" VPOS="1366" WIDTH="47" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="že" WC="1" CC="00" />
+              <SP ID="P17_SP00209" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00232" HPOS="800" VPOS="1366" WIDTH="55" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="již" WC="0.7266667" CC="430" />
+              <SP ID="P17_SP00210" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00233" HPOS="893" VPOS="1364" WIDTH="144" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="ztratil" WC="0.73" CC="0045035" />
+              <SP ID="P17_SP00211" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00234" HPOS="1077" VPOS="1365" WIDTH="141" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="znaky" WC="0.946" CC="00200" />
+              <SP ID="P17_SP00212" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00235" HPOS="1258" VPOS="1366" WIDTH="194" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="etnicity." WC="0.93" CC="000004002" />
+              <SP ID="P17_SP00213" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00236" HPOS="1492" VPOS="1365" WIDTH="62" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="Na" WC="0.51" CC="36" />
+              <SP ID="P17_SP00214" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00237" HPOS="1594" VPOS="1364" WIDTH="154" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="změnu" WC="0.792" CC="50500" />
+              <SP ID="P17_SP00215" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00238" HPOS="1788" VPOS="1365" WIDTH="163" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="názoru" WC="0.875" CC="205000" />
+            </TextLine>
+            <TextLine ID="P17_TL00024" HPOS="110" VPOS="1419" WIDTH="1840" HEIGHT="46">
+              <String ID="P17_S00239" HPOS="110" VPOS="1420" WIDTH="126" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="nemá" WC="1" CC="0000" />
+              <SP ID="P17_SP00216" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00240" HPOS="261" VPOS="1419" WIDTH="85" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="vliv" WC="0.85" CC="0600" />
+              <SP ID="P17_SP00217" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00241" HPOS="371" VPOS="1421" WIDTH="72" HEIGHT="34" STYLEREFS="StyleId-0" CONTENT="ani" WC="1" CC="000" />
+              <SP ID="P17_SP00218" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00242" HPOS="470" VPOS="1419" WIDTH="321" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="konstatování," WC="0.9623077" CC="0000020000002" />
+              <SP ID="P17_SP00219" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00243" HPOS="817" VPOS="1419" WIDTH="48" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="že" WC="1" CC="00" />
+              <SP ID="P17_SP00220" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00244" HPOS="889" VPOS="1428" WIDTH="47" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="se" WC="0.965" CC="00" />
+              <SP ID="P17_SP00221" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00245" HPOS="962" VPOS="1420" WIDTH="199" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="nazývají" WC="0.79875" CC="05000540" />
+              <SP ID="P17_SP00222" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00246" HPOS="1187" VPOS="1419" WIDTH="216" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="shodným" WC="0.88" CC="0520000" />
+              <SP ID="P17_SP00223" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00247" HPOS="1428" VPOS="1421" WIDTH="278" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="etnonymem" WC="0.9955556" CC="000000000" />
+              <SP ID="P17_SP00224" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00248" HPOS="1732" VPOS="1428" WIDTH="23" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="a" WC="0.4" CC="6" />
+              <SP ID="P17_SP00225" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00249" HPOS="1781" VPOS="1419" WIDTH="169" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="udržují" WC="0.822857141" CC="3000034" />
+            </TextLine>
+            <TextLine ID="P17_TL00025" HPOS="110" VPOS="1467" WIDTH="1840" HEIGHT="52">
+              <String ID="P17_S00250" HPOS="110" VPOS="1474" WIDTH="173" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="etnické" WC="0.862857163" CC="0103004" />
+              <SP ID="P17_SP00226" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00251" HPOS="325" VPOS="1473" WIDTH="183" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="vědomí." WC="0.9671429" CC="0200000" />
+              <SP ID="P17_SP00227" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00252" HPOS="552" VPOS="1474" WIDTH="54" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="Za" WC="1" CC="00" />
+              <SP ID="P17_SP00228" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00253" HPOS="649" VPOS="1473" WIDTH="145" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="jediné" WC="0.84" CC="400005" />
+              <SP ID="P17_SP00229" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00254" HPOS="835" VPOS="1473" WIDTH="187" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="správné" WC="0.9142857" CC="0000005" />
+              <SP ID="P17_SP00230" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00255" HPOS="1066" VPOS="1473" WIDTH="198" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="považují" WC="0.6625" CC="07008343" />
+              <SP ID="P17_SP00231" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00256" HPOS="1307" VPOS="1472" WIDTH="159" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="češství" WC="0.954285741" CC="2000000" />
+              <SP ID="P17_SP00232" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00257" HPOS="1509" VPOS="1467" WIDTH="141" HEIGHT="52" STYLEREFS="StyleId-0" CONTENT="Čechů" WC="0.87" CC="60000" />
+              <SP ID="P17_SP00233" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00258" HPOS="1692" VPOS="1483" WIDTH="24" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00234" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00259" HPOS="1758" VPOS="1472" WIDTH="192" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="českých" WC="0.9657143" CC="0100000" />
+            </TextLine>
+            <TextLine ID="P17_TL00026" HPOS="109" VPOS="1526" WIDTH="1841" HEIGHT="46">
+              <String ID="P17_S00260" HPOS="109" VPOS="1526" WIDTH="177" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="zemích." WC="1" CC="0000000" />
+              <SP ID="P17_SP00235" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00261" HPOS="326" VPOS="1526" WIDTH="129" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="Podle" WC="0.896" CC="40000" />
+              <SP ID="P17_SP00236" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00262" HPOS="493" VPOS="1528" WIDTH="131" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="jejich" WC="0.783333361" CC="403500" />
+              <SP ID="P17_SP00237" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00263" HPOS="662" VPOS="1527" WIDTH="161" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="názoru" WC="0.788333356" CC="061400" />
+              <SP ID="P17_SP00238" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00264" HPOS="861" VPOS="1528" WIDTH="130" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="pobyt" WC="0.824" CC="04400" />
+              <SP ID="P17_SP00239" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00265" HPOS="1029" VPOS="1537" WIDTH="23" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00240" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00266" HPOS="1089" VPOS="1526" WIDTH="257" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="rozdílných" WC="0.865" CC="0240140000" />
+              <SP ID="P17_SP00241" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00267" HPOS="1382" VPOS="1526" WIDTH="568" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="sociálně-ekonomických" WC="0.8509524" CC="066205052002000000000" />
+            </TextLine>
+            <TextLine ID="P17_TL00027" HPOS="109" VPOS="1580" WIDTH="1840" HEIGHT="46">
+              <String ID="P17_S00268" HPOS="109" VPOS="1590" WIDTH="23" HEIGHT="26" STYLEREFS="StyleId-0" CONTENT="a" WC="1" CC="0" />
+              <SP ID="P17_SP00242" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00269" HPOS="172" VPOS="1580" WIDTH="268" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="politických" WC="0.864545465" CC="00503500000" />
+              <SP ID="P17_SP00243" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00270" HPOS="480" VPOS="1581" WIDTH="294" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="podmínkách" WC="0.949" CC="0000050000" />
+              <SP ID="P17_SP00244" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00271" HPOS="813" VPOS="1582" WIDTH="109" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="musí" WC="0.86" CC="0103" />
+              <SP ID="P17_SP00245" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00272" HPOS="963" VPOS="1581" WIDTH="132" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="nutně" WC="0.94" CC="00003" />
+              <SP ID="P17_SP00246" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00273" HPOS="1135" VPOS="1581" WIDTH="93" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="vést" WC="0.875" CC="0500" />
+              <SP ID="P17_SP00247" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00274" HPOS="1267" VPOS="1582" WIDTH="53" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="ke" WC="1" CC="00" />
+              <SP ID="P17_SP00248" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00275" HPOS="1361" VPOS="1581" WIDTH="136" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="ztrátě" WC="0.78" CC="006006" />
+              <SP ID="P17_SP00249" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00276" HPOS="1537" VPOS="1581" WIDTH="174" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="etnické" WC="0.791428566" CC="0206005" />
+              <SP ID="P17_SP00250" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00277" HPOS="1749" VPOS="1581" WIDTH="200" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="identity." WC="0.886666656" CC="200050200" />
+            </TextLine>
+            <TextLine ID="P17_TL00028" HPOS="109" VPOS="1634" WIDTH="1841" HEIGHT="46">
+              <String ID="P17_S00278" HPOS="109" VPOS="1635" WIDTH="73" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="Jde" WC="0.99666667" CC="000" />
+              <SP ID="P17_SP00251" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00279" HPOS="217" VPOS="1634" WIDTH="170" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="vlastně" WC="0.861428559" CC="0050003" />
+              <SP ID="P17_SP00252" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00280" HPOS="423" VPOS="1645" WIDTH="23" HEIGHT="33" STYLEREFS="StyleId-0" CONTENT="o" WC="0.79" CC="2" />
+              <SP ID="P17_SP00253" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00281" HPOS="484" VPOS="1635" WIDTH="312" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="jednostranné" WC="0.855833352" CC="600000005004" />
+              <SP ID="P17_SP00254" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00282" HPOS="832" VPOS="1635" WIDTH="355" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="generalizování" WC="0.768571436" CC="60006515000600" />
+              <SP ID="P17_SP00255" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00283" HPOS="1223" VPOS="1635" WIDTH="136" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="faktu," WC="0.813333333" CC="060310" />
+              <SP ID="P17_SP00256" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00284" HPOS="1396" VPOS="1636" WIDTH="47" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="že" WC="1" CC="00" />
+              <SP ID="P17_SP00257" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00285" HPOS="1481" VPOS="1636" WIDTH="227" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="postavení" WC="0.955555558" CC="000020001" />
+              <SP ID="P17_SP00258" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00286" HPOS="1745" VPOS="1636" WIDTH="205" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="minority" WC="0.8125" CC="04020440" />
+            </TextLine>
+            <TextLine ID="P17_TL00029" HPOS="110" VPOS="1689" WIDTH="1841" HEIGHT="46">
+              <String ID="P17_S00287" HPOS="110" VPOS="1692" WIDTH="39" HEIGHT="42" STYLEREFS="StyleId-0" CONTENT="je" WC="0.775" CC="40" />
+              <SP ID="P17_SP00259" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00288" HPOS="177" VPOS="1699" WIDTH="23" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00260" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00289" HPOS="227" VPOS="1689" WIDTH="182" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="určitém" WC="0.7942857" CC="0603040" />
+              <SP ID="P17_SP00261" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00290" HPOS="437" VPOS="1689" WIDTH="159" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="ohledu" WC="1" CC="000000" />
+              <SP ID="P17_SP00262" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00291" HPOS="623" VPOS="1690" WIDTH="256" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="schizoidní." WC="0.8881818" CC="00040050200" />
+              <SP ID="P17_SP00263" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00292" HPOS="908" VPOS="1689" WIDTH="77" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="Její" WC="0.595" CC="5064" />
+              <SP ID="P17_SP00264" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00293" HPOS="1014" VPOS="1689" WIDTH="251" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="příslušníci" WC="0.95" CC="00000000004" />
+              <SP ID="P17_SP00265" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00294" HPOS="1295" VPOS="1690" WIDTH="94" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="jsou" WC="0.8" CC="4030" />
+              <SP ID="P17_SP00266" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00295" HPOS="1416" VPOS="1689" WIDTH="285" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="samozřejmě" WC="0.903" CC="0000000305" />
+              <SP ID="P17_SP00267" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00296" HPOS="1730" VPOS="1689" WIDTH="221" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="ovlivněni" WC="0.795555532" CC="702000420" />
+            </TextLine>
+            <TextLine ID="P17_TL00030" HPOS="109" VPOS="1742" WIDTH="1842" HEIGHT="47">
+              <String ID="P17_S00297" HPOS="109" VPOS="1743" WIDTH="318" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="každodenním" WC="0.944545448" CC="04002000000" />
+              <SP ID="P17_SP00268" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00298" HPOS="463" VPOS="1742" WIDTH="172" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="stykem" WC="1" CC="000000" />
+              <SP ID="P17_SP00269" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00299" HPOS="671" VPOS="1753" WIDTH="20" HEIGHT="34" STYLEREFS="StyleId-0" CONTENT="s" WC="0.35" CC="6" />
+              <SP ID="P17_SP00270" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00300" HPOS="728" VPOS="1743" WIDTH="315" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="jinoetnickým" WC="0.8541667" CC="460000000600" />
+              <SP ID="P17_SP00271" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00301" HPOS="1081" VPOS="1743" WIDTH="274" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="prostředím," WC="0.9554545" CC="04000000000" />
+              <SP ID="P17_SP00272" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00302" HPOS="1393" VPOS="1744" WIDTH="68" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="ale" WC="0.776666641" CC="060" />
+              <SP ID="P17_SP00273" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00303" HPOS="1499" VPOS="1743" WIDTH="187" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="zároveň" WC="0.82" CC="0075000" />
+              <SP ID="P17_SP00274" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00304" HPOS="1721" VPOS="1745" WIDTH="37" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="si" WC="0.95" CC="01" />
+              <SP ID="P17_SP00275" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00305" HPOS="1794" VPOS="1743" WIDTH="157" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="uvědo-" WC="0.855" CC="002023" />
+            </TextLine>
+            <TextLine ID="P17_TL00031" HPOS="108" VPOS="1796" WIDTH="1842" HEIGHT="46">
+              <String ID="P17_S00306" HPOS="108" VPOS="1798" WIDTH="102" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="mují" WC="0.9025" CC="0030" />
+              <SP ID="P17_SP00276" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00307" HPOS="249" VPOS="1806" WIDTH="104" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="svou" WC="1" CC="0000" />
+              <SP ID="P17_SP00277" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00308" HPOS="393" VPOS="1796" WIDTH="215" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="odlišnost" WC="0.8811111" CC="000600102" />
+              <SP ID="P17_SP00278" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00309" HPOS="647" VPOS="1798" WIDTH="54" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="od" WC="1" CC="00" />
+              <SP ID="P17_SP00279" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00310" HPOS="739" VPOS="1797" WIDTH="151" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="tohoto" WC="0.985" CC="000000" />
+              <SP ID="P17_SP00280" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00311" HPOS="930" VPOS="1797" WIDTH="229" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="prostředí." WC="0.856" CC="0600002023" />
+              <SP ID="P17_SP00281" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00312" HPOS="1199" VPOS="1798" WIDTH="190" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="Kontakt" WC="0.985714257" CC="0000100" />
+              <SP ID="P17_SP00282" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00313" HPOS="1427" VPOS="1807" WIDTH="21" HEIGHT="34" STYLEREFS="StyleId-0" CONTENT="s" WC="1" CC="0" />
+              <SP ID="P17_SP00283" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00314" HPOS="1488" VPOS="1796" WIDTH="268" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="příslušníky" WC="0.9736364" CC="00002000000" />
+              <SP ID="P17_SP00284" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00315" HPOS="1795" VPOS="1798" WIDTH="155" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="mateř-" WC="0.89" CC="000060" />
+            </TextLine>
+            <TextLine ID="P17_TL00032" HPOS="108" VPOS="1850" WIDTH="1841" HEIGHT="47">
+              <String ID="P17_S00316" HPOS="108" VPOS="1851" WIDTH="136" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="ského" WC="0.804" CC="00504" />
+              <SP ID="P17_SP00285" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00317" HPOS="289" VPOS="1851" WIDTH="233" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="etnického" WC="0.8522222" CC="000200604" />
+              <SP ID="P17_SP00286" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00318" HPOS="566" VPOS="1851" WIDTH="296" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="společenství" WC="0.9583333" CC="000001000003" />
+              <SP ID="P17_SP00287" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00319" HPOS="906" VPOS="1852" WIDTH="74" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="jim" WC="0.826666653" CC="230" />
+              <SP ID="P17_SP00288" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00320" HPOS="1024" VPOS="1850" WIDTH="107" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="však" WC="0.875" CC="0050" />
+              <SP ID="P17_SP00289" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00321" HPOS="1174" VPOS="1851" WIDTH="101" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="také" WC="0.875" CC="0005" />
+              <SP ID="P17_SP00290" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00322" HPOS="1320" VPOS="1853" WIDTH="227" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="nastavuje" WC="0.8833333" CC="000040042" />
+              <SP ID="P17_SP00291" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00323" HPOS="1592" VPOS="1851" WIDTH="176" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="zrcadlo" WC="0.8657143" CC="0300050" />
+              <SP ID="P17_SP00292" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00324" HPOS="1812" VPOS="1851" WIDTH="137" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="změn," WC="0.852" CC="00501" />
+            </TextLine>
+            <TextLine ID="P17_TL00033" HPOS="109" VPOS="1903" WIDTH="1840" HEIGHT="47">
+              <String ID="P17_S00325" HPOS="109" VPOS="1905" WIDTH="185" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="kterými" WC="0.9057143" CC="0003002" />
+              <SP ID="P17_SP00293" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00326" HPOS="330" VPOS="1904" WIDTH="136" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="prošli" WC="0.813333333" CC="051040" />
+              <SP ID="P17_SP00294" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00327" HPOS="501" VPOS="1914" WIDTH="51" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="ve" WC="1" CC="00" />
+              <SP ID="P17_SP00295" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00328" HPOS="588" VPOS="1905" WIDTH="119" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="svém" WC="0.875" CC="0050" />
+              <SP ID="P17_SP00296" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00329" HPOS="744" VPOS="1903" WIDTH="230" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="odloučení" WC="0.9033333" CC="000200032" />
+              <SP ID="P17_SP00297" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00330" HPOS="1011" VPOS="1906" WIDTH="54" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="od" WC="1" CC="00" />
+              <SP ID="P17_SP00298" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00331" HPOS="1101" VPOS="1905" WIDTH="150" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="tohoto" WC="0.885" CC="040002" />
+              <SP ID="P17_SP00299" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00332" HPOS="1289" VPOS="1904" WIDTH="309" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="společenství." WC="0.9376923" CC="0003000000004" />
+              <SP ID="P17_SP00300" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00333" HPOS="1635" VPOS="1906" WIDTH="203" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="Minorita" WC="0.86875" CC="04001400" />
+              <SP ID="P17_SP00301" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00334" HPOS="1875" VPOS="1905" WIDTH="74" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="tak" WC="0.8" CC="060" />
+            </TextLine>
+            <TextLine ID="P17_TL00034" HPOS="108" VPOS="1958" WIDTH="1840" HEIGHT="47">
+              <String ID="P17_S00335" HPOS="108" VPOS="1959" WIDTH="129" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="hledá" WC="1" CC="00000" />
+              <SP ID="P17_SP00302" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00336" HPOS="269" VPOS="1968" WIDTH="105" HEIGHT="26" STYLEREFS="StyleId-0" CONTENT="svou" WC="0.9225" CC="0030" />
+              <SP ID="P17_SP00303" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00337" HPOS="407" VPOS="1960" WIDTH="213" HEIGHT="34" STYLEREFS="StyleId-0" CONTENT="orientaci" WC="0.845555544" CC="016000600" />
+              <SP ID="P17_SP00304" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00338" HPOS="652" VPOS="1968" WIDTH="23" HEIGHT="26" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00305" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00339" HPOS="708" VPOS="1958" WIDTH="318" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="každodenním" WC="0.9390909" CC="04000000020" />
+              <SP ID="P17_SP00306" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00340" HPOS="1060" VPOS="1959" WIDTH="241" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="plebiscitu." WC="0.864545465" CC="06050020000" />
+              <SP ID="P17_SP00307" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00341" HPOS="1337" VPOS="1959" WIDTH="141" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="Druhá" WC="0.94" CC="03000" />
+              <SP ID="P17_SP00308" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00342" HPOS="1510" VPOS="1960" WIDTH="200" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="skupina," WC="0.865" CC="00005050" />
+              <SP ID="P17_SP00309" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00343" HPOS="1744" VPOS="1959" WIDTH="72" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="jak" WC="0.563333333" CC="660" />
+              <SP ID="P17_SP00310" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00344" HPOS="1848" VPOS="1959" WIDTH="100" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="bylo" WC="0.82" CC="2013" />
+            </TextLine>
+            <TextLine ID="P17_TL00035" HPOS="109" VPOS="2012" WIDTH="1839" HEIGHT="47">
+              <String ID="P17_S00345" HPOS="109" VPOS="2013" WIDTH="54" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="již" WC="0.7366667" CC="610" />
+              <SP ID="P17_SP00311" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00346" HPOS="199" VPOS="2012" WIDTH="158" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="řečeno" WC="0.908333361" CC="000032" />
+              <SP ID="P17_SP00312" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00347" HPOS="393" VPOS="2023" WIDTH="24" HEIGHT="34" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00313" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00348" HPOS="452" VPOS="2012" WIDTH="152" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="úvodu," WC="0.9316667" CC="000002" />
+              <SP ID="P17_SP00314" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00349" HPOS="640" VPOS="2013" WIDTH="143" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="viděla" WC="0.81" CC="000335" />
+              <SP ID="P17_SP00315" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00350" HPOS="818" VPOS="2022" WIDTH="24" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00316" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00351" HPOS="879" VPOS="2013" WIDTH="238" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="přesídlení" WC="0.953" CC="0000300000" />
+              <SP ID="P17_SP00317" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00352" HPOS="1153" VPOS="2013" WIDTH="141" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="formu" WC="0.952" CC="01100" />
+              <SP ID="P17_SP00318" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00353" HPOS="1329" VPOS="2013" WIDTH="241" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="satisfakce" WC="0.814" CC="0500145001" />
+              <SP ID="P17_SP00319" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00354" HPOS="1607" VPOS="2022" WIDTH="49" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="za" WC="1" CC="00" />
+              <SP ID="P17_SP00320" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00355" HPOS="1693" VPOS="2013" WIDTH="255" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="přehlížení," WC="0.7609091" CC="09356000010" />
+            </TextLine>
+            <TextLine ID="P17_TL00036" HPOS="109" VPOS="2066" WIDTH="1840" HEIGHT="46">
+              <String ID="P17_S00356" HPOS="109" VPOS="2066" WIDTH="120" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="které" WC="0.908" CC="00004" />
+              <SP ID="P17_SP00321" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00357" HPOS="265" VPOS="2066" WIDTH="207" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="prováděl" WC="0.92" CC="00003030" />
+              <SP ID="P17_SP00322" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00358" HPOS="507" VPOS="2066" WIDTH="164" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="minulý" WC="0.85" CC="030050" />
+              <SP ID="P17_SP00323" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00359" HPOS="706" VPOS="2067" WIDTH="144" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="režim." WC="0.925" CC="000201" />
+              <SP ID="P17_SP00324" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00360" HPOS="887" VPOS="2067" WIDTH="26" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="Z" WC="1" CC="0" />
+              <SP ID="P17_SP00325" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00361" HPOS="948" VPOS="2067" WIDTH="132" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="jejich" WC="0.87" CC="403000" />
+              <SP ID="P17_SP00326" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00362" HPOS="1114" VPOS="2067" WIDTH="78" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="řad" WC="0.8233333" CC="050" />
+              <SP ID="P17_SP00327" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00363" HPOS="1228" VPOS="2066" WIDTH="226" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="pocházeli" WC="1" CC="000000000" />
+              <SP ID="P17_SP00328" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00364" HPOS="1490" VPOS="2066" WIDTH="314" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="nejobětavější" WC="0.7969231" CC="0040430403301" />
+              <SP ID="P17_SP00329" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00365" HPOS="1839" VPOS="2068" WIDTH="110" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="akti-" WC="0.792" CC="50014" />
+            </TextLine>
+            <TextLine ID="P17_TL00037" HPOS="107" VPOS="2119" WIDTH="1842" HEIGHT="47">
+              <String ID="P17_S00366" HPOS="107" VPOS="2121" WIDTH="122" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="visté," WC="0.836666644" CC="040050" />
+              <SP ID="P17_SP00330" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00367" HPOS="276" VPOS="2121" WIDTH="112" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="kteří" WC="1" CC="00000" />
+              <SP ID="P17_SP00331" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00368" HPOS="434" VPOS="2130" WIDTH="46" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="se" WC="1" CC="00" />
+              <SP ID="P17_SP00332" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00369" HPOS="527" VPOS="2120" WIDTH="157" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="snažili" WC="0.878571451" CC="0040210" />
+              <SP ID="P17_SP00333" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00370" HPOS="731" VPOS="2119" WIDTH="296" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="konkrétními" WC="0.8018182" CC="00000440606" />
+              <SP ID="P17_SP00334" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00371" HPOS="1074" VPOS="2120" WIDTH="99" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="činy" WC="0.8525" CC="3020" />
+              <SP ID="P17_SP00335" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00372" HPOS="1221" VPOS="2121" WIDTH="208" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="připravit" WC="0.882222235" CC="000005050" />
+              <SP ID="P17_SP00336" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00373" HPOS="1477" VPOS="2130" WIDTH="50" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="co" WC="0.915" CC="01" />
+              <SP ID="P17_SP00337" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00374" HPOS="1574" VPOS="2120" WIDTH="375" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="nejoptimálnější" WC="0.8333333" CC="004000606200400" />
+            </TextLine>
+            <TextLine ID="P17_TL00038" HPOS="106" VPOS="2173" WIDTH="1843" HEIGHT="47">
+              <String ID="P17_S00375" HPOS="106" VPOS="2174" WIDTH="237" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="podmínky" WC="0.86625" CC="04006000" />
+              <SP ID="P17_SP00338" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00376" HPOS="386" VPOS="2184" WIDTH="76" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="pro" WC="0.74" CC="052" />
+              <SP ID="P17_SP00339" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00377" HPOS="504" VPOS="2174" WIDTH="307" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="reemigranty." WC="0.9125" CC="000010040003" />
+              <SP ID="P17_SP00340" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00378" HPOS="854" VPOS="2173" WIDTH="363" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="Nejrozšířenější" WC="0.8746667" CC="404200000003300" />
+              <SP ID="P17_SP00341" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00379" HPOS="1259" VPOS="2175" WIDTH="99" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="byla" WC="0.7725" CC="5003" />
+              <SP ID="P17_SP00342" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00380" HPOS="1400" VPOS="2174" WIDTH="107" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="však" WC="1" CC="0000" />
+              <SP ID="P17_SP00343" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00381" HPOS="1550" VPOS="2175" WIDTH="226" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="postojová" WC="0.9488889" CC="000004000" />
+              <SP ID="P17_SP00344" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00382" HPOS="1819" VPOS="2183" WIDTH="130" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="nevy-" WC="0.954" CC="00002" />
+            </TextLine>
+            <TextLine ID="P17_TL00039" HPOS="106" VPOS="2226" WIDTH="1842" HEIGHT="48">
+              <String ID="P17_S00383" HPOS="106" VPOS="2229" WIDTH="225" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="jasněnost" WC="0.8611111" CC="300030005" />
+              <SP ID="P17_SP00345" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00384" HPOS="376" VPOS="2248" WIDTH="46" HEIGHT="25" STYLEREFS="StyleId-0" CONTENT="—" WC="0.1" CC="9" />
+              <SP ID="P17_SP00346" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00385" HPOS="465" VPOS="2228" WIDTH="306" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="konglomerát" WC="0.8954545" CC="00500000005" />
+              <SP ID="P17_SP00347" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00386" HPOS="813" VPOS="2226" WIDTH="161" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="názorů" WC="0.875" CC="003030" />
+              <SP ID="P17_SP00348" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00387" HPOS="1016" VPOS="2237" WIDTH="23" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="a" WC="0.56" CC="4" />
+              <SP ID="P17_SP00349" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00388" HPOS="1082" VPOS="2228" WIDTH="177" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="mínění," WC="0.8585714" CC="0103004" />
+              <SP ID="P17_SP00350" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00389" HPOS="1316" VPOS="2228" WIDTH="122" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="které" WC="0.87" CC="00042" />
+              <SP ID="P17_SP00351" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00390" HPOS="1494" VPOS="2229" WIDTH="100" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="byly" WC="0.895" CC="1020" />
+              <SP ID="P17_SP00352" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00391" HPOS="1650" VPOS="2228" WIDTH="298" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="vyjadřovány" WC="0.8609091" CC="00250000600" />
+            </TextLine>
+            <TextLine ID="P17_TL00040" HPOS="106" VPOS="2281" WIDTH="1620" HEIGHT="47">
+              <String ID="P17_S00392" HPOS="106" VPOS="2282" WIDTH="301" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="jednotlivými" WC="0.91" CC="400002030000" />
+              <SP ID="P17_SP00353" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00393" HPOS="441" VPOS="2283" WIDTH="193" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="osobami" WC="0.9357143" CC="0001300" />
+              <SP ID="P17_SP00354" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00394" HPOS="665" VPOS="2292" WIDTH="25" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00355" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00395" HPOS="722" VPOS="2281" WIDTH="131" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="různé" WC="0.85" CC="10060" />
+              <SP ID="P17_SP00356" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00396" HPOS="887" VPOS="2282" WIDTH="209" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="intenzitě" WC="0.914444447" CC="100000006" />
+              <SP ID="P17_SP00357" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00397" HPOS="1130" VPOS="2290" WIDTH="24" HEIGHT="38" STYLEREFS="StyleId-0" CONTENT="a" WC="1" CC="0" />
+              <SP ID="P17_SP00358" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00398" HPOS="1186" VPOS="2291" WIDTH="24" HEIGHT="37" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00359" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00399" HPOS="1242" VPOS="2281" WIDTH="132" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="různé" WC="0.652" CC="70063" />
+              <SP ID="P17_SP00360" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00400" HPOS="1408" VPOS="2282" WIDTH="318" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="provázanosti." WC="0.903076947" CC="0350000000110" />
+            </TextLine>
+            <TextLine ID="P17_TL00041" HPOS="213" VPOS="2341" WIDTH="1736" HEIGHT="45">
+              <String ID="P17_S00401" HPOS="213" VPOS="2342" WIDTH="24" HEIGHT="34" STYLEREFS="StyleId-0" CONTENT="S" WC="1" CC="0" />
+              <SP ID="P17_SP00361" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00402" HPOS="291" VPOS="2341" WIDTH="277" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="předchozím" WC="0.931" CC="0000050010" />
+              <SP ID="P17_SP00362" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00403" HPOS="620" VPOS="2342" WIDTH="265" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="problémem" WC="0.7311111" CC="070465000" />
+              <SP ID="P17_SP00363" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00404" HPOS="935" VPOS="2342" WIDTH="340" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="bezprostředně" WC="0.9015385" CC="0100600400000" />
+              <SP ID="P17_SP00364" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00405" HPOS="1326" VPOS="2344" WIDTH="162" HEIGHT="42" STYLEREFS="StyleId-0" CONTENT="souvisí" WC="0.921428561" CC="0000500" />
+              <SP ID="P17_SP00365" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00406" HPOS="1538" VPOS="2342" WIDTH="162" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="způsob" WC="0.97" CC="000001" />
+              <SP ID="P17_SP00366" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00407" HPOS="1749" VPOS="2342" WIDTH="200" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="utváření" WC="0.895" CC="00006001" />
+            </TextLine>
+            <TextLine ID="P17_TL00042" HPOS="106" VPOS="2391" WIDTH="1840" HEIGHT="50">
+              <String ID="P17_S00408" HPOS="106" VPOS="2396" WIDTH="150" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="tohoto" WC="0.863333344" CC="005100" />
+              <SP ID="P17_SP00367" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00409" HPOS="286" VPOS="2397" WIDTH="168" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="obrazu." WC="0.6614286" CC="8604300" />
+              <SP ID="P17_SP00368" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00410" HPOS="485" VPOS="2391" WIDTH="114" HEIGHT="41" STYLEREFS="StyleId-0" CONTENT="Řada" WC="0.765" CC="6002" />
+              <SP ID="P17_SP00369" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00411" HPOS="629" VPOS="2396" WIDTH="76" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="lidí" WC="0.92" CC="0003" />
+              <SP ID="P17_SP00370" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00412" HPOS="735" VPOS="2398" WIDTH="55" HEIGHT="43" STYLEREFS="StyleId-0" CONTENT="jej" WC="0.66" CC="603" />
+              <SP ID="P17_SP00371" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00413" HPOS="821" VPOS="2396" WIDTH="113" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="měla" WC="0.77" CC="0360" />
+              <SP ID="P17_SP00372" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00414" HPOS="963" VPOS="2396" WIDTH="171" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="vlastně" WC="0.818571448" CC="0600006" />
+              <SP ID="P17_SP00373" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00415" HPOS="1162" VPOS="2396" WIDTH="238" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="vytvořený" WC="1" CC="000000000" />
+              <SP ID="P17_SP00374" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00416" HPOS="1431" VPOS="2397" WIDTH="54" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="již" WC="0.78" CC="600" />
+              <SP ID="P17_SP00375" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00417" HPOS="1514" VPOS="2396" WIDTH="104" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="před" WC="1" CC="0000" />
+              <SP ID="P17_SP00376" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00418" HPOS="1649" VPOS="2396" WIDTH="297" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="přesídlením," WC="0.9533333" CC="000000000203" />
+            </TextLine>
+            <TextLine ID="P17_TL00043" HPOS="106" VPOS="2448" WIDTH="1840" HEIGHT="47">
+              <String ID="P17_S00419" HPOS="106" VPOS="2449" WIDTH="101" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="tedy" WC="1" CC="0000" />
+              <SP ID="P17_SP00377" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00420" HPOS="247" VPOS="2459" WIDTH="25" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00378" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00421" HPOS="311" VPOS="2450" WIDTH="121" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="době," WC="0.674" CC="03660" />
+              <SP ID="P17_SP00379" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00422" HPOS="475" VPOS="2450" WIDTH="85" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="kdy" WC="1" CC="000" />
+              <SP ID="P17_SP00380" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00423" HPOS="601" VPOS="2450" WIDTH="181" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="krajané" WC="0.702857137" CC="0266202" />
+              <SP ID="P17_SP00381" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00424" HPOS="822" VPOS="2449" WIDTH="89" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="byli" WC="0.7825" CC="5002" />
+              <SP ID="P17_SP00382" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00425" HPOS="949" VPOS="2460" WIDTH="25" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="v" WC="1" CC="0" />
+              <SP ID="P17_SP00383" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00426" HPOS="1015" VPOS="2449" WIDTH="245" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="původních" WC="0.863333344" CC="000000506" />
+              <SP ID="P17_SP00384" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00427" HPOS="1300" VPOS="2449" WIDTH="169" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="sídlech" WC="1" CC="0000000" />
+              <SP ID="P17_SP00385" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00428" HPOS="1510" VPOS="2459" WIDTH="24" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="a" WC="0.62" CC="3" />
+              <SP ID="P17_SP00386" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00429" HPOS="1576" VPOS="2450" WIDTH="85" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="kdy" WC="1" CC="000" />
+              <SP ID="P17_SP00387" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00430" HPOS="1704" VPOS="2448" WIDTH="242" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="informace" WC="0.872222245" CC="302000500" />
+            </TextLine>
+            <TextLine ID="P17_TL00044" HPOS="107" VPOS="2502" WIDTH="1838" HEIGHT="48">
+              <String ID="P17_S00431" HPOS="107" VPOS="2513" WIDTH="23" HEIGHT="26" STYLEREFS="StyleId-0" CONTENT="o" WC="1" CC="0" />
+              <SP ID="P17_SP00388" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00432" HPOS="162" VPOS="2503" WIDTH="101" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="nich" WC="0.8575" CC="0500" />
+              <SP ID="P17_SP00389" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00433" HPOS="295" VPOS="2503" WIDTH="102" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="měli" WC="0.77" CC="0350" />
+              <SP ID="P17_SP00390" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00434" HPOS="430" VPOS="2503" WIDTH="87" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="lidé" WC="0.715" CC="6004" />
+              <SP ID="P17_SP00391" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00435" HPOS="550" VPOS="2512" WIDTH="135" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="pouze" WC="0.982" CC="00000" />
+              <SP ID="P17_SP00392" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00436" HPOS="718" VPOS="2513" WIDTH="22" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="z" WC="1" CC="0" />
+              <SP ID="P17_SP00393" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00437" HPOS="772" VPOS="2504" WIDTH="116" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="tisku" WC="1" CC="00000" />
+              <SP ID="P17_SP00394" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00438" HPOS="920" VPOS="2513" WIDTH="24" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="a" WC="0.9" CC="1" />
+              <SP ID="P17_SP00395" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00439" HPOS="976" VPOS="2503" WIDTH="196" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="televize," WC="0.951111138" CC="004000000" />
+              <SP ID="P17_SP00396" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00440" HPOS="1205" VPOS="2503" WIDTH="73" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="jak" WC="0.6766667" CC="450" />
+              <SP ID="P17_SP00397" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00441" HPOS="1310" VPOS="2502" WIDTH="231" HEIGHT="48" STYLEREFS="StyleId-0" CONTENT="nejčastěji" WC="0.759" CC="0135400350" />
+              <SP ID="P17_SP00398" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00442" HPOS="1571" VPOS="2503" WIDTH="188" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="uváděli." WC="0.89" CC="00003400" />
+              <SP ID="P17_SP00399" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00443" HPOS="1792" VPOS="2504" WIDTH="153" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="Vznikl" WC="0.8983333" CC="000006" />
+            </TextLine>
+            <TextLine ID="P17_TL00045" HPOS="104" VPOS="2556" WIDTH="1843" HEIGHT="47">
+              <String ID="P17_S00444" HPOS="104" VPOS="2558" WIDTH="75" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="tak" WC="0.826666653" CC="050" />
+              <SP ID="P17_SP00400" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00445" HPOS="213" VPOS="2556" WIDTH="121" HEIGHT="38" STYLEREFS="StyleId-0" CONTENT="často" WC="0.794" CC="26001" />
+              <SP ID="P17_SP00401" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00446" HPOS="370" VPOS="2557" WIDTH="246" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="nesourodý" WC="0.9011111" CC="300004000" />
+              <SP ID="P17_SP00402" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00447" HPOS="650" VPOS="2558" WIDTH="157" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="soubor" WC="0.775" CC="000705" />
+              <SP ID="P17_SP00403" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00448" HPOS="841" VPOS="2558" WIDTH="260" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="hodnocení," WC="0.927" CC="4000000012" />
+              <SP ID="P17_SP00404" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00449" HPOS="1137" VPOS="2556" WIDTH="210" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="utvářený" WC="0.97625" CC="00000100" />
+              <SP ID="P17_SP00405" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00450" HPOS="1381" VPOS="2567" WIDTH="22" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="z" WC="0.86" CC="1" />
+              <SP ID="P17_SP00406" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00451" HPOS="1437" VPOS="2558" WIDTH="229" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="masmédií" WC="0.87" CC="04006000" />
+              <SP ID="P17_SP00407" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00452" HPOS="1701" VPOS="2558" WIDTH="246" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="mechanic-" WC="0.844444454" CC="000070600" />
+            </TextLine>
+            <TextLine ID="P17_TL00046" HPOS="106" VPOS="2611" WIDTH="1841" HEIGHT="46">
+              <String ID="P17_S00453" HPOS="106" VPOS="2613" WIDTH="99" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="kým" WC="1" CC="000" />
+              <SP ID="P17_SP00408" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00454" HPOS="245" VPOS="2612" WIDTH="278" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="přenášením" WC="0.989" CC="0000000010" />
+              <SP ID="P17_SP00409" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00455" HPOS="562" VPOS="2612" WIDTH="209" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="osobních" WC="0.82375" CC="00060340" />
+              <SP ID="P17_SP00410" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00456" HPOS="811" VPOS="2612" WIDTH="251" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="zkušeností" WC="0.957" CC="0000030000" />
+              <SP ID="P17_SP00411" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00457" HPOS="1101" VPOS="2622" WIDTH="20" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="s" WC="1" CC="0" />
+              <SP ID="P17_SP00412" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00458" HPOS="1160" VPOS="2611" WIDTH="167" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="občany" WC="0.908333361" CC="000310" />
+              <SP ID="P17_SP00413" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00459" HPOS="1366" VPOS="2612" WIDTH="128" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="státu," WC="0.941666663" CC="000003" />
+              <SP ID="P17_SP00414" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00460" HPOS="1534" VPOS="2621" WIDTH="48" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="ze" WC="1" CC="00" />
+              <SP ID="P17_SP00415" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00461" HPOS="1623" VPOS="2612" WIDTH="181" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="kterého" WC="0.7728571" CC="0001363" />
+              <SP ID="P17_SP00416" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00462" HPOS="1844" VPOS="2613" WIDTH="103" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="měli" WC="0.805" CC="0430" />
+            </TextLine>
+            <TextLine ID="P17_TL00047" HPOS="104" VPOS="2664" WIDTH="1843" HEIGHT="47">
+              <String ID="P17_S00463" HPOS="104" VPOS="2665" WIDTH="265" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="přesídlenci" WC="0.815454543" CC="07004030005" />
+              <SP ID="P17_SP00417" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00464" HPOS="409" VPOS="2665" WIDTH="222" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="přicházet" WC="0.9266667" CC="002000003" />
+              <SP ID="P17_SP00418" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00465" HPOS="676" VPOS="2667" WIDTH="122" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="(tedy" WC="0.83" CC="80000" />
+              <SP ID="P17_SP00419" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00466" HPOS="837" VPOS="2664" WIDTH="268" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="sovětskými" WC="0.942" CC="0005000000" />
+              <SP ID="P17_SP00420" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00467" HPOS="1143" VPOS="2664" WIDTH="198" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="vojáky)," WC="0.76" CC="02320063" />
+              <SP ID="P17_SP00421" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00468" HPOS="1381" VPOS="2675" WIDTH="24" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="a" WC="0.5" CC="5" />
+              <SP ID="P17_SP00422" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00469" HPOS="1445" VPOS="2667" WIDTH="167" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="snahou" WC="0.78" CC="045040" />
+              <SP ID="P17_SP00423" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00470" HPOS="1652" VPOS="2665" WIDTH="295" HEIGHT="46" STYLEREFS="StyleId-0" CONTENT="aktualizovat" WC="0.8066667" CC="300023610060" />
+            </TextLine>
+            <TextLine ID="P17_TL00048" HPOS="104" VPOS="2717" WIDTH="1535" HEIGHT="49">
+              <String ID="P17_S00471" HPOS="104" VPOS="2720" WIDTH="250" HEIGHT="36" STYLEREFS="StyleId-0" CONTENT="zkušenosti" WC="0.95" CC="0000202000" />
+              <SP ID="P17_SP00424" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00472" HPOS="392" VPOS="2731" WIDTH="19" HEIGHT="26" STYLEREFS="StyleId-0" CONTENT="s" WC="1" CC="0" />
+              <SP ID="P17_SP00425" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00473" HPOS="448" VPOS="2721" WIDTH="296" HEIGHT="44" STYLEREFS="StyleId-0" CONTENT="reemigranty" WC="0.903636336" CC="50005000000" />
+              <SP ID="P17_SP00426" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00474" HPOS="781" VPOS="2730" WIDTH="21" HEIGHT="35" STYLEREFS="StyleId-0" CONTENT="z" WC="1" CC="0" />
+              <SP ID="P17_SP00427" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00475" HPOS="840" VPOS="2720" WIDTH="134" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="druhé" WC="0.864" CC="00006" />
+              <SP ID="P17_SP00428" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00476" HPOS="1013" VPOS="2719" WIDTH="205" HEIGHT="47" STYLEREFS="StyleId-0" CONTENT="poloviny" WC="0.8" CC="00620700" />
+              <SP ID="P17_SP00429" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00477" HPOS="1257" VPOS="2717" WIDTH="271" HEIGHT="49" STYLEREFS="StyleId-0" CONTENT="čtyřicátých" WC="0.8190909" CC="40075003000" />
+              <SP ID="P17_SP00430" WIDTH="0" HPOS="0" VPOS="0" />
+              <String ID="P17_S00478" HPOS="1567" VPOS="2721" WIDTH="72" HEIGHT="45" STYLEREFS="StyleId-0" CONTENT="let." WC="0.8625" CC="0130" />
+            </TextLine>
+          </TextBlock>
+          <TextBlock ID="P17_TB00002" HPOS="102" VPOS="2828" WIDTH="59" HEIGHT="47" IDNEXT="P17_TB00002">
+            <TextLine ID="P17_TL00049" HPOS="110" VPOS="2836" WIDTH="43" HEIGHT="31">
+              <String ID="P17_S00479" HPOS="110" VPOS="2836" WIDTH="43" HEIGHT="31" STYLEREFS="StyleId-1" CONTENT="16" WC="0.865" CC="10" />
+            </TextLine>
+          </TextBlock>
+        </PrintSpace>
+      </Page>
+    </Layout>
+  </alto>

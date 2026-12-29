@@ -735,8 +735,13 @@ paths:
         - Uživatelské požadavky
       summary: Naplánování nového požadavku pro PID
       description: >
-        Endpoint slouží ke spuštění specifických operací (např. 'generate_pdf') nad daným objektem. 
-        Vytvoří proces v Process Manageru a připraví výstupní adresář v dočasném úložišti.
+        Spustí proces podle ID profilu v Process Manageru nad daným objektem.
+        Exportní profily implementované pro uživatelský download jsou 'generate_pdf',
+        'special_needs_ebook' a 'special_needs_text'. Další profily lze povolit
+        konfigurací 'api.client.requests'; pokud není nastavena, endpoint seznam profilů neomezuje.
+        Profil musí existovat v Process Manageru. Profil 'generate_alto_text_pdf' je v repozitáři
+        registrován, ale není mapován na typ souboru v uživatelském prostoru.
+        Výstupní soubor je dostupný v uživatelském prostoru pouze pro profily s podporovaným typem exportu.
       operationId: postRequest
       parameters:
         - in: path
@@ -749,11 +754,17 @@ paths:
         - in: path
           name: reqid
           required: true
-          description: Typ požadavku (aktuálně podporováno "generate_pdf", "special_needs_ebook")
+          description: ID profilu Process Manageru. Viz známé uživatelské exporty v popisu operace; další profily mohou být povoleny konfigurací.
           schema:
             type: string
-            enum: [generate_pdf, special_needs_ebook]
             example: "generate_pdf"
+          examples:
+            pdf:
+              value: generate_pdf
+            ebook:
+              value: special_needs_ebook
+            text:
+              value: special_needs_text
         - in: query
           name: lang
           example: "cs"
@@ -786,9 +797,9 @@ paths:
                   processId:
                     type: string
                     description: ID vytvořeného procesu v Process Manageru
-                  output:
+                  token:
                     type: string
-                    description: Cesta k vygenerovanému adresáři v systému
+                    description: Token pro kontrolu stavu a stažení výstupu v uživatelském prostoru
               example:
                 processId: "12345"
         '400':
@@ -817,7 +828,7 @@ paths:
         - in: path
           name: reqid
           required: true
-          description: Request type, for example "generate_pdf"
+          description: Process Manager profile ID. Common user export profiles are generate_pdf, special_needs_ebook and special_needs_text; other IDs depend on installed profiles and api.client.requests (if configured).
           schema:
             type: string
             example: "generate_pdf"
@@ -840,10 +851,10 @@ paths:
                     type: string
                   supported:
                     type: boolean
-                    description: True if the request type is supported by configuration.
+                    description: True if allowed by the request configuration. generate_pdf is always supported; when api.client.requests is unset or empty, this check does not restrict profile IDs.
                   available:
                     type: boolean
-                    description: True if the request can currently be started.
+                    description: Configuration-level availability only; it does not verify the Process Manager profile or the user's license.
                   reason:
                     type: string
                     description: Reason code when supported or available is false.
@@ -884,7 +895,22 @@ paths:
           description: Identifikátor PID 
       responses:
         '200':
-          description: Plný obraz je dostunpný
+          description: Plný obraz je dostupný. U PDF odpověď obsahuje hlavičku X-PDF-Linearized s hodnotou true, false nebo unknown.
+          headers:
+            Accept-Ranges:
+              description: U PDF s podporou náhodného čtení má hodnotu bytes.
+              schema:
+                type: string
+            Content-Length:
+              description: Délka datastreamu v bajtech, pokud ji Akubra poskytuje přes range API.
+              schema:
+                type: integer
+                format: int64
+            X-PDF-Linearized:
+              description: Zda začátek PDF obsahuje linearizační slovník; unknown znamená, že stav nešel zjistit pouze z hlavičky přes range API.
+              schema:
+                type: string
+                enum: ["true", "false", "unknown"]
         '400':
           description: Chybný formát nebo hodnota PID identifikátoru
         '403':
@@ -904,9 +930,52 @@ paths:
             type: string
           required: true
           description: Identifikátor PID 
+        - in: header
+          name: Range
+          schema:
+            type: string
+          required: false
+          description: Jediný bajtový rozsah pro PDF, například bytes=0-65535. Použije se, pokud Akubra umí daný datastream číst po částech.
       responses:
         '200':
-          description: Úspěšné získání  plného skenu
+          description: Úspěšné získání plného skenu. U PDF odpověď obsahuje X-PDF-Linearized true, false nebo unknown; při nepodporovaném range čtení se stav zjistí z prefixu streamu.
+          headers:
+            Accept-Ranges:
+              description: U PDF s podporou náhodného čtení má hodnotu bytes.
+              schema:
+                type: string
+            Content-Length:
+              description: Délka PDF datastreamu v bajtech, pokud ji Akubra poskytuje přes range API.
+              schema:
+                type: integer
+                format: int64
+            X-PDF-Linearized:
+              description: Zda začátek PDF obsahuje linearizační slovník.
+              schema:
+                type: string
+                enum: ["true", "false", "unknown"]
+        '206':
+          description: Částečný obsah PDF vrácený na základě hlavičky Range.
+          headers:
+            Accept-Ranges:
+              schema:
+                type: string
+                example: bytes
+            Content-Range:
+              schema:
+                type: string
+                example: bytes 0-65535/11384
+            X-PDF-Linearized:
+              schema:
+                type: string
+                enum: ["true", "false", "unknown"]
+        '416':
+          description: Požadovaný rozsah je mimo délku PDF.
+          headers:
+            Content-Range:
+              schema:
+                type: string
+                example: bytes */11384
         '400':
           description: Chybný formát nebo hodnota PID identifikátoru.
         '403':
@@ -1701,7 +1770,161 @@ paths:
         '404':
           description: UI config neexistuje
 
+  /ui-config/resources/{resourceKey}:
+    get:
+      tags:
+        - UIConfig
+      summary: Vraci UI configuration resource
+      description: >
+        Vraci obsah UI configuration resource identifikovaneho.
+        Media type v odpovedi odpovida ulozenemu resource content type.
+      parameters:
+        - name: resourceKey
+          in: path
+          required: true
+          description: Unikatni id resource.
+          example: licenses/dnnto/page/unauthenticated/cs
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Resource
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        '403':
+          description: Uživatel nemá oprávnění k požadované akci
+        '404':
+          description: UI config neexistuje
+
+
   # Uzivatelske pozadavky
+  /userrequests/status/{token}:
+    get:
+      tags:
+        - Uživatelské požadavky
+      summary: HTML stránka se stavem procesu
+      description: Veřejná stránka pro držitele UUID procesu v URL. Průběžně načítá stav a metadata díla. Stažení dokončeného souboru vyžaduje přihlášení vlastníka exportu.
+      operationId: getUserRequestStatusPage
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: UUID procesu; v CDK obsahuje také prefix zdroje ve tvaru zdroj:UUID. Token slouží jako přístupový odkaz.
+          schema:
+            type: string
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Jazyk stránky a stavových hlášek podle Accept-Language. Další jazyky lze přidat lokalizačním souborem; výchozí jazyk je cs.
+          schema:
+            type: string
+            example: en
+      responses:
+        '200':
+          description: HTML stránka stavu procesu
+          content:
+            text/html:
+              schema:
+                type: string
+        '404':
+          description: Neexistující nebo neplatný token
+
+  /userrequests/status/{token}/data:
+    get:
+      tags:
+        - Uživatelské požadavky
+      summary: Stav procesu pro HTML stránku
+      description: Veřejná odpověď pro držitele UUID procesu. Vrací stav, bibliografická metadata na výslovný požadavek a odkaz na userspace stažení po dokončení. Stažení vyžaduje přihlášení vlastníka exportu.
+      operationId: getUserRequestStatusData
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: UUID procesu; v CDK obsahuje také prefix zdroje ve tvaru zdroj:UUID. Token slouží jako přístupový odkaz.
+          schema:
+            type: string
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Jazyk stavové hlášky podle Accept-Language. Další jazyky lze přidat lokalizačním souborem; výchozí jazyk je cs.
+          schema:
+            type: string
+            example: en
+        - name: includeMetadata
+          in: query
+          required: false
+          description: Pokud je true, odpověď doplní bibliografické údaje díla. Stavová stránka tuto možnost použije pouze při prvním načtení.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Stav požadavku
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              example: no-cache, no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, label, terminal]
+                properties:
+                  status:
+                    type: string
+                    example: RUNNING
+                  label:
+                    type: string
+                    example: Export právě probíhá.
+                  labelKey:
+                    type: string
+                    description: Klíč lokalizované stavové hlášky, který lze použít i v přizpůsobené šabloně.
+                    example: status.running
+                  terminal:
+                    type: boolean
+                    example: false
+                  downloadUrl:
+                    type: string
+                    format: uri-reference
+                    description: Odkaz ke stažení vygenerovaného souboru, dostupný po dokončení exportu.
+                  available:
+                    type: boolean
+                    description: Zda je výstupní PDF, EPUB nebo textový soubor aktuálně dostupný ke stažení. Pole se vrací po ověření úložiště.
+                  sourceAcronym:
+                    type: string
+                    description: Akronym knihovny z konfigurace standardní instance nebo prefixu tokenu v CDK.
+                  sourceName:
+                    type: string
+                    description: Název zdroje v CDK; u standardní instance se zobrazuje její akronym.
+                  sourceIconUrl:
+                    type: string
+                    format: uri
+                    description: Logo zdrojové knihovny načtené z Registru Krameriů podle akronymu.
+                  workUrl:
+                    type: string
+                    format: uri-reference
+                    description: Odkaz na záznam díla v klientovi digitální knihovny, pokud je nastavena klientská adresa.
+                  metadata:
+                    type: object
+                    description: Bibliografické údaje díla, vracené jen při includeMetadata=true.
+                    properties:
+                      title:
+                        type: string
+                      author:
+                        type: string
+                      publisher:
+                        type: string
+                      publicationPlace:
+                        type: string
+                      year:
+                        type: string
+        '404':
+          description: Neexistující nebo neplatný token
+
   /userrequests/requests/{reqid}:
     get:
       tags:
@@ -1735,8 +1958,8 @@ paths:
                   "locale": "und",
                   "user": "111@some.org"
                 },
-                "profileId": "special_needs_pdf",
-                "description": "Main process for the profile special_needs_pdf",
+                "profileId": "generate_pdf",
+                "description": "Main process for the profile generate_pdf",
                 "pid": 35252,
                 "started": 1770253964637,
                 "finished": 1770253973502,
@@ -1803,11 +2026,36 @@ paths:
 
 
   /userrequests/userspace/{token}/{docType}:
+    head:
+      tags:
+        - Uživatelské požadavky
+      summary: Ověření dostupnosti exportovaného souboru
+      description: Zkontroluje, zda je soubor stále dostupný, bez přenosu jeho obsahu.
+      operationId: headUserFileAvailability
+      parameters:
+        - name: token
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: docType
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [ "pdf", "epub", "text" ]
+      responses:
+        '200':
+          description: Soubor je dostupný
+        '400':
+          description: Neplatný typ souboru
+        '404':
+          description: Soubor už není dostupný
     get:
       tags:
         - Uživatelské požadavky
       summary:  Získání uživatlských dat
-      description: ⚠️ Swagger UI nepodporuje streamované stahování velkých souborů.  Použijte přímý URL nebo curl.
+      description: Stažení vyžaduje Bearer token přihlášeného uživatele, který je vlastníkem exportu. Swagger UI nepodporuje streamované stahování velkých souborů; použijte průvodku nebo curl s autorizací.
       operationId: getUserFile
       parameters:
         - name: token
@@ -1825,8 +2073,6 @@ paths:
             type: string
             enum: [ "pdf","epub","text" ]
             example: "pdf"
-
-
       responses:
         '200':
           description: Ziska soubor
@@ -1847,3 +2093,5 @@ paths:
           description: Neplatny typ souboru
         '404':
           description: Neexistujici soubor
+        '401':
+          description: Uživatel není přihlášen

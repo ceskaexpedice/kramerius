@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<info>
+    <created>2024-06-12T12:29:48.364Z</created>
+    <metadataversion>0.4</metadataversion>
+    <packageid>abe370-0000bu</packageid>
+    <mainmets>mets_abe370-0000bu.xml</mainmets>
+    <validation version="4.13">ProArc</validation>
+    <titleid type="urnnbn">urn:nbn:cz:abe370-0000bu</titleid>
+    <creator>NarodniMuzeum</creator>
+    <size>195936</size>
+    <itemlist itemtotal="21">
+        <item>/mastercopy_audio/mca_wav_abe370-0000bu_0001.wav</item>
+        <item>/source_audio/sa_wav_abe370-0000bu_0001.wav</item>
+        <item>/usercopy_audio/uca_mp3_abe370-0000bu_0001.mp3</item>
+        <item>/amdsec/amd_mets_audio_abe370-0000bu_0001.xml</item>
+        <item>/txt/txt_abe370-0000bu_0001.txt</item>
+        <item>/usercopy/uc_abe370-0000bu_0001.jp2</item>
+        <item>/alto/alto_abe370-0000bu_0001.xml</item>
+        <item>/mastercopy/mc_abe370-0000bu_0001.jp2</item>
+        <item>/amdsec/amd_mets_abe370-0000bu_0001.xml</item>
+        <item>/txt/txt_abe370-0000bu_0002.txt</item>
+        <item>/usercopy/uc_abe370-0000bu_0002.jp2</item>
+        <item>/alto/alto_abe370-0000bu_0002.xml</item>
+        <item>/mastercopy/mc_abe370-0000bu_0002.jp2</item>
+        <item>/amdsec/amd_mets_abe370-0000bu_0002.xml</item>
+        <item>/mastercopy_audio/mca_wav_abe370-0000bu_0002.wav</item>
+        <item>/source_audio/sa_wav_abe370-0000bu_0002.wav</item>
+        <item>/usercopy_audio/uca_mp3_abe370-0000bu_0002.mp3</item>
+        <item>/amdsec/amd_mets_audio_abe370-0000bu_0002.xml</item>
+        <item>/mets_abe370-0000bu.xml</item>
+        <item>/md5_abe370-0000bu.md5</item>
+        <item>/info_abe370-0000bu.xml</item>
+    </itemlist>
+    <checksum type="md5" checksum="ae1ca74d0878bd3dc91eff21c92aee05">md5_abe370-0000bu.md5</checksum>
+</info>

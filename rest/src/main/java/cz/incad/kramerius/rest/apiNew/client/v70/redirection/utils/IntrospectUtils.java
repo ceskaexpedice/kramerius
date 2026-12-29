@@ -15,7 +15,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class IntrospectUtils {
-    
+
+    private static final int INTROSPECT_RESPONSE_TIMEOUT_SECONDS = 1;
+
     private IntrospectUtils() {}
 
 
@@ -30,7 +32,13 @@ public class IntrospectUtils {
                 String channel = KConfiguration.getInstance().getConfiguration().getString("cdk.collections.sources." + library + ".forwardurl");
                 String solrChannelUrl = ChannelUtils.solrChannelUrl(inst.getInstanceType().name(), channel);
                 InstanceType instType = inst.getInstanceType();
-                String solrPid = ChannelUtils.solrChannelPidExistence(client, channel, solrChannelUrl, instType.name(), pid);
+                String apiKey = KConfiguration.getInstance().getConfiguration()
+                        .getString("cdk.collections.sources." + library + ".apikey");
+                String solrPid = ChannelUtils.solrChannelPidExistence(client, solrChannelUrl, instType.name(), pid,
+                        apiKey, INTROSPECT_RESPONSE_TIMEOUT_SECONDS);
+                if (solrPid == null) {
+                    continue;
+                }
                 
                 JSONObject obj = new JSONObject(solrPid);
                 JSONObject responseObject = obj.getJSONObject("response");
@@ -75,7 +83,13 @@ public class IntrospectUtils {
                 String channel = KConfiguration.getInstance().getConfiguration().getString("cdk.collections.sources." + library + ".forwardurl");
                 String solrChannelUrl = ChannelUtils.solrChannelUrl(inst.getInstanceType().name(), channel);
                 InstanceType instType = inst.getInstanceType();
-                String solrPid = ChannelUtils.solrChannelPidExistence(client, channel, solrChannelUrl, instType.name(), pid);
+                String clientUrl = KConfiguration.getInstance().getConfiguration()
+                        .getString("cdk.collections.sources." + library + ".client");
+
+                String apiKey = KConfiguration.getInstance().getConfiguration()
+                        .getString("cdk.collections.sources." + library + ".apikey");
+                String solrPid = ChannelUtils.solrChannelPidExistence(client, solrChannelUrl, instType.name(), pid,
+                        apiKey, INTROSPECT_RESPONSE_TIMEOUT_SECONDS);
                 if (solrPid != null) {
                     JSONObject responseObj = null;
                     switch(instType) {
@@ -113,6 +127,9 @@ public class IntrospectUtils {
                         default:
                             responseObj = new JSONObject(solrPid);
                             break;
+                    }
+                    if (StringUtils.isAnyString(clientUrl)) {
+                        responseObj.put("client", clientUrl);
                     }
                     obj.put(library, responseObj);
                 }

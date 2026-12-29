@@ -4,11 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.io.UnsupportedEncodingException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.TimeZone;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -41,6 +37,7 @@ import cz.incad.kramerius.rest.apiNew.admin.v70.reharvest.ReharvestItem;
 import cz.incad.kramerius.rest.apiNew.admin.v70.reharvest.ReharvestItem.TypeOfReharvset;
 import cz.incad.kramerius.service.MigrateSolrIndexException;
 import cz.incad.kramerius.services.utils.kubernetes.KubernetesEnvSupport;
+import cz.incad.kramerius.utils.ProcessTokenSupport;
 import cz.incad.kramerius.utils.ReharvestUtils;
 
 public class KubernetesReharvestProcess {
@@ -49,6 +46,8 @@ public class KubernetesReharvestProcess {
     
     public static final String ONLY_SHOW_CONFIGURATION = "ONLY_SHOW_CONFIGURATION";
     public static final String MAX_ITEMS_TO_DELETE = "MAX_ITEMS_TO_DELETE";
+    public static final String COMMIT_WAIT_MILLIS = "COMMIT_WAIT_MILLIS";
+    public static final String SUCCESS_STATE = "SUCCESS_STATE";
 
     public static final Logger LOGGER = Logger.getLogger(KubernetesReharvestProcess.class.getName());
 
@@ -61,125 +60,12 @@ public class KubernetesReharvestProcess {
         TimeZone.setDefault(TimeZone.getTimeZone("Europe/Prague"));
 
         Map<String, String> env = System.getenv();
-        Map<String, String> iterationMap = KubernetesEnvSupport.iterationMap(env);
-        if (!iterationMap.containsKey("batch")) {
-            iterationMap.put("batch", "45");
-        }
-        Map<String, String> reharvestMap = KubernetesEnvSupport.reharvestMap(env);
-        Map<String, String> destinationMap = KubernetesEnvSupport.destinationMap(env);
-        Map<String, String> proxyMap = KubernetesEnvSupport.proxyMap(env);
-        boolean onlyShowConfiguration = env.containsKey(ONLY_SHOW_CONFIGURATION);
-        int maxItemsToDelete = env.containsKey(MAX_ITEMS_TO_DELETE) ? Integer.parseInt(env.get(MAX_ITEMS_TO_DELETE)) : DEFAULT_MAX_ITEMS_TO_DELETE;
-
         AtomicReference<String> idReference = new AtomicReference<>();
         try (CloseableHttpClient closeableHttpClient = buildApacheClient()){
-
-            if (reharvestMap.containsKey("url") && proxyMap.containsKey("url")) {
-                String wurl = reharvestMap.get("url");
-                if (!wurl.endsWith("/")) {
-                    wurl = wurl + "/";
-                }
-                
-                // Top item
-                LOGGER.info("Requesting :"+wurl + "top?state=open");
-                HttpGet get = new HttpGet(wurl + "top?state=open");
-                try(CloseableHttpResponse response = closeableHttpClient.execute(get)) {
-                    int code = response.getCode();
-                    if (code == 200) {
-                        HttpEntity entity = response.getEntity();
-                        InputStream is = entity.getContent();
-                        String str = IOUtils.toString(is, "UTF-8");
-                        LOGGER.info(String.format("Response is %s", str));
-                        JSONObject itemObject = new JSONObject(str);
-
-                        String id = itemObject.getString("id");
-                        idReference.set(id);
-                        String pid = itemObject.getString("pid");
-                        if (!onlyShowConfiguration) {
-                            changeState(closeableHttpClient, wurl, id,"running");
-                            String podname = env.get("HOSTNAME");
-                            if (cz.incad.kramerius.utils.StringUtils.isAnyString(podname)) {
-                                changePodname(closeableHttpClient, wurl, id, podname);
-                            }
-                        }
-
-                        List<Pair<String,String>> allPidsList = new ArrayList<>();
-                        try {
-                            allPidsList = ReharvestUtils.findPidByType(iterationMap, closeableHttpClient, ReharvestItem.fromJSON(itemObject), maxItemsToDelete);
-                            // check size; if size > 10000 - fail state
-                            if (allPidsList.size() <  maxItemsToDelete) {
-
-                                String proxyURl = proxyMap.get("url");
-                                if (proxyURl != null) {
-                                    ReharvestItem reharvestItem = ReharvestItem.fromJSON(itemObject);
-
-                                    Map<String, JSONObject> configurations = libraryConfigurations(closeableHttpClient, proxyURl,reharvestItem);
-                                    if (!reharvestItem.getTypeOfReharvest().isDeletingReharvest()) {
-                                        // check channels before delete
-                                        ChannelUtils.checkSolrChannelEndpoints(closeableHttpClient, configurations);
-                                    }
-
-                                    // delete all asociated pids from index
-                                    String build = ReharvestUtils.deleteAllGivenPids(closeableHttpClient, destinationMap, allPidsList, onlyShowConfiguration);
-                                    LOGGER.info(String.format("Deleted pids results %s",build));
-
-                                    // reindex pids
-                                    if (!reharvestItem.getTypeOfReharvest().isDeletingReharvest()) {
-
-                                        if (reharvestItem.getTypeOfReharvest().isNewHarvest()) {
-                                            // find properties from libs
-                                            Map<String, Map<String, String>> foundRoots = ReharvestUtils.findRootsAndPidPathsFromLibs(closeableHttpClient,pid,configurations);
-                                            LOGGER.info("Found roots:"+foundRoots);
-                                            //String foundPid = null;
-                                            String foundRootPid = null;
-                                            String ownPidPath = null;
-                                            for (String key : foundRoots.keySet()) {
-                                                foundRootPid = foundRoots.get(key).get("root.pid");
-                                                ownPidPath = foundRoots.get(key).get("own_pid_path");
-                                            }
-                                            if (ownPidPath != null) {
-                                                LOGGER.info("Own pid path "+ownPidPath);
-                                                reharvestItem.setOwnPidPath(ownPidPath);
-                                            }
-                                            if (foundRootPid != null) {
-                                                LOGGER.info("root pid "+ownPidPath);
-                                                reharvestItem.setRootPid(foundRootPid);
-                                            }
-
-                                            LOGGER.log(Level.INFO, "Reharvest item after check {0}", reharvestItem.toString());
-                                        }
-
-
-                                        ReharvestUtils.reharvestPIDFromGivenCollections(pid, configurations, ""+onlyShowConfiguration, destinationMap, iterationMap, reharvestItem);
-                                    }
-                                    if (!onlyShowConfiguration) {
-                                        changeState(closeableHttpClient, wurl, id,"closed");
-                                    }
-                                } else {
-                                    LOGGER.severe("No proxy configuration");
-                                }
-                            } else {
-                                changeState(closeableHttpClient, wurl, id,"too_big");
-                                String compare = String.format("delete.size()  %d >=  maxItemstoDelete %d", allPidsList.size(), maxItemsToDelete);
-                                LOGGER.severe(String.format( "Too big to reharvest (%s)  -> manual change ", compare));
-                            }
-
-                        } catch(TooBigException ex) {
-                            changeState(closeableHttpClient, wurl, id,"too_big");
-                            String compare = String.format("delete.size()  %d >=  maxItemstoDelete %d", ex.getCounter(), maxItemsToDelete);
-                            LOGGER.severe(String.format( "Too big to reharvest (%s)  -> manual change ", compare));
-                        }
-                    } else {
-                        LOGGER.info("No item to reharvest");
-                    }
-                }
-            } else {
-                LOGGER.severe("No proxy or reharvest configuration");
-            }
-            
-            
+            run(env, closeableHttpClient, idReference);
         } catch (Throwable thr) {
             if (idReference.get() != null) {
+                Map<String, String> reharvestMap = KubernetesEnvSupport.reharvestMap(env);
                 //Client client = buildClient();
                 String wurl = reharvestMap.get("url");
                 if (!wurl.endsWith("/")) {
@@ -196,6 +82,129 @@ public class KubernetesReharvestProcess {
             LOGGER.severe("Exception :" + thr.getMessage());
         }
 
+    }
+
+    static void run(Map<String, String> env, CloseableHttpClient closeableHttpClient, AtomicReference<String> idReference) throws Exception {
+        Map<String, String> iterationMap = KubernetesEnvSupport.iterationMap(env);
+        if (!iterationMap.containsKey("batch")) {
+            iterationMap.put("batch", "45");
+        }
+        Map<String, String> reharvestMap = KubernetesEnvSupport.reharvestMap(env);
+        Map<String, String> destinationMap = KubernetesEnvSupport.destinationMap(env);
+        Map<String, String> proxyMap = KubernetesEnvSupport.proxyMap(env);
+        boolean onlyShowConfiguration = env.containsKey(ONLY_SHOW_CONFIGURATION);
+        int maxItemsToDelete = env.containsKey(MAX_ITEMS_TO_DELETE) ? Integer.parseInt(env.get(MAX_ITEMS_TO_DELETE)) : DEFAULT_MAX_ITEMS_TO_DELETE;
+        long commitWaitMillis = ReharvestUtils.parseCommitWaitMillis(env.get(COMMIT_WAIT_MILLIS));
+        String successState = env.getOrDefault("successState", env.getOrDefault(SUCCESS_STATE, "closed"));
+
+        if (reharvestMap.containsKey("url") && proxyMap.containsKey("url")) {
+            String wurl = reharvestMap.get("url");
+            if (!wurl.endsWith("/")) {
+                wurl = wurl + "/";
+            }
+
+            // Top item
+            LOGGER.info("Requesting :"+wurl + "top?state=open");
+            HttpGet get = new HttpGet(wurl + "top?state=open");
+            try(CloseableHttpResponse response = closeableHttpClient.execute(get)) {
+                int code = response.getCode();
+                if (code == 200) {
+                    HttpEntity entity = response.getEntity();
+                    InputStream is = entity.getContent();
+                    String str = IOUtils.toString(is, "UTF-8");
+                    LOGGER.info(String.format("Response is %s", str));
+                    JSONObject itemObject = new JSONObject(str);
+
+                    String id = itemObject.getString("id");
+                    idReference.set(id);
+                    String pid = itemObject.getString("pid");
+                    if (!onlyShowConfiguration) {
+                        changeState(closeableHttpClient, wurl, id,"running");
+                        String podname = env.get("HOSTNAME");
+                        if (cz.incad.kramerius.utils.StringUtils.isAnyString(podname)) {
+                            changePodname(closeableHttpClient, wurl, id, podname);
+                        }
+                    }
+
+                    List<Pair<String,String>> allPidsList = new ArrayList<>();
+                    try {
+                        allPidsList = ReharvestUtils.findPidByType(iterationMap, closeableHttpClient, ReharvestItem.fromJSON(itemObject), maxItemsToDelete);
+                        // check size; if size > 10000 - fail state
+                        if (allPidsList.size() <  maxItemsToDelete) {
+
+                            String proxyURl = proxyMap.get("url");
+                            if (proxyURl != null) {
+                                ReharvestItem reharvestItem = ReharvestItem.fromJSON(itemObject);
+                                LOGGER.log(Level.INFO, String.format("Reharvest item before check %s", reharvestItem.toString()));
+                                Map<String, JSONObject> configurations = libraryConfigurations(closeableHttpClient, proxyURl,reharvestItem);
+                                LOGGER.info("Configurations:"+configurations);
+                                if (!reharvestItem.getTypeOfReharvest().isDeletingReharvest()) {
+                                    validateLibraryConfigurations(reharvestItem, configurations);
+                                    // check channels before delete
+                                    ChannelUtils.checkSolrChannelEndpoints(closeableHttpClient, configurations);
+                                }
+
+                                // delete all asociated pids from index
+                                String build = ReharvestUtils.deleteAllGivenPids(closeableHttpClient, destinationMap,
+                                        allPidsList, onlyShowConfiguration, commitWaitMillis);
+                                LOGGER.info(String.format("Deleted pids results %s",build));
+
+                                // reindex pids
+                                if (!reharvestItem.getTypeOfReharvest().isDeletingReharvest()) {
+
+                                    if (reharvestItem.getTypeOfReharvest().isNewHarvest()) {
+                                        // find properties from libs
+                                        Map<String, Map<String, String>> foundRoots = ReharvestUtils.findRootsAndPidPathsFromLibs(closeableHttpClient,pid,configurations);
+                                        LOGGER.info("Found roots:"+foundRoots);
+                                        //String foundPid = null;
+                                        String foundRootPid = null;
+                                        String ownPidPath = null;
+                                        for (String key : foundRoots.keySet()) {
+                                            foundRootPid = foundRoots.get(key).get("root.pid");
+                                            ownPidPath = foundRoots.get(key).get("own_pid_path");
+                                        }
+                                        if (ownPidPath != null) {
+                                            LOGGER.info("Own pid path "+ownPidPath);
+                                            reharvestItem.setOwnPidPath(ownPidPath);
+                                        }
+                                        if (foundRootPid != null) {
+                                            LOGGER.info("root pid "+ownPidPath);
+                                            reharvestItem.setRootPid(foundRootPid);
+                                        }
+
+                                        LOGGER.log(Level.INFO, "Reharvest item after check {0}", reharvestItem.toString());
+                                    }
+
+
+                                    ReharvestUtils.reharvestPIDFromGivenCollections(pid, configurations,
+                                            "" + onlyShowConfiguration, destinationMap, iterationMap,
+                                            reharvestItem, commitWaitMillis);
+                                }
+                                if (!onlyShowConfiguration) {
+                                    changeState(closeableHttpClient, wurl, id, successState);
+                                }
+                            } else {
+                                LOGGER.severe("No proxy configuration");
+                            }
+                        } else {
+                            changeState(closeableHttpClient, wurl, id,"too_big");
+                            String compare = String.format("delete.size()  %d >=  maxItemstoDelete %d", allPidsList.size(), maxItemsToDelete);
+                            LOGGER.severe(String.format( "Too big to reharvest (%s)  -> manual change ", compare));
+                        }
+
+                    } catch(TooBigException ex) {
+                        changeState(closeableHttpClient, wurl, id,"too_big");
+                        LOGGER.log(Level.SEVERE, "Too big to reharvest; queue item marked too_big: " + ex.getMessage(), ex);
+                    }
+                } else {
+                    LOGGER.info("No item to reharvest");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } else {
+            LOGGER.severe("No proxy or reharvest configuration");
+        }
     }
 
 
@@ -221,6 +230,12 @@ public class KubernetesReharvestProcess {
     public static Map<String, JSONObject> libraryConfigurations(CloseableHttpClient closeableHttpClient, String proxyURl, ReharvestItem reharvestItem) {
         Map<String, JSONObject> configurations = new HashMap<>();
         HttpGet get = new HttpGet(proxyURl);
+        LOGGER.info("Requesting :"+proxyURl);
+        try {
+            ProcessTokenSupport.setBearerToken(get, closeableHttpClient);
+        } catch (IOException e) {
+            throw new RuntimeException("Unable to obtain process token for library configurations", e);
+        }
         try(CloseableHttpResponse response = closeableHttpClient.execute(get)) {
             int code = response.getCode();
             if (code == 200) {
@@ -240,6 +255,7 @@ public class KubernetesReharvestProcess {
                         configURl += key + "/config";
 
                         HttpGet configGet = new HttpGet(configURl);
+                        ProcessTokenSupport.setBearerToken(configGet, closeableHttpClient);
                         try(CloseableHttpResponse configResult = closeableHttpClient.execute(configGet)) {
 
                             InputStream configStream = configResult.getEntity().getContent();
@@ -258,10 +274,25 @@ public class KubernetesReharvestProcess {
                         }
                     }
                 }
+            } else {
+                LOGGER.severe("Status code:"+code +" URL:"+get.toString());
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
         return configurations;
+    }
+
+    public static void validateLibraryConfigurations(ReharvestItem item, Map<String, JSONObject> configurations) {
+        if (configurations == null || configurations.isEmpty()) {
+            throw new IllegalStateException("No enabled library configuration found for reharvest item " + item.getId());
+        }
+        List<String> requested = item.getLibraries();
+        if (requested != null && !requested.isEmpty()) {
+            List<String> missing = requested.stream().filter(library -> !configurations.containsKey(library)).toList();
+            if (!missing.isEmpty()) {
+                throw new IllegalStateException("Requested reharvest libraries are unavailable: " + missing);
+            }
+        }
     }
 }

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<mets:mets LABEL="Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al" TYPE="Sound recording" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:mets="http://www.loc.gov/METS/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <mets:metsHdr CREATEDATE="2019-08-14T15:25:55.240Z" LASTMODDATE="2024-06-12T12:28:32.107Z">
+        <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION">
+            <mets:name>NarodniMuzeum</mets:name>
+        </mets:agent>
+        <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION">
+            <mets:name>NarodniMuzeum</mets:name>
+        </mets:agent>
+    </mets:metsHdr>
+    <mets:dmdSec ID="MODSMD_SOUNDCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDCOLLECTION_0001" xmlns:foxml="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:identifier type="uuid">a814ddc7-3b0c-491f-9b46-40f5b0f8c050</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:abe370-0000bu</mods:identifier>
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">ABE345</mods:physicalLocation>
+  </mods:location>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20190814T152555</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20211026T154104</mods:recordChangeDate>
+                        <mods:recordIdentifier>kpw017</mods:recordIdentifier>
+                        <mods:recordOrigin>machine generated</mods:recordOrigin>
+                        <mods:descriptionStandard>aacr</mods:descriptionStandard>
+                        <mods:recordInfoNote>Converted from MARCXML to MODS version 3.6 using MARC21slim2MODS3.xsl
+                (Revision 1.98 2018/02/09, ProArc patch 16.884 2019/02/10)</mods:recordInfoNote>
+  </mods:recordInfo>
+                    <mods:titleInfo>
+                        <mods:title>Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al</mods:title>
+  </mods:titleInfo>
+                    <mods:typeOfResource>text</mods:typeOfResource>
+</mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:identifier>uuid:a814ddc7-3b0c-491f-9b46-40f5b0f8c050</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:abe370-0000bu</dc:identifier>
+                    <dc:source>ABE345</dc:source>
+                    <dc:title>Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al</dc:title>
+                    <dc:type>text</dc:type>
+                    <dc:type>model:soundrecording</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SOUNDRECORDING_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDRECORDING_0001" xmlns:foxml="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:genre>sound recording</mods:genre>
+                    <mods:identifier type="uuid">d180b2fc-5fb4-4325-939b-477ab19b30bc</mods:identifier>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20190814T152936</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20190814T152942</mods:recordChangeDate>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+  </mods:recordInfo>
+                    <mods:titleInfo>
+                        <mods:title>Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al</mods:title>
+  </mods:titleInfo>
+</mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDRECORDING_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:identifier>uuid:d180b2fc-5fb4-4325-939b-477ab19b30bc</dc:identifier>
+                    <dc:title>Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al</dc:title>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SOUNDRECORDING_0002">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDRECORDING_0002" xmlns:foxml="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:genre>sound recording</mods:genre>
+                    <mods:identifier type="uuid">001500be-6409-481b-b462-6e98ab944ad2</mods:identifier>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20240612T122738</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20240612T122738</mods:recordChangeDate>
+                        <mods:descriptionStandard>aacr</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:titleInfo>
+                        <mods:title>Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al</mods:title>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDRECORDING_0002">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:identifier>uuid:001500be-6409-481b-b462-6e98ab944ad2</dc:identifier>
+                    <dc:title>Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al</dc:title>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="MC_AUDIOGRP" USE="master">
+            <mets:file ID="mca_wav_abe370-0000bu_0001" SEQ="0" MIMETYPE="audio/wave" SIZE="19005440" CREATED="2024-06-12T12:29:45.341Z" CHECKSUM="99a8cdcb6d6c15ed382a039d935e82d7" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy_audio/mca_wav_abe370-0000bu_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mca_wav_abe370-0000bu_0002" SEQ="1" MIMETYPE="audio/wave" SIZE="69595796" CREATED="2024-06-12T12:29:46.665Z" CHECKSUM="b7770c9f4b05f3564c9b798b34fe6997" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy_audio/mca_wav_abe370-0000bu_0002.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="SA_AUDIOGRP" USE="raw">
+            <mets:file ID="sa_wav_abe370-0000bu_0001" SEQ="0" MIMETYPE="audio/wave" SIZE="19005440" CREATED="2024-06-12T12:29:45.464Z" CHECKSUM="99a8cdcb6d6c15ed382a039d935e82d7" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="source_audio/sa_wav_abe370-0000bu_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="sa_wav_abe370-0000bu_0002" SEQ="1" MIMETYPE="audio/wave" SIZE="69595796" CREATED="2024-06-12T12:29:47.120Z" CHECKSUM="b7770c9f4b05f3564c9b798b34fe6997" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="source_audio/sa_wav_abe370-0000bu_0002.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TXTGRP" USE="Text">
+            <mets:file ID="txt_abe370-0000bu_0001" SEQ="0" MIMETYPE="text/plain" SIZE="110" CREATED="2024-06-12T12:29:46.059Z" CHECKSUM="64f2820966c2d6c269c363fcba17d68d" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="txt/txt_abe370-0000bu_0001.txt" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="txt_abe370-0000bu_0002" SEQ="1" MIMETYPE="text/plain" SIZE="1745" CREATED="2024-06-12T12:29:46.365Z" CHECKSUM="b44d3e1e9809bc17f3513eeb1fc84938" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="txt/txt_abe370-0000bu_0002.txt" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_IMGGRP" USE="Images">
+            <mets:file ID="uc_abe370-0000bu_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="1252367" CREATED="2024-06-12T12:29:46.059Z" CHECKSUM="18435c4fbb9433389a783997ae96223c" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_abe370-0000bu_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uc_abe370-0000bu_0002" SEQ="1" MIMETYPE="image/jp2" SIZE="1972792" CREATED="2024-06-12T12:29:46.366Z" CHECKSUM="187ae84af81da6324722124f07023740" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_abe370-0000bu_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="ALTOGRP" USE="Layout">
+            <mets:file ID="alto_abe370-0000bu_0001" SEQ="0" MIMETYPE="text/xml" SIZE="5351" CREATED="2024-06-12T12:29:46.068Z" CHECKSUM="e8d35e9394f0c1d0b1ac6e4ea83c167e" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="alto/alto_abe370-0000bu_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="alto_abe370-0000bu_0002" SEQ="1" MIMETYPE="text/xml" SIZE="40326" CREATED="2024-06-12T12:29:46.378Z" CHECKSUM="bb5afd5624e2a77816596aae04511d72" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="alto/alto_abe370-0000bu_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TECHMDGRP" USE="Technical Metadata">
+            <mets:file ID="amd_mets_audio_abe370-0000bu_0001" SEQ="0" MIMETYPE="text/xml" SIZE="38198" CREATED="2024-06-12T12:29:46.041Z" CHECKSUM="92014642be85325ba6dfa6da3b8c6110" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_audio_abe370-0000bu_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_abe370-0000bu_0001" SEQ="0" MIMETYPE="text/xml" SIZE="34264" CREATED="2024-06-12T12:29:46.346Z" CHECKSUM="368fe575635607f92a335746ce05fd18" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_abe370-0000bu_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_abe370-0000bu_0002" SEQ="1" MIMETYPE="text/xml" SIZE="34267" CREATED="2024-06-12T12:29:46.649Z" CHECKSUM="7faea9b251fa8bfb4271bf93a6ac8270" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_abe370-0000bu_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_audio_abe370-0000bu_0002" SEQ="1" MIMETYPE="text/xml" SIZE="38199" CREATED="2024-06-12T12:29:48.345Z" CHECKSUM="817c627dd645762f89b26948f05a901f" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_audio_abe370-0000bu_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_AUDIOGRP" USE="user">
+            <mets:file ID="uca_mp3_abe370-0000bu_0001" SEQ="0" MIMETYPE="audio/mp3" SIZE="262144" CREATED="2024-06-12T12:29:45.584Z" CHECKSUM="d364db7dee1821c60c9aef2aaece15b3" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy_audio/uca_mp3_abe370-0000bu_0001.mp3" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uca_mp3_abe370-0000bu_0002" SEQ="1" MIMETYPE="audio/mp3" SIZE="2901854" CREATED="2024-06-12T12:29:47.569Z" CHECKSUM="fc700e6b590afbf9f813f250022f1a47" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy_audio/uca_mp3_abe370-0000bu_0002.mp3" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="MC_IMGGRP" USE="Images">
+            <mets:file ID="mc_abe370-0000bu_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="9308592" CREATED="2024-06-12T12:29:46.068Z" CHECKSUM="f11485d3aa7f5bd236d19c7c4ed5ac12" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_abe370-0000bu_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mc_abe370-0000bu_0002" SEQ="1" MIMETYPE="image/jp2" SIZE="7528342" CREATED="2024-06-12T12:29:46.378Z" CHECKSUM="9f26376e835577373c0dcb83c49eaf8f" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_abe370-0000bu_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap TYPE="LOGICAL" LABEL="Logical_Structure">
+        <mets:div ID="SOUNDCOLLECTION_0001" LABEL="Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al" DMDID="MODSMD_SOUNDCOLLECTION_0001" TYPE="SOUNDCOLLECTION">
+            <mets:div ID="SOUNDRECORDING_0001" LABEL="Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al" DMDID="MODSMD_SOUNDRECORDING_0001" TYPE="SOUNDRECORDING"/>
+            <mets:div ID="SOUNDRECORDING_0002" LABEL="Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al" DMDID="MODSMD_SOUNDRECORDING_0002" TYPE="SOUNDRECORDING"/>
+        </mets:div>
+    </mets:structMap>
+    <mets:structMap TYPE="PHYSICAL" LABEL="Physical_Structure">
+        <mets:div ID="DIV_P_0000" LABEL="Základní pojmy divadla : teatrologický slovník / [pod vedením Petra Pavlovského ... zpracovali Marie Bílková ... et al" DMDID="MODSMD_SOUNDCOLLECTION_0001" TYPE="sound collection">
+            <mets:div ID="DIV_AUDIO_0001" ORDER="1" ORDERLABEL="1" TYPE="sound">
+                <mets:fptr FILEID="mca_wav_abe370-0000bu_0001"/>
+                <mets:fptr FILEID="sa_wav_abe370-0000bu_0001"/>
+                <mets:fptr FILEID="uca_mp3_abe370-0000bu_0001"/>
+                <mets:fptr FILEID="amd_mets_audio_abe370-0000bu_0001"/>
+            </mets:div>
+            <mets:div ID="DIV_P_PAGE_0001" ORDER="1" ORDERLABEL="1" TYPE="booklet">
+                <mets:fptr FILEID="txt_abe370-0000bu_0001"/>
+                <mets:fptr FILEID="uc_abe370-0000bu_0001"/>
+                <mets:fptr FILEID="alto_abe370-0000bu_0001"/>
+                <mets:fptr FILEID="mc_abe370-0000bu_0001"/>
+                <mets:fptr FILEID="amd_mets_abe370-0000bu_0001"/>
+            </mets:div>
+            <mets:div ID="DIV_P_PAGE_0002" ORDER="2" ORDERLABEL="2" TYPE="booklet">
+                <mets:fptr FILEID="txt_abe370-0000bu_0002"/>
+                <mets:fptr FILEID="uc_abe370-0000bu_0002"/>
+                <mets:fptr FILEID="alto_abe370-0000bu_0002"/>
+                <mets:fptr FILEID="mc_abe370-0000bu_0002"/>
+                <mets:fptr FILEID="amd_mets_abe370-0000bu_0002"/>
+            </mets:div>
+            <mets:div ID="DIV_AUDIO_0002" ORDER="2" ORDERLABEL="2" TYPE="sound">
+                <mets:fptr FILEID="mca_wav_abe370-0000bu_0002"/>
+                <mets:fptr FILEID="sa_wav_abe370-0000bu_0002"/>
+                <mets:fptr FILEID="uca_mp3_abe370-0000bu_0002"/>
+                <mets:fptr FILEID="amd_mets_audio_abe370-0000bu_0002"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structLink>
+        <mets:smLink xlink:to="DIV_P_PAGE_0001" xlink:from="SOUNDCOLLECTION_0001"/>
+        <mets:smLink xlink:to="DIV_P_PAGE_0002" xlink:from="SOUNDCOLLECTION_0001"/>
+        <mets:smLink xlink:to="DIV_AUDIO_0001" xlink:from="SOUNDRECORDING_0001"/>
+        <mets:smLink xlink:to="DIV_AUDIO_0002" xlink:from="SOUNDRECORDING_0002"/>
+    </mets:structLink>
+</mets:mets>

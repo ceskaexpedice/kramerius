@@ -17,6 +17,10 @@
 package cz.incad.Kramerius;
 
 import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 
 import jakarta.servlet.ServletConfig;
@@ -25,21 +29,25 @@ import jakarta.servlet.ServletException;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.name.Named;
+import com.sun.jersey.api.client.Client;
 
 import cz.incad.Kramerius.backend.guice.GuiceServlet;
-import cz.incad.kramerius.database.MostDesirableDbInitializer;
 import cz.incad.kramerius.database.VersionDbInitializer;
 import cz.incad.kramerius.database.VersionService;
+import cz.incad.kramerius.database.provider.CDKCacheConnectionProvider;
 import cz.incad.kramerius.pdf.GeneratePDFService;
 import cz.incad.kramerius.rest.oai.db.OAIDBInitializer;
 import cz.incad.kramerius.security.database.ConfigDBInitializer;
 import cz.incad.kramerius.security.database.SecurityDbInitializer;
+import cz.incad.kramerius.security.auth.AttributeRoleRulesService;
 import cz.incad.kramerius.service.LifeCycleHookRegistry;
 import cz.incad.kramerius.service.TextsService;
 import cz.incad.kramerius.statistics.database.StatisticDbInitializer;
 import cz.incad.kramerius.uiconfig.UIConfigDbInitializer;
 import cz.incad.kramerius.users.database.LoggedUserDbHelper;
 import cz.incad.kramerius.utils.DatabaseUtils;
+import cz.incad.kramerius.utils.conf.KConfiguration;
+import cz.incad.kramerius.utils.solr.SolrSchemaVerifier;
 import cz.inovatika.cdk.cache.CDKCacheInitializer;
 import cz.incad.kramerius.workmode.WorkModeDbInitializer;
 import cz.inovatika.folders.db.FolderDatabaseInitializer;
@@ -73,6 +81,9 @@ public class StartupServlet extends GuiceServlet {
     VersionService versionService;
 
     @Inject
+    AttributeRoleRulesService attributeRoleRulesService;
+
+    @Inject
     LifeCycleHookRegistry lifecycleRegistry;
 
     @Override
@@ -91,6 +102,7 @@ public class StartupServlet extends GuiceServlet {
         // optional connection
         Connection cdkCacheConnection = null;
         try {
+            verifySolrSchemas();
             // system db connection
             k7dbConnection = this.systemConnectionProvider.get();
             usersConnection = this.usersConnectionProvider.get();
@@ -109,14 +121,12 @@ public class StartupServlet extends GuiceServlet {
             // ui_config mode table
             UIConfigDbInitializer.initDatabase(k7dbConnection);
 
-            // mostdesirable table
-            MostDesirableDbInitializer.initDatabase(k7dbConnection, versionService);
-
             // all security tables
             SecurityDbInitializer.initDatabase(k7dbConnection, versionService);
 
             // init config table
             ConfigDBInitializer.initDatabase(k7dbConnection, versionService);
+            attributeRoleRulesService.initialize();
 
             // statistics tables
             StatisticDbInitializer.initDatabase(k7dbConnection, versionService);
@@ -135,6 +145,16 @@ public class StartupServlet extends GuiceServlet {
             // -- CDK cache initialization --
             if (cdkCacheConnection != null) {
                 CDKCacheInitializer.initDatabase(cdkCacheConnection);
+            }
+            for (String category : CDKCacheConnectionProvider.dedicatedCategories()) {
+                Connection dedicatedConnection = CDKCacheConnectionProvider.getDedicatedConnection(category);
+                if (dedicatedConnection != null) {
+                    try {
+                        CDKCacheInitializer.initDatabase(dedicatedConnection);
+                    } finally {
+                        DatabaseUtils.tryClose(dedicatedConnection);
+                    }
+                }
             }
             // -- End of CDK cache initialization --
 
@@ -163,6 +183,57 @@ public class StartupServlet extends GuiceServlet {
                 DatabaseUtils.tryClose(cdkCacheConnection);
             }
         }
+    }
+
+    private void verifySolrSchemas() throws ServletException {
+        KConfiguration configuration = KConfiguration.getInstance();
+        String configuredCores = configuration.getProperty("solr.schema.check.cores", "logs,search,processing");
+        String logsUrl = configuration.getConfiguration().containsKey("k7.log.solr.point")
+                ? configuration.getProperty("k7.log.solr.point", "http://localhost:8983/solr/logs")
+                : configuration.getProperty("api.log.point", "http://localhost:8983/solr/logs");
+
+        Map<String, String> coreUrls = new LinkedHashMap<>();
+        coreUrls.put("logs", logsUrl);
+        coreUrls.put("search", configuration.getSolrSearchHost());
+        coreUrls.put("processing", configuration.getSolrProcessingHost());
+
+        Client client = Client.create();
+        int timeout = Integer.parseInt(configuration.getProperty("http.timeout", "10000"));
+        client.setConnectTimeout(timeout);
+        client.setReadTimeout(timeout);
+        List<String> problems = new ArrayList<>();
+        try {
+            for (String configuredCore : configuredCores.split(",")) {
+                String coreName = configuredCore.trim();
+                if (coreName.isEmpty()) {
+                    continue;
+                }
+                String coreUrl = coreUrls.get(coreName);
+                if (coreUrl == null) {
+                    problems.add("Unknown Solr core '" + coreName
+                            + "' in solr.schema.check.cores (supported: " + String.join(", ", coreUrls.keySet()) + ")");
+                    continue;
+                }
+                try {
+                    SolrSchemaVerifier.SchemaCheckResult result =
+                            SolrSchemaVerifier.verifyCore(client, coreName, coreUrl);
+                    if (!result.isValid()) {
+                        problems.add(coreName + " (" + coreUrl + "): "
+                                + String.join("; ", result.getDifferences()));
+                    }
+                } catch (Exception e) {
+                    problems.add(coreName + " (" + coreUrl + "): " + e.getMessage());
+                }
+            }
+        } finally {
+            client.destroy();
+        }
+
+        if (!problems.isEmpty()) {
+            throw new ServletException("Solr required-field check failed; Kramerius will not start:\n - "
+                    + String.join("\n - ", problems));
+        }
+        LOGGER.info("Required fields are present in configured Solr cores: " + configuredCores);
     }
 
     @Override

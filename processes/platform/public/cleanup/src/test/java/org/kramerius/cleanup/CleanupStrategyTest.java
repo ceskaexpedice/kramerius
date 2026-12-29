@@ -67,10 +67,11 @@ class CleanupStrategyTest {
         // To get under 1.5KB, it must delete file1 and file2.
         SizeLimitCleanupStrategy strategy = new SizeLimitCleanupStrategy(1500, tempDir);
 
-        // THEN:
+        // THEN: delete the oldest files required to get below the limit,
+        // while keeping the newest file inside the available budget.
         assertTrue(strategy.shouldDelete(file1, getAttrs(file1)), "Oldest file should be deleted");
         assertTrue(strategy.shouldDelete(file2, getAttrs(file2)), "Second oldest should be deleted to fit limit");
-        assertTrue(strategy.shouldDelete(file3, getAttrs(file3)), "Newest file should be deleted as well");
+        assertFalse(strategy.shouldDelete(file3, getAttrs(file3)), "Newest file should be kept once the limit is met");
     }
 
     @Test

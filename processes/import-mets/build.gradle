@@ -15,7 +15,6 @@ dependencies {
     api project(':processes:import')
 //    api project(':processes:import-jaxb')
     api project(':processes:import-jaxb-periodical')
-    api project(':processes:import-jaxb-monograph')
 
     api 'org.jsoup:jsoup:1.16.1'
 
@@ -27,3 +26,12 @@ dependencies {
 
 
 
+
+test {
+    // KConfiguration uses user.home to locate migration.properties.
+    systemProperty 'user.home', layout.buildDirectory.dir('test-home').get().asFile
+    if (providers.gradleProperty('captureMetsBaseline').isPresent()) {
+        systemProperty 'mets.baseline.output', layout.buildDirectory.dir('mets-baseline').get().asFile
+        outputs.upToDateWhen { false }
+    }
+}

@@ -68,11 +68,18 @@ public class ChannelUtils {
 
     public static JSONObject checkUserChannelEndpoint(CloseableHttpClient client, String ac,String fullChannelUrl, boolean header) {
         HttpGet get = new HttpGet(fullChannelUrl);
+        String apikey = KConfiguration.getInstance().getConfiguration()
+                .getString("cdk.collections.sources." + ac + ".apikey");
+
         get.setHeader("Accept", "application/json");
         if (header) {
             String headerText = "header_shib-session-id=_dd68cbd66641c9b647b05509ac0241fa|header_shib-session-expires=1592847906|header_shib-identity-provider=https://shibboleth.mzk.cz/simplesaml/metadata.xml|header_shib-authentication-method=urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport|header_shib-handler=https://dnnt.mzk.cz/Shibboleth.sso|header_eppn=test|header_entitlement=cdk.entitlement|header_eduPersonEntitlement=urn:mace:dir:entitlement:common-lib-terms|header_knav_type=validuser|header_knav_session_eppn=test|header_displayName=Inovatika|header_expiration_time=1720851072|header_knav_entitlement=urn:mace:dir:entitlement:common-lib-terms|header_entitlement=urn:mace:dir:entitlement:common-lib-terms|header_remote_user=f4ca5f6c5859d882f16aea477cd64a4c5887d3df824b91c7ab29c66091fccfff.aadzzwnyzxqx1rezk8w/sgpucjhb9hbrkxz8las3xof3hlpgnr6/ocwgyi82t6vwjepzgkru4iayuqkirk8dfilp68/i9ffozxdb25+wbrr8ij10tbowcfqgooztwhoiezaug/qijsyq1iftbo9cm5zq4z+h2ivqutjhv9trbjsdtnx0svpgtim=|header_eduPersonScopedAffiliation=[employee@lib.cas.cz, member@lib.cas.cz]|header_token_id=e96c9aec-a262-4fc6-8fe1-4104bdaa8dc8|header_affiliation=[employee@lib.cas.cz, member@lib.cas.cz]|header_knav_affiliation=[employee@lib.cas.cz, member@lib.cas.cz]|header_eduPersonPrincipalName=principalname@lib.cas.cz|header_knav_dnnt_user=test|header_eduPersonUniqueId=eduperson@lib.cas.cz|header_expires_in=1801|header_preffered_user_name=f4ca5f6c5859d882f16aea477cd64a4c5887d3df824b91c7ab29c66091fccfff.aadzzwnyzxqx1rezk8w/sgpucjhb9hbrkxz8las3xof3hlpgnr6/ocwgyi82t6vwjepzgkru4iayuqkirk8dfilp68/i9ffozxdb25+wbrr8ij10tbowcfqgooztwhoiezaug/qijsyq1iftbo9cm5zq4z+h2ivqutjhv9trbjsdtnx0svpgtim=|header_email=xxx@time.com|header_authentication_time=1720849271|header_ip_address=xx.xx.xx.xx";
             get.setHeader("CDK_TOKEN_PARAMETERS", headerText);
         }
+        if (StringUtils.isAnyString(apikey)) {
+            get.addHeader("X-API-KEY", apikey);
+        }
+
         try (CloseableHttpResponse response = client.execute(get)) {
             int code = response.getCode();
             if (code == 200) {
@@ -106,8 +113,16 @@ public class ChannelUtils {
 
 
     public static void checkSolrChannelEndpoint(CloseableHttpClient apacheClient, String ac, String fullChannelUrl) {
-        HttpGet head = new HttpGet(fullChannelUrl+"/select?q=*&rows=0&wt=json");
-        try (CloseableHttpResponse response = apacheClient.execute(head)) {
+        String apikey = KConfiguration.getInstance().getConfiguration()
+                .getString("cdk.collections.sources." + ac + ".apikey");
+
+        HttpGet get = new HttpGet(fullChannelUrl+"/select?q=*&rows=0&wt=json");
+        get.setHeader("User-Agent", "CDK/1.0");
+        if (StringUtils.isAnyString(apikey)) {
+            get.addHeader("X-API-KEY", apikey);
+        }
+
+        try (CloseableHttpResponse response = apacheClient.execute(get)) {
             int code = response.getCode();
             if (code == 200) {
                 // ok - live channel
@@ -119,6 +134,9 @@ public class ChannelUtils {
     }
 
     public static String solrChannelPidExistence(CloseableHttpClient apacheClient, String ac, String fullChannelUrl, String apiVersion, String pid) throws UnsupportedEncodingException {
+        String apikey = KConfiguration.getInstance().getConfiguration()
+                .getString("cdk.collections.sources." + ac + ".apikey");
+
         String query = null;
         String url = null;
         if (apiVersion.toLowerCase().equals("v5")) {
@@ -128,8 +146,13 @@ public class ChannelUtils {
             query = URLEncoder.encode( "pid:\""+pid+"\"", "UTF-8");
             url = fullChannelUrl+"/select?q="+query+"&rows=10&wt=json&fl=pid,model,pid_paths,root.pid";
         }
-        HttpGet head = new HttpGet(url);
-        try (CloseableHttpResponse response = apacheClient.execute(head)) {
+        HttpGet get = new HttpGet(url);
+        get.setHeader("User-Agent", "CDK/1.0");
+        if (StringUtils.isAnyString(apikey)) {
+            get.addHeader("X-API-KEY", apikey);
+        }
+
+        try (CloseableHttpResponse response = apacheClient.execute(get)) {
             int code = response.getCode();
             if (code == 200) {
                 HttpEntity entity = response.getEntity();
@@ -143,6 +166,39 @@ public class ChannelUtils {
         }
         return null;
     }
-    
+
+    public static String solrChannelPidExistence(CloseableHttpClient apacheClient, String fullChannelUrl,
+                                                  String apiVersion, String pid, String apiKey,
+                                                  int responseTimeoutSeconds) throws UnsupportedEncodingException {
+        String query;
+        String url;
+        if (apiVersion.toLowerCase().equals("v5")) {
+            query = URLEncoder.encode("PID:\"" + pid + "\"", "UTF-8");
+            url = fullChannelUrl + "/select?q=" + query + "&rows=10&wt=json&fl=PID,fedora.model,pid_path,root_pid,own_model_path,own_pid_path";
+        } else {
+            query = URLEncoder.encode("pid:\"" + pid + "\"", "UTF-8");
+            url = fullChannelUrl + "/select?q=" + query + "&rows=10&wt=json&fl=pid,model,pid_paths,root.pid,own_model_path,own_pid_path";
+        }
+        HttpGet get = new HttpGet(url);
+        get.setHeader("User-Agent", "CDK/1.0");
+        if (StringUtils.isAnyString(apiKey)) {
+            get.addHeader("X-API-KEY", apiKey);
+        }
+        get.setConfig(RequestConfig.custom()
+                .setResponseTimeout(Timeout.ofSeconds(responseTimeoutSeconds))
+                .build());
+
+        try (CloseableHttpResponse response = apacheClient.execute(get)) {
+            if (response.getCode() == 200) {
+                HttpEntity entity = response.getEntity();
+                return IOUtils.toString(entity.getContent(), Charset.forName("UTF-8"));
+            }
+            LOGGER.log(Level.SEVERE, String.format("Bad response %d", response.getCode()));
+        } catch (IOException ex) {
+            LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
+        }
+        return null;
+    }
+
 }
 

@@ -32,12 +32,16 @@ import cz.incad.kramerius.rest.IIPImagesSupport;
 import cz.incad.kramerius.rest.api.exceptions.ActionNotAllowed;
 import cz.incad.kramerius.rest.api.exceptions.BadRequestException;
 import cz.incad.kramerius.rest.apiNew.client.v70.ItemsResource;
+import cz.incad.kramerius.statistics.ImageAccessKind;
+import cz.incad.kramerius.statistics.ImageAccessLogPolicy;
+import cz.incad.kramerius.statistics.accesslogs.solr.SolrStatisticsAccessLogImpl;
 import cz.incad.kramerius.iiif.IIIFUtils;
 import cz.incad.kramerius.security.RightsResolver;
 import cz.incad.kramerius.security.SecuredActions;
 import cz.incad.kramerius.security.User;
 import cz.incad.kramerius.statistics.accesslogs.AggregatedAccessLogs;
 import cz.incad.kramerius.utils.RESTHelper;
+import cz.incad.kramerius.utils.conf.KConfiguration;
 
 /**
  * Provides support for IIIF endpoints
@@ -45,13 +49,14 @@ import cz.incad.kramerius.utils.RESTHelper;
  */
 public class CDKIIIFResource extends AbstractTileResource {
 
-	public static final Logger LOGGER = Logger.getLogger(CDKIIIFResource.class.getName());
+    public static final Logger LOGGER = Logger.getLogger(CDKIIIFResource.class.getName());
 
     @Inject
     @Named("new-index")
     private SolrAccess solrAccess;
 
     @Inject
+    @Named("cachedRightsResolver")
     private RightsResolver actionAllowed;
 
     @Inject
@@ -59,7 +64,7 @@ public class CDKIIIFResource extends AbstractTileResource {
 
     @Inject
     Provider<HttpServletRequest> requestProvider;
-    
+
     @Inject
     Provider<HttpServletResponse> responseProvider;
 
@@ -73,36 +78,29 @@ public class CDKIIIFResource extends AbstractTileResource {
     @Inject
     protected transient HttpAsyncClient client;
 
-    
+
     public Response iiifManifest(String pid) {
         try {
-            
+
             //unescape PID
             pid = URLDecoder.decode(pid, "UTF-8");
 
-            ObjectPidsPath[] paths = solrAccess.getPidPaths(pid);
-            boolean permited = false;
-            for (ObjectPidsPath pth : paths) {
-                permited = this.actionAllowed.isActionAllowed(userProvider.get(), SecuredActions.A_READ.getFormalName(), pid, null, pth).flag();
-                if (permited) break;
-            }
-
-            if (permited) {
+            if (permitted(pid)) {
                 try {
-                    reportAccess(aggregatedAccessLogs, pid);
+                    if (!"1".equals(requestProvider.get().getHeader("X-CDK-Probe"))) {
+                        reportAccess(aggregatedAccessLogs, pid, ImageAccessKind.IIIF_INFO);
+                    }
                     String u = IIIFUtils.iiifImageEndpoint(pid, akubraRepository);
                     if (u != null) {
                         if (!u.endsWith("/")) { u = u+"/"; }
                         u = u +"info.json";
 
-                        HttpURLConnection con = (HttpURLConnection) RESTHelper.openConnection(u, "", "");
-                        InputStream inputStream = con.getInputStream();
-                        String json = IOUtils.toString(inputStream, Charset.defaultCharset());
+                        String json = IIIFUtils.fetchInfoJson(u);
                         JSONObject object = new JSONObject(json);
                         HttpServletRequest req = this.requestProvider.get();
                         String urlRequest = req.getRequestURL().toString();
                         object.put("@id", urlRequest.substring(0, urlRequest.lastIndexOf('/')));
-                        
+
                         return Response.ok().entity(object.toString()).build();
 
                     } else {
@@ -119,6 +117,17 @@ public class CDKIIIFResource extends AbstractTileResource {
             LOGGER.severe(e.getMessage());
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
         }
+    }
+
+
+    private boolean permitted(String pid) throws IOException {
+        ObjectPidsPath[] paths = solrAccess.getPidPaths(pid);
+        boolean permited = false;
+        for (ObjectPidsPath pth : paths) {
+            permited = this.actionAllowed.isActionAllowed(userProvider.get(), SecuredActions.A_READ.getFormalName(), pid, null, pth).flag();
+            if (permited) break;
+        }
+        return permited;
     }
 
 
@@ -149,6 +158,21 @@ public class CDKIIIFResource extends AbstractTileResource {
     }
 
     public Response iiifTile(String pid, String region, String size, String rotation,String qf, String format) throws IOException {
+        pid = URLDecoder.decode(pid, "UTF-8");
+
+        if (!permitted(pid)) {
+            throw new ActionNotAllowed("not allowed");
+        }
+        int maxTileSize = KConfiguration.getInstance().getConfiguration()
+                .getInt("iiif.tile.maxsize", ImageAccessLogPolicy.DEFAULT_MAX_TILE_SIZE);
+        boolean logTiles = KConfiguration.getInstance().getConfiguration()
+                .getBoolean(ImageAccessLogPolicy.CONF_LOG_TILES, false);
+        String intent = this.requestProvider.get().getHeader(SolrStatisticsAccessLogImpl.HEADER_INTENT);
+        if (ImageAccessLogPolicy.shouldLog(region, size, rotation, qf + "." + format, maxTileSize, intent, logTiles)) {
+            reportAccess(aggregatedAccessLogs, pid,
+                    ImageAccessLogPolicy.kindOf(region, size, rotation, qf + "." + format, maxTileSize, intent));
+        }
+
         String u = IIIFUtils.iiifImageEndpoint(pid, akubraRepository);
         if(u != null) {
             String defaultMime = ItemsResource.IIIF_SUPPORTED_MIMETYPES.get(format);
@@ -157,7 +181,7 @@ public class CDKIIIFResource extends AbstractTileResource {
             if (!u.endsWith("/")) { url.append("/"); }
             String file = qf+"."+format;
             url.append(String.format("%s/%s/%s/%s", region, size, rotation, file));
- 
+
             String mime = defaultMime;
             String[] splited = qf.split("\\.");
             if (splited.length > 1) {
@@ -168,8 +192,8 @@ public class CDKIIIFResource extends AbstractTileResource {
 
             IIPImagesSupport.blockingCopyFromImageServer(this.getClient(), url.toString(),new ByteArrayOutputStream(), builder, mime);
             return builder.build();
-       } else {
-           throw new BadRequestException("PID doesn't have iip server connection");
-       }
-	}
+        } else {
+            throw new BadRequestException("PID doesn't have iip server connection");
+        }
+    }
 }

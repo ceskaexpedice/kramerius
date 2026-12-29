@@ -45,7 +45,8 @@ import cz.incad.kramerius.utils.IPAddressUtils;
 import cz.incad.kramerius.utils.StringUtils;
 import cz.incad.kramerius.utils.conf.KConfiguration;
 import cz.incad.kramerius.utils.pid.LexerException;
-import cz.incad.kramerius.rest.apiNew.client.v70.ClientApiResource;
+import cz.incad.kramerius.rest.apiNew.client.v70.AbstractItemsResource;
+import cz.incad.kramerius.service.impl.MailerImpl;
 import cz.incad.kramerius.rest.apiNew.client.v70.ZoomifyHelper;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.client.Client;
@@ -61,7 +62,7 @@ import org.json.JSONObject;
 /**
  */
 @Path("/client/v7.0/items")
-public class ItemsResource extends ClientApiResource {
+public class ItemsResource extends AbstractItemsResource {
 
     //TODO: uklid
     //(ne-admin) client je neautentizovany, jenom cte data a mela by pred nim byt do urcite miry skryta implementece, takze:
@@ -118,7 +119,7 @@ public class ItemsResource extends ClientApiResource {
 
     //public static final String API_V7 = "v7";
 
-    
+
     @Inject
     Provider<HttpServletRequest> requestProvider;
 
@@ -179,6 +180,13 @@ public class ItemsResource extends ClientApiResource {
     }
 
     @GET
+    @Path("{pid}/foxml")
+    @Produces(MediaType.APPLICATION_XML)
+    public Response getFoxml(@PathParam("pid") String pid) {
+        return localFoxml(pid);
+    }
+
+    @GET
     @Path("{pid}/info")
     @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
     public Response getInfo(@PathParam("pid") String pid) {
@@ -189,7 +197,7 @@ public class ItemsResource extends ClientApiResource {
                 event.addLabel(redirectHandler.getSource());
                 return redirectHandler.info(event);
             } else {
-                return Response.ok().build();
+                return localInfo(pid);
             }
         } catch (WebApplicationException e) {
             throw e;
@@ -238,7 +246,7 @@ public class ItemsResource extends ClientApiResource {
                 event.addLabel(redirectHandler.getSource());
                 return redirectHandler.infoData(event);
             } else {
-                return Response.ok().build();
+                return localInfoData(pid);
             }
         } catch (WebApplicationException e) {
             throw e;
@@ -279,7 +287,7 @@ public class ItemsResource extends ClientApiResource {
     }
 
 
-    
+
     // musime resit pres forward
     @GET
     @Path("{pid}/info/providedByLicenses")
@@ -292,7 +300,7 @@ public class ItemsResource extends ClientApiResource {
                 event.addLabel(redirectHandler.getSource());
                 return redirectHandler.providedByLicenses(event);
             } else {
-                return Response.ok().build();
+                return localInfoProvidedByLicenses(pid);
             }
         } catch (WebApplicationException e) {
             throw e;
@@ -349,7 +357,7 @@ public class ItemsResource extends ClientApiResource {
                 event.addLabel(redirectHandler.getSource());
                 return redirectHandler.infoStructure(event);
             } else {
-                return Response.ok().build();
+                return localInfoStructure(pid);
             }
         } catch (WebApplicationException e) {
             throw e;
@@ -369,7 +377,7 @@ public class ItemsResource extends ClientApiResource {
     public Response getInfoStructure(@PathParam("pid") String pid, @PathParam("source") String source) {
         ApiCallEvent event = this.apiCallMonitor.start("/client/v7.0/items", String.format("/client/v7.0/items/%s/%s/info/structure",pid,source), "", "GET", pid);
         try {
-            ProxyItemHandler redirectHandler = findRedirectHandler(pid,null);
+            ProxyItemHandler redirectHandler = findRedirectHandler(pid,source);
             if (redirectHandler != null) {
                 event.addLabel(redirectHandler.getSource());
                 return redirectHandler.infoStructure(event);
@@ -403,7 +411,7 @@ public class ItemsResource extends ClientApiResource {
                 event.addLabel(redirectHandler.getSource());
                 return redirectHandler.infoImage(event);
             } else {
-                return Response.ok().build();
+                return localInfoImage(pid);
             }
         } catch (WebApplicationException e) {
             throw e;
@@ -495,7 +503,7 @@ public class ItemsResource extends ClientApiResource {
             }
         }
     }
-    
+
     @GET
     @Path("{pid}/metadata/mods")
     @Produces(MediaType.APPLICATION_XML + ";charset=utf-8")
@@ -580,7 +588,7 @@ public class ItemsResource extends ClientApiResource {
             }
         }
     }
-    
+
     @HEAD
     @Path("{source}/{pid}/metadata/dc")
     public Response isMetadataDublinCoreAvailable(@PathParam("pid") String pid, @PathParam("source") String source) {
@@ -683,7 +691,7 @@ public class ItemsResource extends ClientApiResource {
         }
     }
 
-    
+
     @HEAD
     @Path("{source}/{pid}/ocr/text")
     public Response isOcrTextAvailable(@PathParam("pid") String pid, @PathParam("source") String source) {
@@ -696,7 +704,7 @@ public class ItemsResource extends ClientApiResource {
             } else {
                 return Response.ok().build();
             }
-            
+
         } catch (WebApplicationException e) {
             throw e;
         } catch (Throwable e) {
@@ -914,11 +922,21 @@ public class ItemsResource extends ClientApiResource {
 
     public ProxyItemHandler findRedirectHandler(String pid, String source) throws LexerException, IOException {
         if (source == null) {
-        	//source = defaultDocumentSource(pid);
-            source = documentSourceProvider.getDocumentSource(pid);
+            List<String> sources = documentSourceProvider.getDocumentSources(pid);
+            if (sources != null && !sources.isEmpty()) {
+                source = sources.stream()
+                        .filter(instances::isEnabledInstance)
+                        .findFirst()
+                        .orElse(sources.get(0));
+            } else {
+                source = documentSourceProvider.getDocumentSource(pid);
+            }
         }
         OneInstance found = source != null ? instances.find(source) : null;
         if (found!= null) {
+            if (!found.isConnected()) {
+                throw sourceUnavailable(source);
+            }
         	String remoteAddress = IPAddressUtils.getRemoteAddress(this.requestProvider.get(), KConfiguration.getInstance().getConfiguration());
         	ProxyItemHandler proxyHandler = found.createProxyItemHandler(this.userProvider.get(), this.apacheClient.get(), this.deleteTriggerSupport, this.solrAccess, source, pid, remoteAddress);
         	return proxyHandler;
@@ -926,6 +944,17 @@ public class ItemsResource extends ClientApiResource {
             LOGGER.log(Level.WARNING, String.format("No CDK source handler found for PID %s and source '%s'", pid, source));
         	return null;
         }
+    }
+
+    private WebApplicationException sourceUnavailable(String source) {
+        JSONObject error = new JSONObject();
+        error.put("code", "source_disabled");
+        error.put("source", source);
+        error.put("message", "The requested source is currently disabled");
+        return new WebApplicationException(Response.status(Response.Status.SERVICE_UNAVAILABLE)
+                .type(MediaType.APPLICATION_JSON_TYPE)
+                .entity(error.toString())
+                .build());
     }
 
 //    private String defaultDocumentSource(String pid) throws IOException {
@@ -1162,7 +1191,7 @@ public class ItemsResource extends ClientApiResource {
             }
         }
     }
-    
+
     @GET
     @Path("{source}/{pid}/image/thumb")
     public Response getImgThumb(@PathParam("pid") String pid, @PathParam("source") String source) {
@@ -1170,7 +1199,7 @@ public class ItemsResource extends ClientApiResource {
         try {
         	checkSupportedObjectPid(pid);
             //checkObjectExists(pid);
-            
+
             ProxyItemHandler redirectHandler = findRedirectHandler(pid,source);
             if (redirectHandler != null) {
                 event.addLabel(redirectHandler.getSource());
@@ -1241,7 +1270,7 @@ public class ItemsResource extends ClientApiResource {
             }
         }
     }
-    
+
     @HEAD
     @Path("{pid}/audio/mp3")
     public Response isAudioMp3Available(@PathParam("pid") String pid) {
@@ -1595,14 +1624,14 @@ public class ItemsResource extends ClientApiResource {
             }
         }
     }
-    
-    
+
+
     @GET
     @Produces("image/jpeg")
     //@Path("iiif/{pid}/{region}/{size}/{rotation}/{qualityformat}")
     @Path("{pid}/image/iiif/{region}/{size}/{rotation}/{qualityformat}")
-    public Response tile(@PathParam("pid") String pid, 
-            @PathParam("region") String region, 
+    public Response tile(@PathParam("pid") String pid,
+            @PathParam("region") String region,
             @PathParam("size") String size,
             @PathParam("rotation") String rotation,
             @PathParam("qualityformat") String qf
@@ -1633,10 +1662,10 @@ public class ItemsResource extends ClientApiResource {
     @Produces("image/jpeg")
     //@Path("iiif/{source}/{pid}/{region}/{size}/{rotation}/{qualityformat}")
     @Path("{source}/{pid}/image/iiif/{region}/{size}/{rotation}/{qualityformat}")
-    public Response tile(@PathParam("source") String source,  @PathParam("pid") String pid, 
-            @PathParam("region") String region, 
+    public Response tile(@PathParam("source") String source,  @PathParam("pid") String pid,
+            @PathParam("region") String region,
             @PathParam("size") String size,
-            @PathParam("rotation") String rotation, 
+            @PathParam("rotation") String rotation,
             @PathParam("qualityformat") String qf
             ) {
 
@@ -1677,22 +1706,29 @@ public class ItemsResource extends ClientApiResource {
             ProxyItemHandler redirectHandler = findRedirectHandler(pid, null);
             if (redirectHandler != null) {
                 boolean req = KConfiguration.getInstance().getConfiguration()
-                        .getBoolean("cdk.collections.sources." + redirectHandler.getSource() + ".requests.enabled", false);
+                        .getBoolean("cdk.collections.sources." + redirectHandler.getSource() + ".requests_enabled", false);
                 if (req) {
                     LOGGER.fine(String.format("Redirecting requests to %s", redirectHandler.getSource()));
-                    return redirectHandler.requests(reqid, lang, safeReqDefinition);
+                    Response response = redirectHandler.requests(reqid, lang, safeReqDefinition);
+                    sendQueuedExportEmail(reqid, redirectHandler.getSource(), pid, safeReqDefinition, response);
+                    return response;
                 } else {
                     LOGGER.fine(String.format("Requests to %s are disabled", redirectHandler.getSource()));
                     List<String> sources = documentSourceProvider.getDocumentSources(pid);
                     if (sources != null) {
                         for (String source : sources) {
+                            if (!instances.isEnabledInstance(source)) {
+                                continue;
+                            }
                             ProxyItemHandler sourceHandler = findRedirectHandler(pid, source);
                             if (sourceHandler != null) {
                                 boolean sourceReqEnabled = KConfiguration.getInstance().getConfiguration()
-                                        .getBoolean("cdk.collections.sources." + sourceHandler.getSource() + ".requests.enabled", false);
+                                        .getBoolean("cdk.collections.sources." + sourceHandler.getSource() + ".requests_enabled", false);
                                 if (sourceReqEnabled) {
                                     LOGGER.fine(String.format("Redirecting requests to %s", sourceHandler.getSource()));
-                                    return sourceHandler.requests(reqid, lang, safeReqDefinition);
+                                    Response response = sourceHandler.requests(reqid, lang, safeReqDefinition);
+                                    sendQueuedExportEmail(reqid, sourceHandler.getSource(), pid, safeReqDefinition, response);
+                                    return response;
                                 }
                             }
                         }
@@ -1724,7 +1760,9 @@ public class ItemsResource extends ClientApiResource {
             checkSupportedObjectPid(pid);
             ProxyItemHandler redirectHandler = findRedirectHandler(pid, source);
             if (redirectHandler != null) {
-                return redirectHandler.requests(reqid, lang, safeReqDefinition);
+                Response response = redirectHandler.requests(reqid, lang, safeReqDefinition);
+                sendQueuedExportEmail(reqid, redirectHandler.getSource(), pid, safeReqDefinition, response);
+                return response;
             } else {
                 return Response.status(Response.Status.FORBIDDEN).entity("Requests are not enabled for given source").build();
             }
@@ -1749,6 +1787,15 @@ public class ItemsResource extends ClientApiResource {
             List<String> sources = documentSourceProvider.getDocumentSources(pid);
             if (sources != null) {
                 for (String source : sources) {
+                    if (!instances.isEnabledInstance(source)) {
+                        JSONObject retobject = new JSONObject();
+                        retobject.put("source", source);
+                        retobject.put("reqid", reqid);
+                        retobject.put("available", false);
+                        retobject.put("enabled", false);
+                        array.put(retobject);
+                        continue;
+                    }
                     ProxyItemHandler sourceHandler = findRedirectHandler(pid, source);
                     if (sourceHandler != null) {
                         boolean available =  isRequestAvailable(sourceHandler.getSource(), reqid);
@@ -1756,6 +1803,7 @@ public class ItemsResource extends ClientApiResource {
                         retobject.put("source", source); // cdk navic
                         retobject.put("reqid", reqid);
                         retobject.put("available", available);
+                        retobject.put("enabled", true);
                         array.put(retobject);
                     }
                 }
@@ -1786,6 +1834,85 @@ public class ItemsResource extends ClientApiResource {
             ), e);
             throw new BadRequestException("Invalid JSON request definition");
         }
+    }
+
+    private void sendQueuedExportEmail(String profileId, String source, String pid, JSONObject request, Response response) {
+        org.apache.commons.configuration.Configuration config = KConfiguration.getInstance().getConfiguration();
+        if (!config.getBoolean("generate.notification.queued.email.enabled", false)
+                || "cdk".equalsIgnoreCase(request.optString("notificationMode", null))
+                || !isPublicWorkerExport(profileId) || response == null || response.getStatus() < 200
+                || response.getStatus() >= 300) return;
+        Object entity = response.getEntity();
+        if (!(entity instanceof String)) return;
+
+        JSONObject accepted;
+        try {
+            accepted = new JSONObject((String) entity);
+        } catch (JSONException e) {
+            LOGGER.log(Level.WARNING, "CDK export was accepted but its process ID could not be read for confirmation email", e);
+            return;
+        }
+        String processId = accepted.optString(ProcessManagerMapper.PCP_PROCESS_ID, null);
+        if (!StringUtils.isAnyString(processId)) return;
+
+        String email = request.optString("email", null);
+        if (!StringUtils.isAnyString(email)) {
+            User user = userProvider.get();
+            email = user != null ? user.getEmail() : null;
+        }
+        if (!StringUtils.isAnyString(email)) return;
+
+        String sender = config.getString("generate.notification.queued.email.sender",
+                config.getString("administrator.email", null));
+        if (!StringUtils.isAnyString(sender)) {
+            LOGGER.warning("CDK queued export email skipped: no sender configured");
+            return;
+        }
+        String apiBase = config.getString("api.client.point", "");
+        while (apiBase.endsWith("/")) apiBase = apiBase.substring(0, apiBase.length() - 1);
+        String statusUrl = apiBase + "/userrequests/status/" + UsersRequestsResource.statusToken(source, processId);
+        String clientUrl = KConfiguration.getInstance().getConfiguration().getString("client", "");
+        while (clientUrl.endsWith("/")) clientUrl = clientUrl.substring(0, clientUrl.length() - 1);
+        String documentUrl = StringUtils.isAnyString(clientUrl) ? clientUrl + "/uuid/" + pid : "";
+        String adminEmail = config.getString("generate.notification.queued.email.contact",
+                config.getString("administrator.email", ""));
+        String adminContact = StringUtils.isAnyString(adminEmail)
+                ? "V p\u0159\u00edpad\u011b dotaz\u016f kontaktujte spr\u00e1vce digit\u00e1ln\u00ed knihovny: $adminEmail$\n" : "";
+        String subject = config.getString("generate.notification.queued.email.subject",
+                "Potvrzen\u00ed za\u0159azen\u00ed exportu");
+        String body = config.getString("generate.notification.queued.email.body",
+                "Dobr\u00fd den,\n\nV\u00e1\u0161 po\u017eadavek na export byl p\u0159ijat a za\u0159azen do fronty.\n\n"
+                        + "Pr\u016fb\u011bh exportu m\u016f\u017eete sledovat na str\u00e1nce pr\u016fvodky:\n$statusUrl$\n\n"
+                        + "Pr\u016fvodku m\u016f\u017eete nechat otev\u0159enou, nebo ji zav\u0159\u00edt a vy\u010dkat na e-mail s informac\u00ed o dokon\u010den\u00ed exportu.\n\n"
+                        + (StringUtils.isAnyString(documentUrl) ? "D\u00edlo v digit\u00e1ln\u00ed knihovn\u011b: $clientUrl$\n" : "")
+                        + "$adminContact$\nPID: $pid$\n\nKramerius");
+        if (!body.contains("$statusUrl$")) {
+            body += "\n\nPr\u016fb\u011bh exportu m\u016f\u017eete sledovat na str\u00e1nce pr\u016fvodky:\n$statusUrl$";
+        }
+        body = body.replace("$pid$", pid).replace("$statusUrl$", statusUrl)
+                .replace("$clientUrl$", documentUrl)
+                .replace("$adminContact$", adminContact)
+                .replace("$adminEmail$", adminEmail);
+
+
+
+        try {
+            Session session = new MailerImpl().getSession(null, null);
+            MimeMessage message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(sender));
+            message.setRecipient(Message.RecipientType.TO, new InternetAddress(email.trim(), true));
+            message.setSubject(subject, "UTF-8");
+            message.setText(body, "UTF-8");
+            Transport.send(message);
+        } catch (Exception e) {
+            LOGGER.log(Level.WARNING, "CDK queued export email could not be sent for process " + processId, e);
+        }
+    }
+
+    private static boolean isPublicWorkerExport(String profileId) {
+        return "generate_pdf".equals(profileId)
+                || "special_needs_ebook".equals(profileId)
+                || "special_needs_text".equals(profileId);
     }
 
     private boolean isRequestAvailable(String source, String reqid) {

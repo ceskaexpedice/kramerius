@@ -4,6 +4,7 @@ package cz.incad.kramerius.services.workers.copy.cdk;
 import cz.inovatika.kramerius.services.config.MigrationConfig;
 import cz.inovatika.kramerius.services.workers.MigrationIndexFeederFinisher;
 import cz.inovatika.kramerius.services.iterators.utils.HTTPSolrUtils;
+import cz.incad.kramerius.utils.ProcessTokenSupport;
 import cz.incad.kramerius.utils.StringUtils;
 
 import org.apache.hc.client5.http.classic.methods.HttpPut;
@@ -14,11 +15,10 @@ import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -42,6 +42,24 @@ public class CDKCopyFinisher extends MigrationIndexFeederFinisher {
     // uknown exception during crawl
     public static final int EXCEPTION_DURING_CRAWL_LIMIT = 10000;
     public static List<Exception> EXCEPTION_DURING_CRAWL = new ArrayList<>();
+
+    private static final List<String> REHARVEST_WARNINGS = new CopyOnWriteArrayList<>();
+
+    public static void clearReharvestWarnings() {
+        REHARVEST_WARNINGS.clear();
+    }
+
+    public static void recordReharvestWarning(String message, Exception ex) {
+        String warning = message + ": " + ex.getMessage();
+        REHARVEST_WARNINGS.add(warning);
+        LOGGER.log(Level.WARNING, warning, ex);
+    }
+
+    public static List<String> drainReharvestWarnings() {
+        List<String> warnings = new ArrayList<>(REHARVEST_WARNINGS);
+        REHARVEST_WARNINGS.clear();
+        return warnings;
+    }
     
     
     long start = System.currentTimeMillis();
@@ -77,6 +95,7 @@ public class CDKCopyFinisher extends MigrationIndexFeederFinisher {
         );
         putRequest.setEntity(entity);
         try {
+            ProcessTokenSupport.setBearerToken(putRequest, this.client);
             return this.client.execute(putRequest, response -> {
                 int status = response.getCode();
                 String responseBody = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
@@ -101,7 +120,7 @@ public class CDKCopyFinisher extends MigrationIndexFeederFinisher {
     public void exceptionDuringCrawl(Exception ex) {
         if (EXCEPTION_DURING_CRAWL.size() < EXCEPTION_DURING_CRAWL_LIMIT) {
             EXCEPTION_DURING_CRAWL.add(ex);
-            LOGGER.info("Exception during crawl :"+EXCEPTION_DURING_CRAWL);
+            LOGGER.log(Level.SEVERE, "Exception during crawl", ex);
         }
     }
 
@@ -117,9 +136,7 @@ public class CDKCopyFinisher extends MigrationIndexFeederFinisher {
         if (!EXCEPTION_DURING_CRAWL.isEmpty()) {
             LOGGER.log(Level.SEVERE, "Exception during crawl :");
             EXCEPTION_DURING_CRAWL.forEach(ex -> {
-                StringWriter stringWriter = new StringWriter();
-                PrintWriter pw = new PrintWriter(stringWriter);
-                ex.printStackTrace(pw);
+                LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
             });
         }
     }

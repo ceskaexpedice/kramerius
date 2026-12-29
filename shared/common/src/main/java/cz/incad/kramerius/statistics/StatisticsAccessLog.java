@@ -18,6 +18,7 @@ package cz.incad.kramerius.statistics;
 
 import java.io.IOException;
 import java.util.Date;
+import java.util.Map;
 
 /**
  * Accesslog for statistics usages
@@ -27,29 +28,26 @@ public interface StatisticsAccessLog {
 
     /**
      * Report one access 
-     * @param pid accessing pid 
-     * @param streamName accessing stream
-     * @throws IOException IO error has been occured
-     */
-    public void reportAccess(String pid, String streamName) throws IOException;
-    
-    /**
-     * Report one access 
      * @param pid
      * @param streamName
      * @param actionName
      * @throws IOException
      */
     public void reportAccess(String pid, String streamName, String actionName) throws IOException;
-    
-    /**
-     * Returns true if access to  given pid and stream should be reported
-     * @param pid accessing pid
-     * @param streamName accessing stream
-     * @return
-     */
-    public boolean isReportingAccess(String pid, String streamName);
 
+    /**
+     * Report one access with additional fields stored in the log record as they are
+     * (e.g. stream_mime, image_kind). Implementations that do not support extra fields ignore them.
+     * @param pid
+     * @param streamName
+     * @param actionName
+     * @param extraFields field name to value, may be null or empty
+     * @throws IOException
+     */
+    public default void reportAccess(String pid, String streamName, String actionName, Map<String, String> extraFields) throws IOException {
+        reportAccess(pid, streamName, actionName);
+    }
+    
     /**
      * Process all log
      * @param sup

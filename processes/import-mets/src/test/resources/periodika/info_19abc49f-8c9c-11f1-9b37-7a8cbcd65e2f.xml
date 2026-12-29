@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ndk.cz/standardy-digitalizace/info11.xsd">
+        
+    <created>2026-08-12T12:00:00</created>
+        
+    <metadataversion>2.2</metadataversion>
+        
+    <packageid>19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f</packageid>
+        
+    <mainmets>mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f.xml</mainmets>
+        
+    <validation version="2.7">Valid</validation>
+        
+    <titleid type="ccnb">cnb002251030</titleid>
+        
+    <titleid type="uuid">c7794100-2722-11e2-a433-005056827e52</titleid>
+        
+    <titleid type="barcode">1003779108</titleid>
+        
+    <collection>Digitalizace národní knihovny</collection>
+        
+    <institution>Národní knihovna České republiky</institution>
+        
+    <creator>ABA001</creator>
+        
+    <size>277823</size>
+        
+    <itemlist itemtotal="33">
+                
+        <item>/usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.jp2</item>
+                
+        <item>/usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.jp2</item>
+                
+        <item>/usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.jp2</item>
+                
+        <item>/usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.jp2</item>
+                
+        <item>/usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.jp2</item>
+                
+        <item>/usercopy/uc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.jp2</item>
+                
+        <item>/alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.xml</item>
+                
+        <item>/alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.xml</item>
+                
+        <item>/alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.xml</item>
+                
+        <item>/alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.xml</item>
+                
+        <item>/alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.xml</item>
+                
+        <item>/alto/alto_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.xml</item>
+                
+        <item>/mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f.xml</item>
+                
+        <item>/mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.jp2</item>
+                
+        <item>/mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.jp2</item>
+                
+        <item>/mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.jp2</item>
+                
+        <item>/mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.jp2</item>
+                
+        <item>/mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.jp2</item>
+                
+        <item>/mastercopy/mc_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.jp2</item>
+                
+        <item>/amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.xml</item>
+                
+        <item>/amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.xml</item>
+                
+        <item>/amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.xml</item>
+                
+        <item>/amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.xml</item>
+                
+        <item>/amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.xml</item>
+                
+        <item>/amdsec/amd_mets_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.xml</item>
+                
+        <item>/txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0001.txt</item>
+                
+        <item>/txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0002.txt</item>
+                
+        <item>/txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0003.txt</item>
+                
+        <item>/txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0004.txt</item>
+                
+        <item>/txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0005.txt</item>
+                
+        <item>/txt/txt_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f_0006.txt</item>
+                
+        <item>/md5_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f.md5</item>
+                
+        <item>/info_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f.xml</item>
+            
+    </itemlist>
+        
+    <checksum checksum="a7276fff38de5e56671a150ab507bc71" type="md5">md5_19abc49f-8c9c-11f1-9b37-7a8cbcd65e2f.md5</checksum>
+    
+</info>

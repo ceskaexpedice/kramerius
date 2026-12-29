@@ -26,6 +26,11 @@ public abstract class ExtAuthFilter implements Filter {
      */
     public static final String THIRD_PARTY_AUTHENTICATED_USER_KEY = "third_party_user";
 
+    protected final void injectSupport(FilterConfig config, Object support) {
+        Object injectorObject = config.getServletContext().getAttribute(Injector.class.getName());
+        if (injectorObject instanceof Injector) ((Injector) injectorObject).injectMembers(support);
+    }
+
     /**
      * Return AuthenticatedUser instance
      * @return

@@ -1,0 +1,3 @@
+uuid:20000000-0000-4000-8000-000000000021	model:hasModel -> info:fedora/model:sheetmusic	oai:itemID = uuid:20000000-0000-4000-8000-000000000021	kramerius:policy = policy:public	kramerius:hasUnit -> info:fedora/uuid:20000000-0000-4000-8000-000000000022
+uuid:20000000-0000-4000-8000-000000000022	model:hasModel -> info:fedora/model:sheetmusicunit	oai:itemID = uuid:20000000-0000-4000-8000-000000000022	kramerius:hasPage -> info:fedora/uuid:20000000-0000-4000-8000-000000000023	kramerius:policy = policy:public
+uuid:20000000-0000-4000-8000-000000000023	model:hasModel -> info:fedora/model:page	oai:itemID = uuid:20000000-0000-4000-8000-000000000023	kramerius:policy = policy:public

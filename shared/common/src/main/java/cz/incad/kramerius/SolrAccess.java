@@ -32,21 +32,21 @@ import java.util.Map;
  * @author pavels
  */
 public interface SolrAccess {
-    
+
     /**
      * Returning solr data containing document with given pid
+     *
      * @param pid
-     * @return JSON solr response, i.e.{docs: [{...} 
+     * @return JSON solr response, i.e.{docs: [{...}
      * @throws IOException
      */
     public JSONObject getJSONSolrDataByPid(String pid) throws IOException;
-    
 
-		
-	public List<String> getExistingPids(List<String>pids) throws IOException;
 
-	public boolean documentExist(String pid) throws IOException;
-	
+    public List<String> getExistingPids(List<String> pids) throws IOException;
+
+    public boolean documentExist(String pid) throws IOException;
+
     /**
      * Returns SOLR data containing document with given pid.
      * Including solr response envelope, i.e. <response><result><doc>...</doc></result></response>, not just <doc>...</doc>
@@ -56,9 +56,6 @@ public interface SolrAccess {
      * @throws IOException
      */
     public Document getSolrDataByPid(String pid) throws IOException;
-
-
-
 
 
     public Document getSolrDataByPid(String pid, String fl) throws IOException;
@@ -96,12 +93,13 @@ public interface SolrAccess {
      */
     public ObjectPidsPath[] getPidPaths(String pid) throws IOException;
 
-    
+
     public ObjectPidsPath[] getPidPaths(Document solrDataDoc) throws IOException;
+
     public ObjectPidsPath[] getOwnPidPaths(Document solrDataDoc) throws IOException;
-    
-   // public ObjectPidsPath[] getPidPaths(JSONObject solrDataDoc) throws IOException;
-    
+
+    // public ObjectPidsPath[] getPidPaths(JSONObject solrDataDoc) throws IOException;
+
 
     /**
      * Returns all paths from given Solr data (Ended by datastream if datastream is defined)
@@ -125,8 +123,6 @@ public interface SolrAccess {
     public ObjectPidsPath[] getPidPaths(String datastreamName, Element solrDocParentElement) throws IOException;
 
 
-    
-    
     /**
      * Returns all model's paths
      *
@@ -135,8 +131,8 @@ public interface SolrAccess {
      * @throws IOException
      */
     public ObjectModelsPath[] getModelPaths(String pid) throws IOException;
-    
-    
+
+
     /**
      * @param solrDataDoc Parsed SOLR document, including solr response envelope, i.e. <response><result><doc>...</doc></result></response>, not just <doc>...</doc>
      * @return all model paths
@@ -146,7 +142,7 @@ public interface SolrAccess {
 
     //public ObjectModelsPath[] getModelPaths(JSONObject solrDataDoc) throws IOException;
 
-    
+
     /**
      * Wrapper allows to return ObjectPidPaths and ObjectModelsPath in one response
      * Example:
@@ -235,4 +231,5 @@ public interface SolrAccess {
      */
     public InputStream requestWithTerms(String query, String type) throws IOException;
 
+    public Map<String, Document> getSolrDataByPids(List<String> pids) throws IOException;
 }

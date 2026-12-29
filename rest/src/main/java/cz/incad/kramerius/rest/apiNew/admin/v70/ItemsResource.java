@@ -4,6 +4,7 @@ import cz.incad.kramerius.ObjectPidsPath;
 import cz.incad.kramerius.SolrAccess;
 import cz.incad.kramerius.rest.apiNew.client.v70.libs.Instances;
 import cz.incad.kramerius.rest.apiNew.client.v70.redirection.utils.IntrospectUtils;
+import cz.incad.kramerius.rest.apiNew.admin.v70.processes.utils.APIProcessScheduler;
 import cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException;
 import cz.incad.kramerius.rest.apiNew.exceptions.ForbiddenException;
 import cz.incad.kramerius.rest.apiNew.exceptions.InternalErrorException;
@@ -24,6 +25,7 @@ import org.ceskaexpedice.akubra.KnownDatastreams;
 import org.ceskaexpedice.akubra.LockOperation;
 import org.ceskaexpedice.akubra.processingindex.CursorItemsPair;
 import org.ceskaexpedice.akubra.processingindex.ProcessingIndexItem;
+import org.ceskaexpedice.akubra.relsext.KnownRelations;
 import org.ceskaexpedice.akubra.utils.Dom4jUtils;
 import org.ceskaexpedice.fedoramodel.DigitalObject;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -366,7 +368,9 @@ public class ItemsResource extends AdminApiResource {
     @PUT
     @Path("{pid}/children_order")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response setChildrenOrder(@PathParam("pid") String pid, JSONObject newChildrenOrder) {
+    public Response setChildrenOrder(@PathParam("pid") String pid,
+                                     @QueryParam("reindex") @DefaultValue("false") boolean reindex,
+                                     JSONObject newChildrenOrder) {
         try {
             checkReadOnlyWorkMode();
             checkSupportedObjectPid(pid);
@@ -414,7 +418,14 @@ public class ItemsResource extends AdminApiResource {
                         node.detach();
                     }
                     for (String childPid : newChildrenOrderPids) {
-                        foxmlBuilder.appendRelationToRelsExt(pid, relsExt, foxmlChildrenPidToRelationName.get(childPid), childPid);
+                        String s = foxmlChildrenPidToRelationName.get(childPid);
+                        // relation
+                        KnownRelations relation = Arrays.stream(KnownRelations.values())
+                                .filter(r -> r.toString().equals(s))
+                                .findFirst()
+                                .orElseThrow(() -> new IllegalArgumentException("Unknown relation: " + s));
+
+                        foxmlBuilder.appendRelationToRelsExt(pid, relsExt, relation, childPid);
                     }
                     ByteArrayInputStream bis = new ByteArrayInputStream(relsExt.asXML().getBytes(Charset.forName("UTF-8")));
                     akubraRepository.re().update(pid, bis);
@@ -422,7 +433,12 @@ public class ItemsResource extends AdminApiResource {
                 }
             });
 
-            // TODO scheduleSub scheduleReindexation(pid, user.getLoginname(), user.getLoginname(), "OBJECT_AND_CHILDREN", false, pid);
+            if (reindex) {
+
+                JSONObject scheduleReindexationPar = getScheduleReindexationPar(pid, user.getLoginname(), "TREE_AND_FOSTER_TREES", true, pid);
+                APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar);
+
+            }
             return Response.ok().build();
         } catch (WebApplicationException e) {
             throw e;

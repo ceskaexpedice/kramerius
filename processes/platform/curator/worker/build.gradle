@@ -1,6 +1,6 @@
 plugins {
     id 'com.google.cloud.tools.jib'
-    id 'org.ceskaexpedice.processplatform.worker' version '1.0.5'
+    id 'org.ceskaexpedice.processplatform.worker' version '1.0.6'
 }
 
 dependencies {
@@ -11,6 +11,7 @@ dependencies {
     // search index - indexation
     implementation project(":processes:platform:curator:search-index-model")
     implementation project(":processes:platform:curator:search-index-object")
+    implementation project(":processes:platform:curator:search-index-processing")
 
     // processing index - indexation
     implementation project(":processes:platform:curator:processing-index-repository")
@@ -29,6 +30,7 @@ dependencies {
 
     // flag to license
     implementation project(":processes:platform:curator:flag-to-license")
+    implementation project(":processes:platform:curator:flag-to-license-pids")
     // backup-collections
     implementation project(":processes:platform:curator:backup-collections")
     implementation project(":processes:platform:curator:restore-collections")
@@ -36,10 +38,18 @@ dependencies {
     implementation project(":processes:platform:curator:migrate-collections")
     // sdnnt-sync
     implementation project(":processes:platform:curator:sdnnt-sync")
+    // kapp-sync
+    implementation project(":processes:platform:curator:kapp-sync")
     // update-foxml
     implementation project(":processes:platform:curator:update-foxml")
 
     implementation project(":processes:platform:curator:statistics-p")
+    implementation project(":processes:platform:curator:solr-index-copy-p")
+    implementation project(":processes:platform:curator:solr-logs-index-copy-p")
+    implementation project(":processes:platform:curator:solr-processing-index-copy-p")
+    implementation project(":processes:platform:curator:solr-search-index-copy-p")
+    implementation project(":processes:platform:curator:export-foxml")
+
 
 }
 
@@ -57,6 +67,7 @@ processWorker {
             // search index - indexation
             project(":processes:platform:curator:search-index-model"),
             project(":processes:platform:curator:search-index-object"),
+            project(":processes:platform:curator:search-index-processing"),
             // processing index - indexation
             project(":processes:platform:curator:processing-index-repository"),
             project(":processes:platform:curator:processing-index-object"),
@@ -68,12 +79,21 @@ processWorker {
 
 
             project(":processes:platform:curator:flag-to-license"),
+            project(":processes:platform:curator:flag-to-license-pids"),
             project(":processes:platform:curator:backup-collections"),
             project(":processes:platform:curator:restore-collections"),
             project(":processes:platform:curator:migrate-collections"),
             project(":processes:platform:curator:sdnnt-sync"),
+            project(":processes:platform:curator:kapp-sync"),
             project(":processes:platform:curator:update-foxml"),
-            project(":processes:platform:curator:statistics-p")
+            project(":processes:platform:curator:statistics-p"),
+
+            project(":processes:platform:curator:solr-index-copy-p"),
+            project(":processes:platform:curator:solr-logs-index-copy-p"),
+            project(":processes:platform:curator:solr-processing-index-copy-p"),
+            project(":processes:platform:curator:solr-search-index-copy-p"),
+            project(":processes:platform:curator:export-foxml")
+
     ]
 }
 
@@ -112,6 +132,9 @@ jib {
         }
     }
     container {
+        environment = [
+            'JAVA_TOOL_OPTIONS': '-XX:-UseBASE64Intrinsics'
+        ]
         entrypoint = ['/usr/local/tomcat/bin/catalina.sh', 'run']
         user = '0'
     }

@@ -1,0 +1,7 @@
+generated-1	model:hasModel -> info:fedora/model:track	oai:itemID = generated-1	kramerius:policy = policy:public
+generated-2	model:hasModel -> info:fedora/model:page	oai:itemID = generated-2	kramerius:policy = policy:public
+generated-3	model:hasModel -> info:fedora/model:page	oai:itemID = generated-3	kramerius:policy = policy:public
+generated-4	model:hasModel -> info:fedora/model:track	oai:itemID = generated-4	kramerius:policy = policy:public
+uuid:001500be-6409-481b-b462-6e98ab944ad2	model:hasModel -> info:fedora/model:soundunit	oai:itemID = uuid:001500be-6409-481b-b462-6e98ab944ad2	kramerius:policy = policy:public	kramerius:containsTrack -> info:fedora/generated-1
+uuid:a814ddc7-3b0c-491f-9b46-40f5b0f8c050	model:hasModel -> info:fedora/model:soundrecording	oai:itemID = uuid:a814ddc7-3b0c-491f-9b46-40f5b0f8c050	kramerius:hasPage -> info:fedora/generated-2	kramerius:hasPage -> info:fedora/generated-3	kramerius:policy = policy:public	kramerius:hasSoundUnit -> info:fedora/uuid:d180b2fc-5fb4-4325-939b-477ab19b30bc	kramerius:hasSoundUnit -> info:fedora/uuid:001500be-6409-481b-b462-6e98ab944ad2
+uuid:d180b2fc-5fb4-4325-939b-477ab19b30bc	model:hasModel -> info:fedora/model:soundunit	oai:itemID = uuid:d180b2fc-5fb4-4325-939b-477ab19b30bc	kramerius:policy = policy:public	kramerius:containsTrack -> info:fedora/generated-4

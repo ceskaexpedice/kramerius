@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<mets:mets LABEL="1, 14.03.2019" TYPE="electronic_coll_journal" xmlns:premis="info:lc/xmlns/premis-v2" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:mets="http://www.loc.gov/METS/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:ndktech="http://www.ndk.cz/standardy-digitalizace/ndktech" xmlns:docmd="http://www.fcla.edu/docmd" xmlns:nk="info:ndk/xmlns/nk-v1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <mets:metsHdr CREATEDATE="2026-05-20T06:57:18.248Z" LASTMODDATE="2026-09-02T11:30:47.723Z">
+        <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION">
+            <mets:name>HKA001</mets:name>
+        </mets:agent>
+        <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION">
+            <mets:name>HKA001</mets:name>
+        </mets:agent>
+    </mets:metsHdr>
+    <mets:dmdSec ID="MODSMD_TITLE_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_TITLE_0001" xmlns="info:fedora/fedora-system:def/foxml#" xmlns:foxml="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:classification authority="udc">02</mods:classification>
+                    <mods:classification authority="udc">007+004</mods:classification>
+                    <mods:classification authority="udc">(051.067)</mods:classification>
+                    <mods:classification authority="udc">(0.034.2:051)</mods:classification>
+                    <mods:classification authority="Konspekt">12</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">02</mods:classification>
+                    <mods:genre>electronic title</mods:genre>
+                    <mods:genre authority="marcgt">periodical</mods:genre>
+                    <mods:genre authority="rdacontent">text</mods:genre>
+                    <mods:genre authority="czenas">specializované časopisy</mods:genre>
+                    <mods:genre authority="czenas">elektronické časopisy</mods:genre>
+                    <mods:identifier type="uuid">88e3b4ae-28c3-4281-8751-e68c37928b76</mods:identifier>
+                    <mods:identifier type="ccnb">cnb000359763</mods:identifier>
+                    <mods:identifier type="issn">0862-9366</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+  </mods:language>
+                    <mods:location>
+                        <mods:url displayLabel="Online verze" usage="primary display">http://unas.svkhk.cz</mods:url>
+  </mods:location>
+                    <mods:location>
+                        <mods:url displayLabel="Digitalizovaný dokument" note="přístupný ve studovnách ve 4. a 5. NP">https://kramerius.svkhk.cz/search/handle/uuid:c9b25430-6ebb-11dd-9d05-000d606f5dc6</mods:url>
+  </mods:location>
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">HKA001</mods:physicalLocation>
+                        <mods:shelfLocator>550 676</mods:shelfLocator>
+                        <mods:shelfLocator>500 191</mods:shelfLocator>
+  </mods:location>
+                    <mods:name type="corporate">
+                        <mods:namePart>Státní vědecká knihovna (Hradec Králové, Česko)</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">pbl</mods:roleTerm>
+    </mods:role>
+  </mods:name>
+                    <mods:name type="corporate">
+                        <mods:namePart>Studijní a vědecká knihovna (Hradec Králové, Česko)</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">pbl</mods:roleTerm>
+    </mods:role>
+  </mods:name>
+                    <mods:note type="date/sequential designation">Ročník 1, číslo 1 (1991)-</mods:note>
+                    <mods:note>Podnázev od roku 2002: knihovnicko-informační zpravodaj Královéhradeckého kraje</mods:note>
+                    <mods:note>Monografické přílohy zpracovány samostatně</mods:note>
+                    <mods:note>Některá čísla obsahují volně vložené přílohy</mods:note>
+                    <mods:note type="additional physical form">Dostupné též online</mods:note>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">Hradec Králové</mods:placeTerm>
+    </mods:place>
+                        <mods:publisher>Státní vědecká knihovna</mods:publisher>
+                        <mods:dateIssued>1991-</mods:dateIssued>
+                        <mods:issuance>continuing</mods:issuance>
+  </mods:originInfo>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">Hradec Králové</mods:placeTerm>
+    </mods:place>
+                        <mods:publisher>Studijní a vědecká knihovna</mods:publisher>
+                        <mods:dateIssued/>
+                        <mods:issuance>continuing</mods:issuance>
+  </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:digitalOrigin>born digital</mods:digitalOrigin>
+                        <mods:form authority="marcform">electronic</mods:form>
+                        <mods:form authority="rdamedia" type="media">bez média</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+                        <mods:extent>21 cm</mods:extent>
+  </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordContentSource authority="marcorg">HKA001</mods:recordContentSource>
+                        <mods:recordCreationDate encoding="iso8601">20200420T095239</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20200420T095811</mods:recordChangeDate>
+                        <mods:recordIdentifier source="CZ HkSVK">000160477</mods:recordIdentifier>
+                        <mods:languageOfCataloging>
+                            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+    </mods:languageOfCataloging>
+                        <mods:recordOrigin>machine generated</mods:recordOrigin>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                        <mods:recordInfoNote>Converted from MARCXML to MODS version 3.6 using MARC21slim2MODS3.xsl
+                (Revision 1.98 2018/02/09, ProArc patch 16.884 2019/02/10)</mods:recordInfoNote>
+  </mods:recordInfo>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Knihovnictví. Informatika</mods:topic>
+  </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:name type="corporate">
+                            <mods:namePart>Státní vědecká knihovna (Hradec Králové, Česko)</mods:namePart>
+    </mods:name>
+  </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:name type="corporate">
+                            <mods:namePart>Studijní a vědecká knihovna (Hradec Králové, Česko)</mods:namePart>
+    </mods:name>
+  </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:topic>knihovnictví</mods:topic>
+  </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:topic>informatika</mods:topic>
+  </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>U nás</mods:title>
+                        <mods:subTitle>knihovnicko-informační zpravodaj východních Čech : [zpravodaj JSK Východočeského kraje]</mods:subTitle>
+  </mods:titleInfo>
+                    <mods:typeOfResource>text</mods:typeOfResource>
+</mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_TITLE_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>Hradec Králové</dc:coverage>
+                    <dc:creator>Státní vědecká knihovna (Hradec Králové, Česko)</dc:creator>
+                    <dc:creator>Studijní a vědecká knihovna (Hradec Králové, Česko)</dc:creator>
+                    <dc:date>1991-</dc:date>
+                    <dc:description>Ročník 1, číslo 1 (1991)-</dc:description>
+                    <dc:description>Podnázev od roku 2002: knihovnicko-informační zpravodaj Královéhradeckého kraje</dc:description>
+                    <dc:description>Monografické přílohy zpracovány samostatně</dc:description>
+                    <dc:description>Některá čísla obsahují volně vložené přílohy</dc:description>
+                    <dc:description>Dostupné též online</dc:description>
+                    <dc:format>print</dc:format>
+                    <dc:format>bez média</dc:format>
+                    <dc:format>svazek</dc:format>
+                    <dc:format>21 cm</dc:format>
+                    <dc:identifier>uuid:88e3b4ae-28c3-4281-8751-e68c37928b76</dc:identifier>
+                    <dc:identifier>ccnb:cnb000359763</dc:identifier>
+                    <dc:identifier>issn:0862-9366</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:publisher>Státní vědecká knihovna</dc:publisher>
+                    <dc:publisher>Studijní a vědecká knihovna</dc:publisher>
+                    <dc:source>http://unas.svkhk.cz</dc:source>
+                    <dc:source>https://kramerius.svkhk.cz/search/handle/uuid:c9b25430-6ebb-11dd-9d05-000d606f5dc6</dc:source>
+                    <dc:source>HKA001</dc:source>
+                    <dc:source>550 676</dc:source>
+                    <dc:source>500 191</dc:source>
+                    <dc:subject>Knihovnictví. Informatika</dc:subject>
+                    <dc:subject>Státní vědecká knihovna (Hradec Králové, Česko)</dc:subject>
+                    <dc:subject>Studijní a vědecká knihovna (Hradec Králové, Česko)</dc:subject>
+                    <dc:subject>knihovnictví</dc:subject>
+                    <dc:subject>informatika</dc:subject>
+                    <dc:subject>02</dc:subject>
+                    <dc:subject>007+004</dc:subject>
+                    <dc:subject>(051.067)</dc:subject>
+                    <dc:subject>(0.034.2:051)</dc:subject>
+                    <dc:subject>12</dc:subject>
+                    <dc:title>U nás: knihovnicko-informační zpravodaj východních Čech : [zpravodaj JSK Východočeského kraje]</dc:title>
+                    <dc:type>model:periodical</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_VOLUME_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_VOLUME_0001" xmlns="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:genre>electronic volume</mods:genre>
+                    <mods:identifier type="uuid">a61bbf6a-d33b-4571-aee7-d11f41414244</mods:identifier>
+                    <mods:originInfo>
+                        <mods:dateIssued>2019</mods:dateIssued>
+                    </mods:originInfo>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20260520T065017</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20260520T065017</mods:recordChangeDate>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:titleInfo>
+                        <mods:partNumber>29</mods:partNumber>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_VOLUME_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:date>2019</dc:date>
+                    <dc:description>29</dc:description>
+                    <dc:identifier>uuid:a61bbf6a-d33b-4571-aee7-d11f41414244</dc:identifier>
+                    <dc:type>model:periodicvolume</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_ISSUE_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_ISSUE_0001" xmlns="info:fedora/fedora-system:def/foxml#">
+                    <mods:genre type="normal">electronic issue</mods:genre>
+                    <mods:identifier type="uuid">8caecdf2-9b4c-46b4-9134-8a6820fae1b4</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:hka001-00158c</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">HKA001</mods:physicalLocation>
+                        <mods:shelfLocator>KE-1/2019</mods:shelfLocator>
+                    </mods:location>
+                    <mods:originInfo>
+                        <mods:dateIssued>14.03.2019</mods:dateIssued>
+                    </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:digitalOrigin>born digital</mods:digitalOrigin>
+                    </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20260520T065554</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20260603T113510</mods:recordChangeDate>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:titleInfo>
+                        <mods:title>U nás</mods:title>
+                        <mods:subTitle>knihovnicko-informační zpravodaj východních Čech : [zpravodaj JSK Východočeského kraje]</mods:subTitle>
+                        <mods:partNumber>1</mods:partNumber>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_ISSUE_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:date>14.03.2019</dc:date>
+                    <dc:description>1</dc:description>
+                    <dc:description>born digital</dc:description>
+                    <dc:identifier>uuid:8caecdf2-9b4c-46b4-9134-8a6820fae1b4</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:hka001-00158c</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:source>HKA001</dc:source>
+                    <dc:source>KE-1/2019</dc:source>
+                    <dc:title>U nás: knihovnicko-informační zpravodaj východních Čech : [zpravodaj JSK Východočeského kraje]</dc:title>
+                    <dc:type>model:periodicitem</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SUPPL_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SUPPL_0001" xmlns="info:fedora/fedora-system:def/foxml#">
+                    <mods:genre type="issue_supplement">supplement</mods:genre>
+                    <mods:identifier type="uuid">3f350e81-6a70-4aee-a7e8-755270fe9c4a</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:hka001-001699</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:originInfo>
+                        <mods:dateIssued>2019</mods:dateIssued>
+                    </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form>print</mods:form>
+                        <mods:digitalOrigin>born digital</mods:digitalOrigin>
+                    </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20260520T070048</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20260826T074638</mods:recordChangeDate>
+                        <mods:descriptionStandard>aacr</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:titleInfo>
+                        <mods:title>Koncepce rozvoje knihoven Královéhradeckého kraje na léta 2019-2023</mods:title>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SUPPL_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:date>2019</dc:date>
+                    <dc:description>born digital</dc:description>
+                    <dc:format>print</dc:format>
+                    <dc:identifier>uuid:3f350e81-6a70-4aee-a7e8-755270fe9c4a</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:hka001-001699</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:title>Koncepce rozvoje knihoven Královéhradeckého kraje na léta 2019-2023</dc:title>
+                    <dc:type>model:supplement</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SUPPL_0002">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SUPPL_0002" xmlns="info:fedora/fedora-system:def/foxml#">
+                    <mods:genre type="issue_supplement">supplement</mods:genre>
+                    <mods:identifier type="uuid">7570df99-10fc-4ad2-97c2-6ebe1030328b</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:hka001-00169a</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:originInfo>
+                        <mods:dateIssued>2019</mods:dateIssued>
+                    </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form>print</mods:form>
+                        <mods:digitalOrigin>born digital</mods:digitalOrigin>
+                    </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20260520T070353</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20260826T074639</mods:recordChangeDate>
+                        <mods:descriptionStandard>aacr</mods:descriptionStandard>
+                    </mods:recordInfo>
+                    <mods:titleInfo>
+                        <mods:title>Leták Koncepce rozvoje knihoven Královéhoradeckého kraje na léta 2019-2023</mods:title>
+                    </mods:titleInfo>
+                </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SUPPL_0002">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:date>2019</dc:date>
+                    <dc:description>born digital</dc:description>
+                    <dc:format>print</dc:format>
+                    <dc:identifier>uuid:7570df99-10fc-4ad2-97c2-6ebe1030328b</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:hka001-00169a</dc:identifier>
+                    <dc:language>cze</dc:language>
+                    <dc:title>Leták Koncepce rozvoje knihoven Královéhoradeckého kraje na léta 2019-2023</dc:title>
+                    <dc:type>model:supplement</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:amdSec ID="AMD_ISSUE_0001">
+        <mets:digiprovMD ID="OBJ_001">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:object xsi:type="premis:file" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                        <premis:objectIdentifier>
+                            <premis:objectIdentifierType>ProArc_URI</premis:objectIdentifierType>
+                            <premis:objectIdentifierValue>info:fedora/uuid:8caecdf2-9b4c-46b4-9134-8a6820fae1b4/PDF</premis:objectIdentifierValue>
+                        </premis:objectIdentifier>
+                        <premis:preservationLevel>
+                            <premis:preservationLevelValue>logical preservation</premis:preservationLevelValue>
+                            <premis:preservationLevelDateAssigned>2026-09-02T11:57:44.430Z</premis:preservationLevelDateAssigned>
+                        </premis:preservationLevel>
+                        <premis:objectCharacteristics>
+                            <premis:compositionLevel>0</premis:compositionLevel>
+                            <premis:fixity>
+                                <premis:messageDigestAlgorithm>MD5</premis:messageDigestAlgorithm>
+                                <premis:messageDigest>0b2fa1d895dce8f08824f04b8a6c200c</premis:messageDigest>
+                                <premis:messageDigestOriginator>ProArc</premis:messageDigestOriginator>
+                            </premis:fixity>
+                            <premis:size>2543658</premis:size>
+                            <premis:format>
+                                <premis:formatDesignation>
+                                    <premis:formatName>application/pdf</premis:formatName>
+                                    <premis:formatVersion>1.0</premis:formatVersion>
+                                </premis:formatDesignation>
+                                <premis:formatRegistry>
+                                    <premis:formatRegistryName>PRONOM</premis:formatRegistryName>
+                                    <premis:formatRegistryKey>fmt/18</premis:formatRegistryKey>
+                                </premis:formatRegistry>
+                            </premis:format>
+                            <premis:creatingApplication>
+                                <premis:creatingApplicationName>CorelDRAW X5</premis:creatingApplicationName>
+                                <premis:creatingApplicationVersion>Corel PDF Engine Version 15.2.0.686</premis:creatingApplicationVersion>
+                                <premis:dateCreatedByApplication>Fri Feb 22 14:45:12 UTC 2019</premis:dateCreatedByApplication>
+                            </premis:creatingApplication>
+                            <premis:objectCharacteristicsExtension>
+                                <docmd:document>
+                                    <docmd:PageCount>2</docmd:PageCount>
+                                    <docmd:Font FontName="ZXOXCQ+Toronto-Italic" isEmbedded="true">ZXOXCQ+Toronto-Italic</docmd:Font>
+                                    <docmd:Font FontName="FQUMIE+Toronto" isEmbedded="true">FQUMIE+Toronto</docmd:Font>
+                                    <docmd:Font FontName="EHBBUG+Toronto-Bold" isEmbedded="true">EHBBUG+Toronto-Bold</docmd:Font>
+                                    <docmd:Font FontName="BSPJEM+Switzerland-Bold" isEmbedded="true">BSPJEM+Switzerland-Bold</docmd:Font>
+                                    <docmd:Font FontName="IFGZYY+Toronto" isEmbedded="true">IFGZYY+Toronto</docmd:Font>
+                                    <docmd:Font FontName="IVCUYY+ImpressAT" isEmbedded="true">IVCUYY+ImpressAT</docmd:Font>
+                                    <docmd:Font FontName="WICFMW+Toronto-Bold" isEmbedded="true">WICFMW+Toronto-Bold</docmd:Font>
+                                    <docmd:Font FontName="LCQMOS+Toronto-Italic" isEmbedded="true">LCQMOS+Toronto-Italic</docmd:Font>
+                                    <docmd:Font FontName="DVTVGI+Switzerland" isEmbedded="true">DVTVGI+Switzerland</docmd:Font>
+                                    <docmd:Font FontName="WDDAMW+ImpressAT" isEmbedded="true">WDDAMW+ImpressAT</docmd:Font>
+                                </docmd:document>
+                            </premis:objectCharacteristicsExtension>
+                        </premis:objectCharacteristics>
+                        <premis:originalName>Rocnik-29-(2019)-Cislo-1.pdf</premis:originalName>
+                        <premis:relationship>
+                            <premis:relationshipType>derivation</premis:relationshipType>
+                            <premis:relationshipSubType>created from</premis:relationshipSubType>
+                            <premis:relatedObjectIdentification>
+                                <premis:relatedObjectIdentifierType>ProArc_URI</premis:relatedObjectIdentifierType>
+                                <premis:relatedObjectIdentifierValue>info:fedora/uuid:8caecdf2-9b4c-46b4-9134-8a6820fae1b4/NDK_ARCHIVAL</premis:relatedObjectIdentifierValue>
+                            </premis:relatedObjectIdentification>
+                            <premis:relatedEventIdentification>
+                                <premis:relatedEventIdentifierType>ProArc_EventID</premis:relatedEventIdentifierType>
+                                <premis:relatedEventIdentifierValue>PDF_creation_001</premis:relatedEventIdentifierValue>
+                                <premis:relatedEventSequence>1</premis:relatedEventSequence>
+                            </premis:relatedEventIdentification>
+                        </premis:relationship>
+                    </premis:object>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_001">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event>
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>ProArc_EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>PDF_creation_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>creation</premis:eventType>
+                        <premis:eventDateTime>2026-05-20T06:58:02.358Z</premis:eventDateTime>
+                        <premis:eventDetail>creation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>ProArc_AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>ProArc</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ProArc_URI</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>info:fedora/uuid:8caecdf2-9b4c-46b4-9134-8a6820fae1b4/PDF</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_002">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event>
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>ProArc_EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>PDF_validation_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>validation</premis:eventType>
+                        <premis:eventDateTime>2026-09-02T11:57:43.780Z</premis:eventDateTime>
+                        <premis:eventDetail>validation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>ProArc_AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>ProArc</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ProArc_URI</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>info:fedora/uuid:8caecdf2-9b4c-46b4-9134-8a6820fae1b4/PDF</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="AGENT_001">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent>
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>ProArc_AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>ProArc</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>ProArc</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+    </mets:amdSec>
+    <mets:amdSec ID="AMD_SUPPL_0001">
+        <mets:digiprovMD ID="OBJ_003">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:object xsi:type="premis:file" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                        <premis:objectIdentifier>
+                            <premis:objectIdentifierType>ProArc_URI</premis:objectIdentifierType>
+                            <premis:objectIdentifierValue>info:fedora/uuid:3f350e81-6a70-4aee-a7e8-755270fe9c4a/PDF</premis:objectIdentifierValue>
+                        </premis:objectIdentifier>
+                        <premis:preservationLevel>
+                            <premis:preservationLevelValue>logical preservation</premis:preservationLevelValue>
+                            <premis:preservationLevelDateAssigned>2026-09-02T11:57:44.641Z</premis:preservationLevelDateAssigned>
+                        </premis:preservationLevel>
+                        <premis:objectCharacteristics>
+                            <premis:compositionLevel>0</premis:compositionLevel>
+                            <premis:fixity>
+                                <premis:messageDigestAlgorithm>MD5</premis:messageDigestAlgorithm>
+                                <premis:messageDigest>243f7341e9146a24535412b78fa41568</premis:messageDigest>
+                                <premis:messageDigestOriginator>ProArc</premis:messageDigestOriginator>
+                            </premis:fixity>
+                            <premis:size>337943</premis:size>
+                            <premis:format>
+                                <premis:formatDesignation>
+                                    <premis:formatName>application/pdf</premis:formatName>
+                                    <premis:formatVersion>1.0</premis:formatVersion>
+                                </premis:formatDesignation>
+                                <premis:formatRegistry>
+                                    <premis:formatRegistryName>PRONOM</premis:formatRegistryName>
+                                    <premis:formatRegistryKey>fmt/18</premis:formatRegistryKey>
+                                </premis:formatRegistry>
+                            </premis:format>
+                            <premis:creatingApplication>
+                                <premis:creatingApplicationName>CorelDRAW X5</premis:creatingApplicationName>
+                                <premis:creatingApplicationVersion>Corel PDF Engine Version 15.2.0.686</premis:creatingApplicationVersion>
+                                <premis:dateCreatedByApplication>Fri Feb 22 14:45:12 UTC 2019</premis:dateCreatedByApplication>
+                            </premis:creatingApplication>
+                            <premis:objectCharacteristicsExtension>
+                                <docmd:document>
+                                    <docmd:PageCount>2</docmd:PageCount>
+                                    <docmd:Font FontName="ZXOXCQ+Toronto-Italic" isEmbedded="true">ZXOXCQ+Toronto-Italic</docmd:Font>
+                                    <docmd:Font FontName="FQUMIE+Toronto" isEmbedded="true">FQUMIE+Toronto</docmd:Font>
+                                    <docmd:Font FontName="EHBBUG+Toronto-Bold" isEmbedded="true">EHBBUG+Toronto-Bold</docmd:Font>
+                                    <docmd:Font FontName="BSPJEM+Switzerland-Bold" isEmbedded="true">BSPJEM+Switzerland-Bold</docmd:Font>
+                                    <docmd:Font FontName="IFGZYY+Toronto" isEmbedded="true">IFGZYY+Toronto</docmd:Font>
+                                    <docmd:Font FontName="IVCUYY+ImpressAT" isEmbedded="true">IVCUYY+ImpressAT</docmd:Font>
+                                    <docmd:Font FontName="WICFMW+Toronto-Bold" isEmbedded="true">WICFMW+Toronto-Bold</docmd:Font>
+                                    <docmd:Font FontName="LCQMOS+Toronto-Italic" isEmbedded="true">LCQMOS+Toronto-Italic</docmd:Font>
+                                    <docmd:Font FontName="DVTVGI+Switzerland" isEmbedded="true">DVTVGI+Switzerland</docmd:Font>
+                                    <docmd:Font FontName="WDDAMW+ImpressAT" isEmbedded="true">WDDAMW+ImpressAT</docmd:Font>
+                                </docmd:document>
+                            </premis:objectCharacteristicsExtension>
+                        </premis:objectCharacteristics>
+                        <premis:originalName>Rocnik-29-(2019)-Cislo-1-Volna-priloha.pdf</premis:originalName>
+                        <premis:relationship>
+                            <premis:relationshipType>derivation</premis:relationshipType>
+                            <premis:relationshipSubType>created from</premis:relationshipSubType>
+                            <premis:relatedObjectIdentification>
+                                <premis:relatedObjectIdentifierType>ProArc_URI</premis:relatedObjectIdentifierType>
+                                <premis:relatedObjectIdentifierValue>info:fedora/uuid:3f350e81-6a70-4aee-a7e8-755270fe9c4a/NDK_ARCHIVAL</premis:relatedObjectIdentifierValue>
+                            </premis:relatedObjectIdentification>
+                            <premis:relatedEventIdentification>
+                                <premis:relatedEventIdentifierType>ProArc_EventID</premis:relatedEventIdentifierType>
+                                <premis:relatedEventIdentifierValue>PDF_creation_001</premis:relatedEventIdentifierValue>
+                                <premis:relatedEventSequence>1</premis:relatedEventSequence>
+                            </premis:relatedEventIdentification>
+                        </premis:relationship>
+                    </premis:object>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_003">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event>
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>ProArc_EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>PDF_creation_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>creation</premis:eventType>
+                        <premis:eventDateTime>2026-05-20T07:03:03.263Z</premis:eventDateTime>
+                        <premis:eventDetail>creation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>ProArc_AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>ProArc</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ProArc_URI</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>info:fedora/uuid:3f350e81-6a70-4aee-a7e8-755270fe9c4a/PDF</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_004">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event>
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>ProArc_EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>PDF_validation_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>validation</premis:eventType>
+                        <premis:eventDateTime>2026-09-02T11:57:44.492Z</premis:eventDateTime>
+                        <premis:eventDetail>validation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>ProArc_AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>ProArc</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ProArc_URI</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>info:fedora/uuid:3f350e81-6a70-4aee-a7e8-755270fe9c4a/PDF</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="AGENT_003">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent>
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>ProArc_AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>ProArc</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>ProArc</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+    </mets:amdSec>
+    <mets:amdSec ID="AMD_SUPPL_0002">
+        <mets:digiprovMD ID="OBJ_005">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:object xsi:type="premis:file" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                        <premis:objectIdentifier>
+                            <premis:objectIdentifierType>ProArc_URI</premis:objectIdentifierType>
+                            <premis:objectIdentifierValue>info:fedora/uuid:7570df99-10fc-4ad2-97c2-6ebe1030328b/PDF</premis:objectIdentifierValue>
+                        </premis:objectIdentifier>
+                        <premis:preservationLevel>
+                            <premis:preservationLevelValue>logical preservation</premis:preservationLevelValue>
+                            <premis:preservationLevelDateAssigned>2026-09-02T11:57:44.821Z</premis:preservationLevelDateAssigned>
+                        </premis:preservationLevel>
+                        <premis:objectCharacteristics>
+                            <premis:compositionLevel>0</premis:compositionLevel>
+                            <premis:fixity>
+                                <premis:messageDigestAlgorithm>MD5</premis:messageDigestAlgorithm>
+                                <premis:messageDigest>891cea7e64739e42f6803da343194110</premis:messageDigest>
+                                <premis:messageDigestOriginator>ProArc</premis:messageDigestOriginator>
+                            </premis:fixity>
+                            <premis:size>2092903</premis:size>
+                            <premis:format>
+                                <premis:formatDesignation>
+                                    <premis:formatName>application/pdf</premis:formatName>
+                                    <premis:formatVersion>1.0</premis:formatVersion>
+                                </premis:formatDesignation>
+                                <premis:formatRegistry>
+                                    <premis:formatRegistryName>PRONOM</premis:formatRegistryName>
+                                    <premis:formatRegistryKey>fmt/18</premis:formatRegistryKey>
+                                </premis:formatRegistry>
+                            </premis:format>
+                            <premis:creatingApplication>
+                                <premis:creatingApplicationName>CorelDRAW X5</premis:creatingApplicationName>
+                                <premis:creatingApplicationVersion>Corel PDF Engine Version 15.2.0.686</premis:creatingApplicationVersion>
+                                <premis:dateCreatedByApplication>Fri Feb 22 14:45:12 UTC 2019</premis:dateCreatedByApplication>
+                            </premis:creatingApplication>
+                            <premis:objectCharacteristicsExtension>
+                                <docmd:document>
+                                    <docmd:PageCount>2</docmd:PageCount>
+                                    <docmd:Font FontName="ZXOXCQ+Toronto-Italic" isEmbedded="true">ZXOXCQ+Toronto-Italic</docmd:Font>
+                                    <docmd:Font FontName="FQUMIE+Toronto" isEmbedded="true">FQUMIE+Toronto</docmd:Font>
+                                    <docmd:Font FontName="EHBBUG+Toronto-Bold" isEmbedded="true">EHBBUG+Toronto-Bold</docmd:Font>
+                                    <docmd:Font FontName="BSPJEM+Switzerland-Bold" isEmbedded="true">BSPJEM+Switzerland-Bold</docmd:Font>
+                                    <docmd:Font FontName="IFGZYY+Toronto" isEmbedded="true">IFGZYY+Toronto</docmd:Font>
+                                    <docmd:Font FontName="IVCUYY+ImpressAT" isEmbedded="true">IVCUYY+ImpressAT</docmd:Font>
+                                    <docmd:Font FontName="WICFMW+Toronto-Bold" isEmbedded="true">WICFMW+Toronto-Bold</docmd:Font>
+                                    <docmd:Font FontName="LCQMOS+Toronto-Italic" isEmbedded="true">LCQMOS+Toronto-Italic</docmd:Font>
+                                    <docmd:Font FontName="DVTVGI+Switzerland" isEmbedded="true">DVTVGI+Switzerland</docmd:Font>
+                                    <docmd:Font FontName="WDDAMW+ImpressAT" isEmbedded="true">WDDAMW+ImpressAT</docmd:Font>
+                                </docmd:document>
+                            </premis:objectCharacteristicsExtension>
+                        </premis:objectCharacteristics>
+                        <premis:originalName>Rocnik-29-(2019)-Cislo-1-Letak-koncepce-knihoven.pdf</premis:originalName>
+                        <premis:relationship>
+                            <premis:relationshipType>derivation</premis:relationshipType>
+                            <premis:relationshipSubType>created from</premis:relationshipSubType>
+                            <premis:relatedObjectIdentification>
+                                <premis:relatedObjectIdentifierType>ProArc_URI</premis:relatedObjectIdentifierType>
+                                <premis:relatedObjectIdentifierValue>info:fedora/uuid:7570df99-10fc-4ad2-97c2-6ebe1030328b/NDK_ARCHIVAL</premis:relatedObjectIdentifierValue>
+                            </premis:relatedObjectIdentification>
+                            <premis:relatedEventIdentification>
+                                <premis:relatedEventIdentifierType>ProArc_EventID</premis:relatedEventIdentifierType>
+                                <premis:relatedEventIdentifierValue>PDF_creation_001</premis:relatedEventIdentifierValue>
+                                <premis:relatedEventSequence>1</premis:relatedEventSequence>
+                            </premis:relatedEventIdentification>
+                        </premis:relationship>
+                    </premis:object>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_005">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event>
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>ProArc_EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>PDF_creation_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>creation</premis:eventType>
+                        <premis:eventDateTime>2026-05-20T07:06:05.856Z</premis:eventDateTime>
+                        <premis:eventDetail>creation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>ProArc_AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>ProArc</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ProArc_URI</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>info:fedora/uuid:7570df99-10fc-4ad2-97c2-6ebe1030328b/PDF</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_006">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event>
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>ProArc_EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>PDF_validation_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>validation</premis:eventType>
+                        <premis:eventDateTime>2026-09-02T11:57:44.679Z</premis:eventDateTime>
+                        <premis:eventDetail>validation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>ProArc_AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>ProArc</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ProArc_URI</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>info:fedora/uuid:7570df99-10fc-4ad2-97c2-6ebe1030328b/PDF</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="AGENT_005">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent>
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>ProArc_AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>ProArc</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>ProArc</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+    </mets:amdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="OC_EBGRP" USE="master">
+            <mets:file ID="oc_hka001-00158c_issue_0001" SEQ="0" MIMETYPE="application/pdf" SIZE="2543658" CREATED="2026-09-02T11:57:43.780Z" CHECKSUM="0b2fa1d895dce8f08824f04b8a6c200c" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="original/oc_hka001-00158c_issue_0001.pdf" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="oc_hka001-00158c_suppl_0001" SEQ="1" MIMETYPE="application/pdf" SIZE="337943" CREATED="2026-09-02T11:57:44.492Z" CHECKSUM="243f7341e9146a24535412b78fa41568" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="original/oc_hka001-00158c_suppl_0001.pdf" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="oc_hka001-00158c_suppl_0002" SEQ="2" MIMETYPE="application/pdf" SIZE="2092903" CREATED="2026-09-02T11:57:44.679Z" CHECKSUM="891cea7e64739e42f6803da343194110" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="original/oc_hka001-00158c_suppl_0002.pdf" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap>
+        <mets:div ID="PERIODICAL_TITLE_0001" DMDID="MODSMD_TITLE_0001" TYPE="PERIODICAL_TITLE">
+            <mets:div ID="PERIODICAL_VOLUME_0001" DMDID="MODSMD_VOLUME_0001" TYPE="PERIODICAL_VOLUME">
+                <mets:div ID="ISSUE_0001" DMDID="MODSMD_ISSUE_0001" TYPE="ISSUE">
+                    <mets:div ID="DOCUMENT_0001" LABEL="oc_hka001-00158c_issue_0001" TYPE="DOCUMENT">
+                        <mets:div ID="FILE_0001" TYPE="FILE">
+                            <mets:fptr FILEID="oc_hka001-00158c_issue_0001"/>
+                        </mets:div>
+                    </mets:div>
+                    <mets:div ID="SUPPLEMENT_0001" DMDID="MODSMD_SUPPL_0001" TYPE="SUPPLEMENT">
+                        <mets:div ID="DOCUMENT_0002" LABEL="oc_hka001-00158c_suppl_0001" TYPE="DOCUMENT">
+                            <mets:div ID="FILE_0002" TYPE="FILE">
+                                <mets:fptr FILEID="oc_hka001-00158c_suppl_0001"/>
+                            </mets:div>
+                        </mets:div>
+                    </mets:div>
+                    <mets:div ID="SUPPLEMENT_0002" DMDID="MODSMD_SUPPL_0002" TYPE="SUPPLEMENT">
+                        <mets:div ID="DOCUMENT_0003" LABEL="oc_hka001-00158c_suppl_0002" TYPE="DOCUMENT">
+                            <mets:div ID="FILE_0003" TYPE="FILE">
+                                <mets:fptr FILEID="oc_hka001-00158c_suppl_0002"/>
+                            </mets:div>
+                        </mets:div>
+                    </mets:div>
+                </mets:div>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+</mets:mets>

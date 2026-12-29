@@ -11,9 +11,9 @@ dependencies {
     api project(':processes:search-index')
     api project(':folders')
 
-    // sdnnt
-    api project(':processes:sdnnt') // TODO: Move
-
+	// sdnnt
+api project(':processes:licenses-sync')
+    implementation "org.ceskaexpedice:process-api:${processapiversion}"
     api project(':document-hub:content')
 
     implementation 'org.apache.commons:commons-fileupload2-jakarta:2.0.0-M1'
@@ -29,6 +29,7 @@ dependencies {
     api "com.fasterxml.jackson.core:jackson-databind:2.8.1"
 
     api 'commons-codec:commons-codec:1.5'
+    implementation 'org.commonmark:commonmark:0.26.0'
 
     // DOM + XPath
     implementation 'jaxen:jaxen:1.2.0'

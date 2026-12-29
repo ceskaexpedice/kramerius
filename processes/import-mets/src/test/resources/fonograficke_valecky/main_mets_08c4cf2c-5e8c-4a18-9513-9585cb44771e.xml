@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mets:mets LABEL="Arie z Rusálky, [mezi 1901 a 1905?]" TYPE="audio cylinder" xmlns:mets="http://www.loc.gov/METS/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:copyrightMD="http://www.cdlib.org/inside/diglib/copyrightMD" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3.org/2001/XMLSchema-instance http://www.w3.org/2001/XMLSchema.xsd http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-6.xsd http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd http://www.cdlib.org/groups/rmg/docs/copyrightMD.xsd">
+    <mets:metsHdr CREATEDATE="2023-05-15T14:45:23Z" LASTMODDATE="2023-05-30T12:45:23Z">
+		<mets:agent ROLE="CREATOR" TYPE="ORGANIZATION">
+			<mets:name>ABA001</mets:name>
+		</mets:agent>
+		<mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION">
+			<mets:name>ABA001</mets:name>
+		</mets:agent>
+	</mets:metsHdr>
+	<mets:dmdSec ID="MODSMD_SOUNDCOLLECTION_0001">
+		<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<mods:mods ID="MODS_SOUNDCOLLECTION_0001">
+					<mods:titleInfo>
+						<mods:title>Arie z Rusálky</mods:title>
+					</mods:titleInfo>
+					<mods:name type="personal">
+						<mods:namePart type="family">Dvořák</mods:namePart>
+						<mods:namePart type="given">Antonín</mods:namePart>
+						<mods:namePart type="date">1841-1904</mods:namePart>
+						<mods:nameIdentifier>jn19981000826</mods:nameIdentifier>
+						<mods:role>
+							<mods:roleTerm authority="marcrelator" type="code">cmp</mods:roleTerm>
+						</mods:role>
+					</mods:name>
+					<mods:name type="personal">
+						<mods:namePart type="family">Pták</mods:namePart>
+						<mods:namePart type="given">Bohumil</mods:namePart>
+						<mods:namePart type="date">1869-1933</mods:namePart>
+						<mods:nameIdentifier>ola200202882</mods:nameIdentifier>
+						<mods:role>
+							<mods:roleTerm authority="marcrelator" type="code">sng</mods:roleTerm>
+						</mods:role>
+					</mods:name>
+					<mods:typeOfResource>sound recording-musical</mods:typeOfResource>					
+					<mods:genre>sound collection</mods:genre>
+					<mods:originInfo eventType="publication">
+						<mods:place>
+							<mods:placeTerm type="code" authority="marccountry">xx</mods:placeTerm>
+						</mods:place>
+						<mods:place>
+							<mods:placeTerm type="text">[Praha?]</mods:placeTerm>
+						</mods:place>
+						<mods:publisher>[Čeněk Tondl?]</mods:publisher>
+						<mods:dateIssued>[mezi 1901 a 1905?]</mods:dateIssued>
+						<mods:dateIssued encoding="marc" point="start" qualifier="approximate">1900</mods:dateIssued>
+						<mods:dateIssued encoding="marc" point="end" qualifier="approximate">1915</mods:dateIssued>
+						<mods:issuance>monographic</mods:issuance>
+					</mods:originInfo> 					
+					<mods:physicalDescription>
+						<mods:form authority="rdacarrier" type="carrier">audioválec</mods:form>
+						<mods:form authority="rdamedia" type="media">audio</mods:form>
+						<mods:form authority="marccategory">sound recording</mods:form>
+						<mods:form authority="marcsmd">cylinder</mods:form>
+						<mods:extent>1 fonováleček</mods:extent>
+						<mods:extent>analog, 160 ot/m, mono</mods:extent>
+						<mods:extent>průměr 54 mm, délka 109 mm</mods:extent>
+					</mods:physicalDescription>
+					<mods:note>Název z krabičky fonoválečku</mods:note>
+					<mods:identifier type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:nk-001a2b</mods:identifier>
+					<mods:location>
+						<mods:physicalLocation authority="siglaADR">ABE370</mods:physicalLocation>
+						<mods:shelfLocator>MH 988</mods:shelfLocator>
+					</mods:location>
+					<mods:recordInfo>
+						<mods:descriptionStandard>rda</mods:descriptionStandard>
+						<mods:recordContentSource authority="marcorg">ABE370</mods:recordContentSource>
+						<mods:recordCreationDate encoding="iso8601">2020-07-17T14:45:23Z</mods:recordCreationDate>
+						<mods:recordChangeDate encoding="iso8601">2021-09-21T15:22:03Z</mods:recordChangeDate>
+						<mods:recordIdentifier>0001175</mods:recordIdentifier>
+						<mods:recordOrigin>machine generated</mods:recordOrigin>
+						<mods:languageOfCataloging>
+							<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+						</mods:languageOfCataloging>
+					</mods:recordInfo>
+				</mods:mods>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="DCMD_SOUNDCOLLECTION_0001">
+		<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<oai_dc:dc>
+					<dc:title>Arie z Rusálky</dc:title>
+					<dc:creator>Dvořák, Antonín</dc:creator>
+					<dc:creator>jn19981000826</dc:creator>
+					<dc:creator>Pták, Bohumil</dc:creator>
+					<dc:creator>ola200202882</dc:creator>
+					<dc:type>model:soundcollection</dc:type>
+					<dc:coverage>xx</dc:coverage>
+					<dc:coverage>[Praha?]</dc:coverage>
+					<dc:publisher>[Čeněk Tondl?]</dc:publisher>
+					<dc:date>[mezi 1901 a 1905?]</dc:date>
+					<dc:format>audioválec</dc:format>
+					<dc:format>audio</dc:format>
+					<dc:format>sound recording</dc:format>
+					<dc:format>cylinder</dc:format>
+					<dc:format>1 fonováleček</dc:format>
+					<dc:format>analog, 160 ot/m, mono</dc:format>
+					<dc:format>průměr 54 mm, délka 109 mm</dc:format>
+					<dc:description>Název z krabičky fonoválečku</dc:description>
+					<dc:identifier>uuid:08c4cf2c-5e8c-4a18-9513-9585cb44771e</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:nk-001a2b</dc:identifier>
+					<dc:source>ABE370</dc:source>
+					<dc:source>MH 988</dc:source>
+				</oai_dc:dc>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="MODSMD_SOUNDRECORDING_0001">
+		<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<mods:mods ID="MODS_SOUNDRECORDING_0001">
+					<mods:titleInfo>
+						<mods:title>Arie z Rusálky</mods:title>
+					</mods:titleInfo>
+					<mods:name type="personal">
+						<mods:namePart type="family">Dvořák</mods:namePart>
+						<mods:namePart type="given">Antonín</mods:namePart>
+						<mods:namePart type="date">1841-1904</mods:namePart>
+						<mods:nameIdentifier>jn19981000826</mods:nameIdentifier>
+						<mods:role>
+							<mods:roleTerm authority="marcrelator" type="code">cmp</mods:roleTerm>
+						</mods:role>
+					</mods:name>
+					<mods:name type="personal">
+						<mods:namePart type="family">Pták</mods:namePart>
+						<mods:namePart type="given">Bohumil</mods:namePart>
+						<mods:namePart type="date">1869-1933</mods:namePart>
+						<mods:nameIdentifier>ola200202882</mods:nameIdentifier>
+						<mods:role>
+							<mods:roleTerm authority="marcrelator" type="code">sng</mods:roleTerm>
+						</mods:role>
+					</mods:name>
+					<mods:genre>sound recording</mods:genre>
+					<mods:originInfo eventType="publication">
+						<mods:place>
+							<mods:placeTerm type="code" authority="marccountry">xx</mods:placeTerm>
+						</mods:place>
+						<mods:place>
+							<mods:placeTerm type="text">[Praha?]</mods:placeTerm>
+						</mods:place>
+						<mods:issuance>monographic</mods:issuance>
+					</mods:originInfo>
+					<mods:physicalDescription>
+						<mods:extent>00:02:08</mods:extent>
+					</mods:physicalDescription>
+					<mods:language objectPart="sung or spoken text">
+						<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+					</mods:language>
+					<mods:typeOfResource>sound recording-musical</mods:typeOfResource>
+                    <mods:note type="performers">Pták, zpěv</mods:note>
+                    <mods:subject authority="czenas">
+                        <mods:topic>Divadelní hudba. Opera, opereta, muzikál</mods:topic>
+                    </mods:subject>
+                    <mods:classification authority="Konspekt">9</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">782</mods:classification>
+					<mods:relatedItem>
+						<mods:titleInfo>
+							<mods:title>Arie z Rusálky</mods:title>
+						</mods:titleInfo>
+						<mods:identifier type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</mods:identifier>
+                        <mods:identifier type="urnnrbn">urn:nbn:cz:nk-001a2b</mods:identifier>                        
+					</mods:relatedItem>
+					<mods:identifier type="uuid">7f186d64-21d0-4d08-89b9-ff6bf058fb4e</mods:identifier>
+					<mods:recordInfo>
+						<mods:descriptionStandard>rda</mods:descriptionStandard>
+						<mods:recordContentSource authority="marcorg">ABE370</mods:recordContentSource>
+						<mods:recordCreationDate encoding="iso8601">2020-07-17T14:45:23Z</mods:recordCreationDate>
+						<mods:recordChangeDate encoding="iso8601">2021-09-21T15:22:03Z</mods:recordChangeDate>
+						<mods:recordOrigin>machine generated</mods:recordOrigin>
+						<mods:languageOfCataloging>
+							<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+						</mods:languageOfCataloging>
+					</mods:recordInfo>
+				</mods:mods>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="DCMD_SOUNDRECORDING_0001">
+		<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<oai_dc:dc>
+					<dc:title>Arie z Rusálky</dc:title>
+					<dc:creator>Dvořák, Antonín</dc:creator>
+					<dc:creator>jn19981000826</dc:creator>
+					<dc:creator>Pták, Bohumil</dc:creator>
+					<dc:creator>ola200202882</dc:creator>
+					<dc:type>model:soundrecording</dc:type>
+					<dc:coverage>xx</dc:coverage>
+					<dc:coverage>[Praha?]</dc:coverage>
+					<dc:format>00:02:08</dc:format>
+					<dc:language>cze</dc:language>
+                    <dc:description>Pták, zpěv</dc:description>
+                    <dc:subject>Divadelní hudba. Opera, opereta, muzikál</dc:subject>
+                    <dc:subject>9</dc:subject>
+                    <dc:subject>782</dc:subject>
+					<dc:identifier>uuid:7f186d64-21d0-4d08-89b9-ff6bf058fb4e</dc:identifier>
+				</oai_dc:dc>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="MODSMD_SUPPL_0001">
+		<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<mods:mods ID="MODS_SUPPL_0001">
+					<mods:titleInfo>
+						<mods:title>Zátka</mods:title>
+					</mods:titleInfo>
+					<mods:typeOfResource>text</mods:typeOfResource>
+					<mods:genre type="cover">supplement</mods:genre>
+					<mods:physicalDescription>
+						<mods:form authority="marccategory">text</mods:form>
+						<mods:form authority="rdamedia" type="media">bez média</mods:form>
+						<mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+					</mods:physicalDescription>
+					<mods:relatedItem type="host">
+						<mods:titleInfo>
+							<mods:title>Arie z Rusálky</mods:title>
+						</mods:titleInfo>
+						<mods:genre>sound collection</mods:genre>
+						<mods:identifier type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</mods:identifier>
+					</mods:relatedItem>
+					<mods:identifier type="uuid">a8b9d04e-0c90-4a04-a9d0-e720d0f1833d</mods:identifier>
+					<mods:recordInfo>
+						<mods:descriptionStandard>rda</mods:descriptionStandard>
+						<mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+						<mods:recordCreationDate encoding="iso8601">2023-05-15T14:50:00Z</mods:recordCreationDate>
+						<mods:recordChangeDate encoding="iso8601">2023-05-22T10:50:22Z</mods:recordChangeDate>
+						<mods:recordOrigin>human prepared</mods:recordOrigin>
+						<mods:languageOfCataloging>
+							<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+						</mods:languageOfCataloging>
+					</mods:recordInfo>
+				</mods:mods>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="DCMD_SUPPL_0001">
+		<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+		  <mets:xmlData>
+			<oai_dc:dc>
+				<dc:title>Zátka</dc:title>
+				<dc:type>model:supplement</dc:type>
+				<dc:format>text</dc:format>
+				<dc:format>bez média</dc:format>
+				<dc:format>svazek</dc:format>
+				<dc:identifier>uuid:a8b9d04e-0c90-4a04-a9d0-e720d0f1833d</dc:identifier>			
+			</oai_dc:dc>
+		  </mets:xmlData>
+		</mets:mdWrap>
+	  </mets:dmdSec> 
+	<mets:dmdSec ID="MODSMD_SUPPL_0002">
+		<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<mods:mods ID="MODS_SUPPL_0002">
+					<mods:titleInfo>
+						<mods:title>Obal</mods:title>
+					</mods:titleInfo>
+					<mods:typeOfResource>text</mods:typeOfResource>
+					<mods:genre type="cover">supplement</mods:genre>
+					<mods:physicalDescription>
+						<mods:form authority="marccategory">text</mods:form>
+						<mods:form authority="rdamedia" type="media">bez média</mods:form>
+						<mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+					</mods:physicalDescription>
+					<mods:relatedItem type="host">
+						<mods:titleInfo>
+							<mods:title>Arie z Rusálky</mods:title>
+						</mods:titleInfo>
+						<mods:genre>sound collection</mods:genre>
+						<mods:identifier type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</mods:identifier>
+					</mods:relatedItem>
+					<mods:identifier type="uuid">93b2d672-1a67-4214-88b9-6a4503da21d2</mods:identifier>
+					<mods:recordInfo>
+						<mods:descriptionStandard>rda</mods:descriptionStandard>
+						<mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+						<mods:recordCreationDate encoding="iso8601">2023-05-15T14:55:00Z</mods:recordCreationDate>
+						<mods:recordChangeDate encoding="iso8601">2023-05-22T10:55:22Z</mods:recordChangeDate>
+						<mods:recordOrigin>human prepared</mods:recordOrigin>
+						<mods:languageOfCataloging>
+							<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+						</mods:languageOfCataloging>
+					</mods:recordInfo>
+				</mods:mods>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+		<mets:dmdSec ID="DCMD_SUPPL_0002">
+		<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+		  <mets:xmlData>
+			<oai_dc:dc>
+				<dc:title>Obal</dc:title>
+				<dc:type>model:supplement</dc:type>
+				<dc:format>text</dc:format>
+				<dc:format>bez média</dc:format>
+				<dc:format>svazek</dc:format>
+				<dc:identifier>uuid:93b2d672-1a67-4214-88b9-6a4503da21d2</dc:identifier>
+			</oai_dc:dc>
+		  </mets:xmlData>
+		</mets:mdWrap>
+	  </mets:dmdSec>	
+	<mets:dmdSec ID="MODSMD_SUPPL_0003">
+		<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<mods:mods ID="MODS_SUPPL_0003">
+					<mods:titleInfo>
+						<mods:title>Spodek obalu</mods:title>
+					</mods:titleInfo>
+					<mods:typeOfResource>text</mods:typeOfResource>
+					<mods:genre type="cover">supplement</mods:genre>
+					<mods:physicalDescription>
+						<mods:form authority="marccategory">text</mods:form>
+						<mods:form authority="rdamedia" type="media">bez média</mods:form>
+						<mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+					</mods:physicalDescription>
+					<mods:relatedItem type="host">
+						<mods:titleInfo>
+							<mods:title>Arie z Rusálky</mods:title>
+						</mods:titleInfo>
+						<mods:genre>sound collection</mods:genre>
+						<mods:identifier type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</mods:identifier>
+					</mods:relatedItem>
+					<mods:identifier type="uuid">62710fc5-72bd-4c5d-b78b-9248f428c746</mods:identifier>
+					<mods:recordInfo>
+						<mods:descriptionStandard>rda</mods:descriptionStandard>
+						<mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+						<mods:recordCreationDate encoding="iso8601">2023-05-15T15:00:10Z</mods:recordCreationDate>
+						<mods:recordChangeDate encoding="iso8601">2023-05-22T11:20:00Z</mods:recordChangeDate>
+						<mods:recordOrigin>human prepared</mods:recordOrigin>
+						<mods:languageOfCataloging>
+							<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+						</mods:languageOfCataloging>
+					</mods:recordInfo>
+				</mods:mods>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="DCMD_SUPPL_0003">
+		<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+		  <mets:xmlData>
+			<oai_dc:dc>
+				<dc:title>Spodek obalu</dc:title>
+				<dc:type>model:supplement</dc:type>
+				<dc:format>text</dc:format>
+				<dc:format>bez média</dc:format>
+				<dc:format>svazek</dc:format>
+				<dc:identifier>uuid:62710fc5-72bd-4c5d-b78b-9248f428c746</dc:identifier>			
+			</oai_dc:dc>
+		  </mets:xmlData>
+		</mets:mdWrap>
+	  </mets:dmdSec>
+	<mets:dmdSec ID="MODSMD_SUPPL_0004">
+		<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<mods:mods ID="MODS_SUPPL_0004">
+					<mods:titleInfo>
+						<mods:title>Okruží</mods:title>
+					</mods:titleInfo>
+					<mods:typeOfResource>still image</mods:typeOfResource>
+					<mods:genre type="imgdisc">supplement</mods:genre>
+					<mods:physicalDescription>
+						<mods:form authority="rdacarrier" type="carrier">audioválec</mods:form>
+						<mods:form authority="rdamedia" type="media">audio</mods:form>
+						<mods:form authority="marccategory">hraná hudba</mods:form>
+					</mods:physicalDescription>
+					<mods:relatedItem type="host">
+						<mods:titleInfo>
+							<mods:title>Arie z Rusálky</mods:title>
+						</mods:titleInfo>
+						<mods:genre>sound collection</mods:genre>
+						<mods:identifier type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</mods:identifier>
+					</mods:relatedItem>
+					<mods:identifier type="uuid">1bfba856-5bb2-4b5c-8f50-937cce2f3b6b</mods:identifier>
+					<mods:recordInfo>
+						<mods:descriptionStandard>rda</mods:descriptionStandard>
+						<mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+						<mods:recordCreationDate encoding="iso8601">2023-05-15T15:03:10Z</mods:recordCreationDate>
+						<mods:recordChangeDate encoding="iso8601">2023-05-22T11:15:00Z</mods:recordChangeDate>
+						<mods:recordOrigin>human prepared</mods:recordOrigin>
+						<mods:languageOfCataloging>
+							<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+						</mods:languageOfCataloging>
+					</mods:recordInfo>
+				</mods:mods>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="DCMD_SUPPL_0004">
+		<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+		  <mets:xmlData>
+			<oai_dc:dc>			
+				<dc:title>Okruží</dc:title>
+				<dc:type>model:supplement</dc:type>
+				<dc:format>audioválec</dc:format>
+				<dc:format>audio</dc:format>
+				<dc:format>hraná hudba</dc:format>
+				<dc:identifier>uuid:1bfba856-5bb2-4b5c-8f50-937cce2f3b6b</dc:identifier>
+			</oai_dc:dc>
+		  </mets:xmlData>
+		</mets:mdWrap>
+	  </mets:dmdSec>
+	<mets:dmdSec ID="MODSMD_SUPPL_0005">
+		<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+			<mets:xmlData>
+				<mods:mods ID="MODS_SUPPL_0005">
+					<mods:titleInfo>
+						<mods:title>Zátka a okruží</mods:title>
+					</mods:titleInfo>
+					<mods:typeOfResource>still image</mods:typeOfResource>
+					<mods:genre type="imgdisc">supplement</mods:genre>
+					<mods:physicalDescription>
+						<mods:form authority="rdacarrier" type="carrier">audioválec</mods:form>
+						<mods:form authority="rdamedia" type="media">audio</mods:form>
+						<mods:form authority="marccategory">hraná hudba</mods:form>
+					</mods:physicalDescription>
+					<mods:relatedItem type="host">
+						<mods:titleInfo>
+							<mods:title>Arie z Rusálky</mods:title>
+						</mods:titleInfo>
+						<mods:genre>sound collection</mods:genre>
+						<mods:identifier type="uuid">08c4cf2c-5e8c-4a18-9513-9585cb44771e</mods:identifier>
+					</mods:relatedItem>
+					<mods:identifier type="uuid">2928212e-4ff2-437a-902c-307d5223fce4</mods:identifier>
+					<mods:recordInfo>
+						<mods:descriptionStandard>rda</mods:descriptionStandard>
+						<mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+						<mods:recordCreationDate encoding="iso8601">2023-05-15T15:13:12Z</mods:recordCreationDate>
+						<mods:recordChangeDate encoding="iso8601">2023-05-22T12:30:00Z</mods:recordChangeDate> 
+						<mods:recordOrigin>human prepared</mods:recordOrigin>
+						<mods:languageOfCataloging>
+							<mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+						</mods:languageOfCataloging>
+					</mods:recordInfo>
+				</mods:mods>
+			</mets:xmlData>
+		</mets:mdWrap>
+	</mets:dmdSec>
+	<mets:dmdSec ID="DCMD_SUPPL_0005">
+		<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+		  <mets:xmlData>
+			<oai_dc:dc>
+			<dc:title>Zátka a okruží</dc:title>
+				<dc:type>model:supplement</dc:type>
+				<dc:format>audioválec</dc:format>
+				<dc:format>audio</dc:format>
+				<dc:format>hraná hudba</dc:format>
+				<dc:identifier>uuid:2928212e-4ff2-437a-902c-307d5223fce4</dc:identifier>			
+			</oai_dc:dc>
+		  </mets:xmlData>
+		</mets:mdWrap>
+	  </mets:dmdSec>
+	  <mets:amdSec ID="AMD_SOUNDCOLLECTION_0001">
+		  <mets:rightsMD ID="RIGHTS_0001">
+			  <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="CopyrightMD" MIMETYPE="text/xml">
+					<mets:xmlData>
+						<copyrightMD:copyright copyright.status="copyrighted" publication.status="published"/>
+					</mets:xmlData>
+				</mets:mdWrap>
+		  </mets:rightsMD>
+	  </mets:amdSec>
+      <mets:fileSec>
+          <mets:fileGrp ID="SA_AUDIOGRP" USE="source">
+            <mets:file ID="sa_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001" SEQ="0" MIMETYPE="audio/wav" SIZE="73878638" CREATED="2020-08-13T12:05:56Z" CHECKSUM="dd77dc7bce880e0ddb7199966d88fd0a" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="source_audio/sa_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="MC_AUDIOGRP" USE="master">
+            <mets:file ID="mca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001" SEQ="0" MIMETYPE="audio/wav" SIZE="35953334" CREATED="2020-08-13T12:05:56Z" CHECKSUM="6d4173f066b4dc5a6201f081ff75aa42" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy_audio/mca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_AUDIOGRP" USE="user">
+            <mets:file ID="uca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001" SEQ="0" MIMETYPE="audio/mp3" SIZE="4936320" CREATED="2020-08-13T12:10:56Z" CHECKSUM="10b9248836923b819db62b73b84b00b2" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy_audio/uca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.mp3" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="MC_IMGGRP" USE="master">
+            <mets:file ID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001" SEQ="0" MIMETYPE="image/jpeg2000" SIZE="17958510" CREATED="2023-06-01T10:03:35Z" CHECKSUM="4754257371206176795fd3ae6cf1c87c" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002" SEQ="1" MIMETYPE="image/jpeg2000" SIZE="8098418" CREATED="2023-06-01T09:54:58Z" CHECKSUM="8517852cb0cfe8ad83b3b82c7f210bc3" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003" SEQ="2" MIMETYPE="image/jpeg2000" SIZE="16086543" CREATED="2023-06-01T10:02:27Z" CHECKSUM="2cf6f19d0171f5fdba486b5107cee260" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004" SEQ="3" MIMETYPE="image/jpeg2000" SIZE="16357631" CREATED="2023-06-01T10:01:18Z" CHECKSUM="50e1739c99e1b414adc6f3fb36cf19f2" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005" SEQ="4" MIMETYPE="image/jpeg2000" SIZE="28696518" CREATED="2023-06-01T10:00:53Z" CHECKSUM="4e9624ce86f0d3216a1cdda461a1a34e" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_IMGGRP" USE="user">
+            <mets:file ID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001" SEQ="0" MIMETYPE="image/jpeg2000" SIZE="2509346" CREATED="2023-06-01T10:03:48Z" CHECKSUM="119ad6d5dcab4afb004f09a8e47b7dee" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002" SEQ="1" MIMETYPE="image/jpeg2000" SIZE="1083307" CREATED="2023-06-01T09:55:55Z" CHECKSUM="4e421eb293bffcccd217b8adc00ada7f" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003" SEQ="2" MIMETYPE="image/jpeg2000" SIZE="1606801" CREATED="2023-06-01T10:02:03Z" CHECKSUM="3a113e64ee6c6737348159bcd3bc05ef" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004" SEQ="3" MIMETYPE="image/jpeg2000" SIZE="2171233" CREATED="2023-06-01T10:01:32Z" CHECKSUM="0a8640b42c0f0be63f8cc80273b5582a" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005" SEQ="4" MIMETYPE="image/jpeg2000" SIZE="4104962" CREATED="2023-06-01T10:00:33Z" CHECKSUM="6c5b283e46401de96f3a1af7091bb57f" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TECHMDGRP" USE="technical metadata">
+            <mets:file ID="amd_mets_audio_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001" SEQ="0" MIMETYPE="text/xml" SIZE="24599" CREATED="2023-05-25T14:28:23Z" CHECKSUM="058aeb2663288f568a568977a7551ca6" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_audio_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001" SEQ="1" MIMETYPE="text/xml" SIZE="29298" CREATED="2023-05-25T14:28:23Z" CHECKSUM="c52d181d6174e40396dc565680ce8b9d" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002" SEQ="2" MIMETYPE="text/xml" SIZE="29292" CREATED="2023-05-25T14:28:23Z" CHECKSUM="b320ebaef6f33faa78914576f080afe8" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003" SEQ="3" MIMETYPE="text/xml" SIZE="29300" CREATED="2023-05-25T14:28:23Z" CHECKSUM="adcdc1c9495d628708bff02a6d85ffb8" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004" SEQ="4" MIMETYPE="text/xml" SIZE="29296" CREATED="2023-05-25T14:28:23Z" CHECKSUM="f0b8a2aaa3c6445adbada0d93a176c4d" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005" SEQ="5" MIMETYPE="text/xml" SIZE="29303" CREATED="2023-05-25T14:28:23Z" CHECKSUM="bc9520bd44ee300fee40573bcfbc9055" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+      </mets:fileSec>      
+      <mets:structMap LABEL="physical_structure" TYPE="physical">
+        <mets:div ID="DIV_0001" LABEL="Arie z Rusálky" TYPE="sound collection" DMDID="MODSMD_SOUNDCOLLECTION_0001" ADMID="AMD_SOUNDCOLLECTION_0001"> 
+            <mets:div ID="DIV_AUDIO_0001" TYPE="sound" ORDER="1" ORDERLABEL="[1]">
+                <mets:fptr FILEID="sa_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001"/>
+                <mets:fptr FILEID="mca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001"/>
+                <mets:fptr FILEID="uca_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001"/>
+                <mets:fptr FILEID="amd_mets_audio_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001"/>
+            </mets:div>            
+            <mets:div ID="DIV_PAGE_0001" TYPE="cover" ORDER="1" ORDERLABEL="[1]">
+                <mets:fptr FILEID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001"/>
+                <mets:fptr FILEID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001"/>
+                <mets:fptr FILEID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0001"/>
+            </mets:div>
+            <mets:div ID="DIV_PAGE_0002" TYPE="cover" ORDER="2" ORDERLABEL="[2]">
+                <mets:fptr FILEID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002"/>
+                <mets:fptr FILEID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002"/>
+                <mets:fptr FILEID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0002"/>
+            </mets:div>
+            <mets:div ID="DIV_PAGE_0003" TYPE="cover" ORDER="3" ORDERLABEL="[3]">
+                <mets:fptr FILEID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003"/>
+                <mets:fptr FILEID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003"/>
+                <mets:fptr FILEID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0003"/>
+            </mets:div>
+            <mets:div ID="DIV_PAGE_0004" TYPE="imgdisc" ORDER="4" ORDERLABEL="[4]">
+                <mets:fptr FILEID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004"/>
+                <mets:fptr FILEID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004"/>
+                <mets:fptr FILEID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0004"/>
+            </mets:div>
+            <mets:div ID="DIV_PAGE_0005" TYPE="imgdisc" ORDER="5" ORDERLABEL="[5]">
+                <mets:fptr FILEID="mc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005"/>
+                <mets:fptr FILEID="uc_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005"/>
+                <mets:fptr FILEID="amd_mets_08c4cf2c-5e8c-4a18-9513-9585cb44771e_0005"/>
+            </mets:div>
+        </mets:div>
+      </mets:structMap>
+      <mets:structMap LABEL="logical_structure" TYPE="logical">
+                <mets:div ID="SOUNDCOLLECTION_0001" LABEL="Arie z Rusálky" TYPE="SOUNDCOLLECTION" DMDID="MODSMD_SOUNDCOLLECTION_0001">
+                    <mets:div ID="SOUNDRECORDING_0001" LABEL="Arie z Rusálky" TYPE="SOUNDRECORDING" DMDID="MODSMD_SOUNDRECORDING_0001"/>
+                    <mets:div ID="SUPPL_0001" LABEL="COVER" TYPE="SUPPLEMENT" DMDID="MODSMD_SUPPL_0001"/>
+                    <mets:div ID="SUPPL_0002" LABEL="COVER" TYPE="SUPPLEMENT" DMDID="MODSMD_SUPPL_0002"/>
+                    <mets:div ID="SUPPL_0003" LABEL="COVER" TYPE="SUPPLEMENT" DMDID="MODSMD_SUPPL_0003"/>
+                    <mets:div ID="SUPPL_0004" LABEL="IMGDISC" TYPE="SUPPLEMENT" DMDID="MODSMD_SUPPL_0004"/>
+                    <mets:div ID="SUPPL_0005" LABEL="IMGDISC" TYPE="SUPPLEMENT" DMDID="MODSMD_SUPPL_0005"/>
+                </mets:div>
+      </mets:structMap>
+      <mets:structLink>
+        <mets:smLink xlink:from="SOUNDRECORDING_0001" xlink:to="DIV_AUDIO_0001"/>
+        <mets:smLink xlink:from="SUPPL_0001" xlink:to="DIV_PAGE_0001"/>
+        <mets:smLink xlink:from="SUPPL_0002" xlink:to="DIV_PAGE_0002"/>
+        <mets:smLink xlink:from="SUPPL_0003" xlink:to="DIV_PAGE_0003"/>
+        <mets:smLink xlink:from="SUPPL_0004" xlink:to="DIV_PAGE_0004"/>
+        <mets:smLink xlink:from="SUPPL_0005" xlink:to="DIV_PAGE_0005"/>
+      </mets:structLink>
+</mets:mets>

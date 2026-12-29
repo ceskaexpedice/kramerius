@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<mets:mets LABEL="České tance II: Skočná : &quot;z Českých tanců&quot; ; Dupák : &quot;z Českých tanců&quot;" TYPE="Sound recording" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:mets="http://www.loc.gov/METS/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <mets:metsHdr CREATEDATE="2019-11-12T12:00:35.295Z" LASTMODDATE="2023-02-10T17:54:41.918Z">
+        <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION">
+            <mets:name>NarodniMuzeum</mets:name>
+        </mets:agent>
+        <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION">
+            <mets:name>NarodniMuzeum</mets:name>
+        </mets:agent>
+    </mets:metsHdr>
+    <mets:dmdSec ID="MODSMD_SOUNDCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDCOLLECTION_0001" xmlns:foxml="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:classification authority="Konspekt">9</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">786</mods:classification>
+                    <mods:genre authority="rdacontent">hraná hudba</mods:genre>
+                    <mods:identifier type="uuid">71460f71-032c-4845-ae94-3ee5a72ffaf0</mods:identifier>
+                    <mods:identifier type="matrix number">043825 Ultraphon</mods:identifier>
+                    <mods:identifier type="matrix number">043826 Ultraphon</mods:identifier>
+                    <mods:identifier type="issue number">G 12938 Ultraphon</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:abe370-0000cd</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">zxx</mods:languageTerm>
+  </mods:language>
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">ABE370</mods:physicalLocation>
+                        <mods:shelfLocator>ME 2323</mods:shelfLocator>
+  </mods:location>
+                    <mods:note>České tance II, op. 21</mods:note>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">[Praha] :</mods:placeTerm>
+    </mods:place>
+                        <mods:publisher>Ultraphon,</mods:publisher>
+                        <mods:dateIssued>[1943?]</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+  </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form authority="marccategory">sound recording</mods:form>
+                        <mods:form authority="marcsmd">sound disc</mods:form>
+                        <mods:form authority="rdamedia" type="media">audio</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">audiodisk</mods:form>
+  </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordContentSource authority="marcorg">ABE370</mods:recordContentSource>
+                        <mods:recordCreationDate encoding="iso8601">20191112T120035</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20211027T085330</mods:recordChangeDate>
+                        <mods:recordIdentifier>kpw0869367</mods:recordIdentifier>
+                        <mods:languageOfCataloging>
+                            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+    </mods:languageOfCataloging>
+                        <mods:recordOrigin>machine generated</mods:recordOrigin>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                        <mods:recordInfoNote>Converted from MARCXML to MODS version 3.6 using MARC21slim2MODS3.xsl
+                (Revision 1.98 2018/02/09, ProArc patch 16.884 2019/02/10)</mods:recordInfoNote>
+  </mods:recordInfo>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Hudba pro klávesové nástroje</mods:topic>
+  </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>České tance II</mods:title>
+                        <mods:subTitle>Skočná : "z Českých tanců" ; Dupák : "z Českých tanců"</mods:subTitle>
+  </mods:titleInfo>
+                    <mods:typeOfResource>sound recording-musical</mods:typeOfResource>
+</mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDCOLLECTION_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>[Praha] :</dc:coverage>
+                    <dc:date>[1943?]</dc:date>
+                    <dc:description>České tance II, op. 21</dc:description>
+                    <dc:format>sound recording</dc:format>
+                    <dc:format>sound disc</dc:format>
+                    <dc:format>audio</dc:format>
+                    <dc:format>audiodisk</dc:format>
+                    <dc:identifier>uuid:71460f71-032c-4845-ae94-3ee5a72ffaf0</dc:identifier>
+                    <dc:identifier>matrix number:043825 Ultraphon</dc:identifier>
+                    <dc:identifier>matrix number:043826 Ultraphon</dc:identifier>
+                    <dc:identifier>issue number:G 12938 Ultraphon</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:abe370-0000cd</dc:identifier>
+                    <dc:publisher>Ultraphon,</dc:publisher>
+                    <dc:source>ABE370</dc:source>
+                    <dc:source>ME 2323</dc:source>
+                    <dc:title>České tance II: Skočná : "z Českých tanců" ; Dupák : "z Českých tanců"</dc:title>
+                    <dc:type>sound recording-musical</dc:type>
+                    <dc:type>model:soundrecording</dc:type>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SOUNDRECORDING_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDRECORDING_0001" xmlns:foxml="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:genre>sound recording</mods:genre>
+                    <mods:identifier type="uuid">aef588ae-e42c-4b48-b494-72f59793a9c8</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">zxx</mods:languageTerm>
+  </mods:language>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Smetana</mods:namePart>
+                        <mods:namePart type="given">Bedřich</mods:namePart>
+                        <mods:namePart type="date">1824-1884</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">cmp</mods:roleTerm>
+    </mods:role>
+  </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Vondrovic</mods:namePart>
+                        <mods:namePart type="given">Otakar</mods:namePart>
+                        <mods:namePart type="date">1908-1985</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">prf</mods:roleTerm>
+    </mods:role>
+  </mods:name>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">[Praha] :</mods:placeTerm>
+    </mods:place>
+                        <mods:publisher>Ultraphon,</mods:publisher>
+                        <mods:dateIssued>[1943?]</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+  </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form authority="marccategory">sound recording</mods:form>
+                        <mods:form authority="marcsmd">sound disc</mods:form>
+                        <mods:form authority="rdamedia" type="media">audio</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">audiodisk</mods:form>
+                        <mods:extent>00:03:43</mods:extent>
+  </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20191112T122709</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20200115T111744</mods:recordChangeDate>
+                        <mods:languageOfCataloging>
+                            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+    </mods:languageOfCataloging>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+  </mods:recordInfo>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Hudba pro klávesové nástroje</mods:topic>
+  </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>Skočná</mods:title>
+                        <mods:subTitle>z "Českých tanců"</mods:subTitle>
+                        <mods:partName>Skočná</mods:partName>
+  </mods:titleInfo>
+</mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDRECORDING_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>[Praha] :</dc:coverage>
+                    <dc:coverage>00:03:43</dc:coverage>
+                    <dc:creator>Smetana, Bedřich, 1824-1884</dc:creator>
+                    <dc:creator>Vondrovic, Otakar, 1908-1985</dc:creator>
+                    <dc:identifier>uuid:aef588ae-e42c-4b48-b494-72f59793a9c8</dc:identifier>
+                    <dc:language>zxx</dc:language>
+                    <dc:subject>Hudba pro klávesové nástroje</dc:subject>
+                    <dc:title>Skočná</dc:title>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_SOUNDRECORDING_0002">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_SOUNDRECORDING_0002" xmlns:foxml="info:fedora/fedora-system:def/foxml#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <mods:genre>sound recording</mods:genre>
+                    <mods:identifier type="uuid">975ac93d-fee2-4619-904d-51cc2e1d2722</mods:identifier>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">zxx</mods:languageTerm>
+  </mods:language>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Smetana</mods:namePart>
+                        <mods:namePart type="given">Bedřich</mods:namePart>
+                        <mods:namePart type="date">1824-1884</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">cmp</mods:roleTerm>
+    </mods:role>
+  </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Vondrovic</mods:namePart>
+                        <mods:namePart type="given">Otakar</mods:namePart>
+                        <mods:namePart type="date">1908-1985</mods:namePart>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">prf</mods:roleTerm>
+    </mods:role>
+  </mods:name>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm type="text">[Praha] :</mods:placeTerm>
+    </mods:place>
+                        <mods:publisher>Ultraphon,</mods:publisher>
+                        <mods:dateIssued>[1943?]</mods:dateIssued>
+                        <mods:issuance>monographic</mods:issuance>
+  </mods:originInfo>
+                    <mods:physicalDescription>
+                        <mods:form authority="marccategory">sound recording</mods:form>
+                        <mods:form authority="marcsmd">sound disc</mods:form>
+                        <mods:form authority="rdamedia" type="media">audio</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">audiodisk</mods:form>
+                        <mods:extent>00:03:37</mods:extent>
+  </mods:physicalDescription>
+                    <mods:recordInfo>
+                        <mods:recordCreationDate encoding="iso8601">20191112T122709</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20200115T112011</mods:recordChangeDate>
+                        <mods:languageOfCataloging>
+                            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+    </mods:languageOfCataloging>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+  </mods:recordInfo>
+                    <mods:subject authority="Konspekt">
+                        <mods:topic>Hudba pro klávesové nástroje</mods:topic>
+  </mods:subject>
+                    <mods:titleInfo>
+                        <mods:title>Dupák</mods:title>
+                        <mods:subTitle>z "Českých tanců"</mods:subTitle>
+                        <mods:partName>Skočná</mods:partName>
+  </mods:titleInfo>
+</mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_SOUNDRECORDING_0002">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:coverage>[Praha] :</dc:coverage>
+                    <dc:coverage>00:03:37</dc:coverage>
+                    <dc:creator>Smetana, Bedřich, 1824-1884</dc:creator>
+                    <dc:creator>Vondrovic, Otakar, 1908-1985</dc:creator>
+                    <dc:identifier>uuid:975ac93d-fee2-4619-904d-51cc2e1d2722</dc:identifier>
+                    <dc:language>zxx</dc:language>
+                    <dc:subject>Hudba pro klávesové nástroje</dc:subject>
+                    <dc:title>Dupák</dc:title>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="MC_AUDIOGRP" USE="master">
+            <mets:file ID="mca_wav_abe370-0000cd_0001" SEQ="0" MIMETYPE="audio/wave" SIZE="128459968" CREATED="2024-06-12T12:26:50.915Z" CHECKSUM="9baf8125be57d0979e395d0aa4a6c113" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy_audio/mca_wav_abe370-0000cd_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mca_wav_abe370-0000cd_0002" SEQ="1" MIMETYPE="audio/wave" SIZE="125042650" CREATED="2024-06-12T12:26:54.214Z" CHECKSUM="de7a561657ca5f41cebc84b09155eb38" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy_audio/mca_wav_abe370-0000cd_0002.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="SA_AUDIOGRP" USE="raw">
+            <mets:file ID="sa_wav_abe370-0000cd_0001" SEQ="0" MIMETYPE="audio/wave" SIZE="128459968" CREATED="2024-06-12T12:26:52.025Z" CHECKSUM="9baf8125be57d0979e395d0aa4a6c113" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="source_audio/sa_wav_abe370-0000cd_0001.wav" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="sa_wav_abe370-0000cd_0002" SEQ="1" MIMETYPE="audio/wave" SIZE="125042650" CREATED="2024-06-12T12:26:55.100Z" CHECKSUM="de7a561657ca5f41cebc84b09155eb38" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="source_audio/sa_wav_abe370-0000cd_0002.wav" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TXTGRP" USE="Text">
+            <mets:file ID="txt_abe370-0000cd_0001" SEQ="0" MIMETYPE="text/plain" SIZE="695" CREATED="2024-06-12T12:26:57.332Z" CHECKSUM="7a6d30d1eb832ce0b99f3b2f7987771e" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="txt/txt_abe370-0000cd_0001.txt" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="txt_abe370-0000cd_0002" SEQ="1" MIMETYPE="text/plain" SIZE="538" CREATED="2024-06-12T12:26:57.652Z" CHECKSUM="22f7c0a0448ef4c5c4e3c8d06871713a" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="txt/txt_abe370-0000cd_0002.txt" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_IMGGRP" USE="Images">
+            <mets:file ID="uc_abe370-0000cd_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="3001153" CREATED="2024-06-12T12:26:57.332Z" CHECKSUM="e1292e90a86b4269c37fc2b76d4b1e8d" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_abe370-0000cd_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uc_abe370-0000cd_0002" SEQ="1" MIMETYPE="image/jp2" SIZE="2844853" CREATED="2024-06-12T12:26:57.652Z" CHECKSUM="06e5f24c9735ceb228ba43aca5a78e5c" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy/uc_abe370-0000cd_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="ALTOGRP" USE="Layout">
+            <mets:file ID="alto_abe370-0000cd_0001" SEQ="0" MIMETYPE="text/xml" SIZE="53491" CREATED="2024-06-12T12:26:57.373Z" CHECKSUM="a1dd66d72b4c03a6c18a14ec2dce7454" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="alto/alto_abe370-0000cd_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="alto_abe370-0000cd_0002" SEQ="1" MIMETYPE="text/xml" SIZE="43604" CREATED="2024-06-12T12:26:57.690Z" CHECKSUM="c8c4e575f6f6a71691ba441dbcaff2c8" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="alto/alto_abe370-0000cd_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TECHMDGRP" USE="Technical Metadata">
+            <mets:file ID="amd_mets_audio_abe370-0000cd_0001" SEQ="0" MIMETYPE="text/xml" SIZE="40069" CREATED="2024-06-12T12:26:54.140Z" CHECKSUM="6547e6cf2032fb33be96c5fbd8dbb0cb" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_audio_abe370-0000cd_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_audio_abe370-0000cd_0002" SEQ="1" MIMETYPE="text/xml" SIZE="40069" CREATED="2024-06-12T12:26:57.295Z" CHECKSUM="4196532f27083e901453470a283a88a3" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_audio_abe370-0000cd_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_abe370-0000cd_0001" SEQ="0" MIMETYPE="text/xml" SIZE="34263" CREATED="2024-06-12T12:26:57.631Z" CHECKSUM="ca1c87c2061b8a2db2648a77af4e84b9" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_abe370-0000cd_0001.xml" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="amd_mets_abe370-0000cd_0002" SEQ="1" MIMETYPE="text/xml" SIZE="34263" CREATED="2024-06-12T12:26:57.949Z" CHECKSUM="73b667b9c844043963fbc4cc5d1c0bd1" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="amdsec/amd_mets_abe370-0000cd_0002.xml" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_AUDIOGRP" USE="user">
+            <mets:file ID="uca_mp3_abe370-0000cd_0001" SEQ="0" MIMETYPE="audio/mp3" SIZE="8922383" CREATED="2024-06-12T12:26:52.914Z" CHECKSUM="b615e8de065d8d4998c21c77d0727611" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy_audio/uca_mp3_abe370-0000cd_0001.mp3" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="uca_mp3_abe370-0000cd_0002" SEQ="1" MIMETYPE="audio/mp3" SIZE="8685191" CREATED="2024-06-12T12:26:55.938Z" CHECKSUM="b411bba22fbabc3adf1258467d206c2a" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="usercopy_audio/uca_mp3_abe370-0000cd_0002.mp3" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="MC_IMGGRP" USE="Images">
+            <mets:file ID="mc_abe370-0000cd_0001" SEQ="0" MIMETYPE="image/jp2" SIZE="2980338" CREATED="2024-06-12T12:26:57.374Z" CHECKSUM="d706aad468b364e7b0865a6311064f21" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_abe370-0000cd_0001.jp2" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="mc_abe370-0000cd_0002" SEQ="1" MIMETYPE="image/jp2" SIZE="2824999" CREATED="2024-06-12T12:26:57.691Z" CHECKSUM="e296f9ca63bbc39b77d229c0624ddaac" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="mastercopy/mc_abe370-0000cd_0002.jp2" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap TYPE="LOGICAL" LABEL="Logical_Structure">
+        <mets:div ID="SOUNDCOLLECTION_0001" LABEL="České tance II: Skočná : &quot;z Českých tanců&quot; ; Dupák : &quot;z Českých tanců&quot;" DMDID="MODSMD_SOUNDCOLLECTION_0001" TYPE="SOUNDCOLLECTION">
+            <mets:div ID="SOUNDRECORDING_0001" LABEL="České tance II: Skočná : &quot;z Českých tanců&quot; ; Dupák : &quot;z Českých tanců&quot;" DMDID="MODSMD_SOUNDRECORDING_0001" TYPE="SOUNDRECORDING"/>
+            <mets:div ID="SOUNDRECORDING_0002" LABEL="České tance II: Skočná : &quot;z Českých tanců&quot; ; Dupák : &quot;z Českých tanců&quot;" DMDID="MODSMD_SOUNDRECORDING_0002" TYPE="SOUNDRECORDING"/>
+        </mets:div>
+    </mets:structMap>
+    <mets:structMap TYPE="PHYSICAL" LABEL="Physical_Structure">
+        <mets:div ID="DIV_P_0000" LABEL="České tance II: Skočná : &quot;z Českých tanců&quot; ; Dupák : &quot;z Českých tanců&quot;" DMDID="MODSMD_SOUNDCOLLECTION_0001" TYPE="sound collection">
+            <mets:div ID="DIV_AUDIO_0001" ORDER="3" ORDERLABEL="1" TYPE="sound">
+                <mets:fptr FILEID="mca_wav_abe370-0000cd_0001"/>
+                <mets:fptr FILEID="sa_wav_abe370-0000cd_0001"/>
+                <mets:fptr FILEID="uca_mp3_abe370-0000cd_0001"/>
+                <mets:fptr FILEID="amd_mets_audio_abe370-0000cd_0001"/>
+            </mets:div>
+            <mets:div ID="DIV_AUDIO_0002" ORDER="4" ORDERLABEL="2" TYPE="sound">
+                <mets:fptr FILEID="mca_wav_abe370-0000cd_0002"/>
+                <mets:fptr FILEID="sa_wav_abe370-0000cd_0002"/>
+                <mets:fptr FILEID="uca_mp3_abe370-0000cd_0002"/>
+                <mets:fptr FILEID="amd_mets_audio_abe370-0000cd_0002"/>
+            </mets:div>
+            <mets:div ID="DIV_P_PAGE_0001" ORDER="1" ORDERLABEL="1" TYPE="imgDisc">
+                <mets:fptr FILEID="txt_abe370-0000cd_0001"/>
+                <mets:fptr FILEID="uc_abe370-0000cd_0001"/>
+                <mets:fptr FILEID="alto_abe370-0000cd_0001"/>
+                <mets:fptr FILEID="mc_abe370-0000cd_0001"/>
+                <mets:fptr FILEID="amd_mets_abe370-0000cd_0001"/>
+            </mets:div>
+            <mets:div ID="DIV_P_PAGE_0002" ORDER="2" ORDERLABEL="2" TYPE="imgDisc">
+                <mets:fptr FILEID="txt_abe370-0000cd_0002"/>
+                <mets:fptr FILEID="uc_abe370-0000cd_0002"/>
+                <mets:fptr FILEID="alto_abe370-0000cd_0002"/>
+                <mets:fptr FILEID="mc_abe370-0000cd_0002"/>
+                <mets:fptr FILEID="amd_mets_abe370-0000cd_0002"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structLink>
+        <mets:smLink xlink:to="DIV_P_PAGE_0001" xlink:from="SOUNDCOLLECTION_0001"/>
+        <mets:smLink xlink:to="DIV_P_PAGE_0002" xlink:from="SOUNDCOLLECTION_0001"/>
+        <mets:smLink xlink:to="DIV_AUDIO_0001" xlink:from="SOUNDRECORDING_0001"/>
+        <mets:smLink xlink:to="DIV_AUDIO_0002" xlink:from="SOUNDRECORDING_0002"/>
+    </mets:structLink>
+</mets:mets>

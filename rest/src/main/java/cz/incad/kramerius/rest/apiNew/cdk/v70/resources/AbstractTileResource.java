@@ -10,26 +10,29 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public abstract class AbstractTileResource {
+    public static final Logger LOGGER = Logger.getLogger(AbstractTileResource.class.getName());
 
-    private final Client client;
+    @Inject
+    @Named("forward-client")
+    private Provider<Client> clientProvider;
 
-    public static final Logger LOGGER =
-            Logger.getLogger(AbstractTileResource.class.getName());
-
-    protected AbstractTileResource() {
-        this.client = ClientBuilder.newClient();
+    public AbstractTileResource() {
+        super();
     }
 
     protected void reportAccess(AggregatedAccessLogs accessLogs, String pid) {
+        reportAccess(accessLogs, pid, null);
+    }
+
+    protected void reportAccess(AggregatedAccessLogs accessLogs, String pid, ImageAccessKind kind) {
         try {
-            accessLogs.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM);
+            accessLogs.reportAccess(pid, FedoraUtils.IMG_FULL_STREAM, ReportedAction.READ.name(), AccessLogFields.kind(kind));
         } catch (Exception e) {
-            LOGGER.log(Level.WARNING,
-                    "Can't write statistic records for " + pid, e);
+            LOGGER.log(Level.WARNING, "Can't write statistic records for " + pid, e);
         }
     }
 
-    protected Client getClient() {
-        return client;
+    public Client getClient() {
+        return clientProvider.get();
     }
 }

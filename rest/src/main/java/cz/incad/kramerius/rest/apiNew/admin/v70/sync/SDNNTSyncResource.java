@@ -2,12 +2,13 @@ package cz.incad.kramerius.rest.apiNew.admin.v70.sync;
 
 import com.google.inject.Provider;
 import cz.incad.kramerius.processes.definition.ProcessDefinitionManager;
+import cz.incad.kramerius.rest.apiNew.admin.v70.processes.utils.APIProcessScheduler;
 import cz.incad.kramerius.security.User;
 import cz.incad.kramerius.utils.RESTHelper;
 import cz.incad.kramerius.utils.XMLUtils;
 import cz.incad.kramerius.utils.conf.KConfiguration;
-import cz.inovatika.sdnnt.LicenseAPIFetcher;
 import cz.inovatika.sdnnt.SyncConfig;
+import cz.inovatika.sync.LicenseAPIFetcher;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.json.JSONArray;
@@ -101,7 +102,12 @@ public class SDNNTSyncResource {
 
     @Inject
     ProcessDefinitionManager definitionManager;
-    
+
+    @Inject
+    @javax.inject.Named("forward-client")
+    private CloseableHttpClient apacheClient;
+
+
     /**
      * Basic inforamtion endpoints
      * @return
@@ -176,9 +182,11 @@ public class SDNNTSyncResource {
         JSONArray response = new JSONArray();
 
         try {
+            LOGGER.info(" Scheduling batches for synchronization ");
             SyncActionEnum[] values = SyncActionEnum.values();
             for (SyncActionEnum action : values) {
                 List<String> defids = action.getDefids();
+                LOGGER.info(String.format("Scheduling  %s", action.name()));
                 if (!defids.isEmpty()) {
                     for (int j = 0; j < defids.size(); j++) {
                         String defid = defids.get(j);
@@ -203,11 +211,12 @@ public class SDNNTSyncResource {
                             File pidlistFile = File.createTempFile(String.format("batch_%s_%d_%s",action.name(), j, defid), ".txt");
                             IOUtils.writeLines(pids,"\n", new FileOutputStream(pidlistFile), Charset.forName("UTF-8"));
 
-                            // to file 
                             List<String> paramsList = Arrays.asList(license,
                                     "pidlist_file:"+pidlistFile.getAbsolutePath());
 
-                            
+
+                            LOGGER.info(String.format("Scheduling %s batch %d of %d", action.name(), i, numberOfBatches));
+
                             String prefix = action.name().startsWith("add") ? "Přidání licence" : "Odebrání licence";
                             String name = String.format("%s '%s' pro %s", prefix, paramsList.get(0), paramsList.get(1));
                             if (name.toCharArray().length > 1024) {
@@ -227,11 +236,13 @@ public class SDNNTSyncResource {
                                 Element processId = add.createElement("field");
                                 processId.setAttribute("name", "process_id");
                                 processId.setAttribute("update", "add-distinct");
+                                processId.setTextContent(processIdVal);
                                 doc.appendChild(processId);
 
                                 Element processUuid = add.createElement("field");
                                 processUuid.setAttribute("name", "process_uuid");
                                 processUuid.setAttribute("update", "add-distinct");
+                                processUuid.setTextContent(processIdVal);
                                 doc.appendChild(processUuid);
 
                                 add.getDocumentElement().appendChild(doc);
@@ -416,5 +427,15 @@ public class SDNNTSyncResource {
         }
     }
 
-    
+
+
+    protected JSONObject getSDNNTSyncProcess(String defid, File pidlistFile, String license, String userid) {
+        Map<String, String> payload = new HashMap<>();
+        payload.put("pid",  "pidlist_file:"+pidlistFile.getAbsolutePath());
+        payload.put("license", license);
+        JSONObject scheduleMainProcess = APIProcessScheduler.createScheduleProcess(defid, payload, userid);
+        return scheduleMainProcess;
+    }
+
+
 }

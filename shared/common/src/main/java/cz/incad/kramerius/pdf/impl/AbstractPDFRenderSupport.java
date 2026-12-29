@@ -45,12 +45,15 @@ public class AbstractPDFRenderSupport {
         private int xoffset;
         private int yoffset;
         private float scaleFactor;
+        private float scaleFactorY;
 
         private int xdpi;
         private int ydpi;
 
         private int width;
         private int height;
+        private int sourceWidth;
+        private int sourceHeight;
 
         public int getXoffset() {
             return xoffset;
@@ -74,6 +77,15 @@ public class AbstractPDFRenderSupport {
 
         public void setScaleFactor(float scaleFactor) {
             this.scaleFactor = scaleFactor;
+            this.scaleFactorY = scaleFactor;
+        }
+
+        public float getScaleFactorY() {
+            return scaleFactorY;
+        }
+
+        public void setScaleFactorY(float scaleFactorY) {
+            this.scaleFactorY = scaleFactorY;
         }
 
         public int getXdpi() {
@@ -107,6 +119,11 @@ public class AbstractPDFRenderSupport {
         public void setHeight(int height) {
             this.height = height;
         }
+
+        public int getSourceWidth() { return sourceWidth; }
+        public void setSourceWidth(int sourceWidth) { this.sourceWidth = sourceWidth; }
+        public int getSourceHeight() { return sourceHeight; }
+        public void setSourceHeight(int sourceHeight) { this.sourceHeight = sourceHeight; }
     }
 
     public void insertImageFromURL(Document document, float percentage,
@@ -170,6 +187,8 @@ public class AbstractPDFRenderSupport {
         options.setWidth(fitToPageWidth);
         options.setHeight(fitToPageHeight);
         options.setScaleFactor(ratio);
+        options.setSourceWidth(javaImg.getWidth());
+        options.setSourceHeight(javaImg.getHeight());
 
         return options;
     }

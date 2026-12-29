@@ -38,11 +38,13 @@ public class DigitalObjectUtils {
                 if (versions != null) {
                     DatastreamVersionType v = versions.get(versions.size() - 1);
                     XmlContentType dcxml = v.getXmlContent();
-                    List<Element> elements = dcxml.getAny();
-                    for (Element el : elements) {
-                        NodeList titles = el.getElementsByTagNameNS("http://purl.org/dc/elements/1.1/", "title");
-                        if (titles.getLength() > 0) {
-                            title = titles.item(0).getTextContent();
+                    if (dcxml != null) {
+                        List<Element> elements = dcxml.getAny();
+                        for (Element el : elements) {
+                            NodeList titles = el.getElementsByTagNameNS("http://purl.org/dc/elements/1.1/", "title");
+                            if (titles.getLength() > 0) {
+                                title = titles.item(0).getTextContent();
+                            }
                         }
                     }
                 }

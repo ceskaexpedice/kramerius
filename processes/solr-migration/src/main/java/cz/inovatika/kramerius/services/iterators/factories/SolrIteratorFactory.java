@@ -1,6 +1,8 @@
 package cz.inovatika.kramerius.services.iterators.factories;
 
 
+import cz.incad.kramerius.utils.ProcessTokenSupport;
+import cz.inovatika.kramerius.services.config.EffectiveMigrationConfigRenderer;
 import cz.inovatika.kramerius.services.config.ResponseHandlingConfig;
 import cz.inovatika.kramerius.services.iterators.ApacheHTTPRequestEnricher;
 import cz.inovatika.kramerius.services.iterators.MigrationIterator;
@@ -33,22 +35,18 @@ public class SolrIteratorFactory extends MigrationIteratorFactory {
     public MigrationIterator createMigrationIterator(SolrIteratorConfig config, CloseableHttpClient client) {
         String masterQuery = config.getMasterQuery();
 
-        String timestampField = config.getTimestampField();
+        String timestampField = StringUtils.isAnyString(config.getTimestampField()) ? config.getTimestampField() : DEFAULT_TIMESTAMP_FIELD;
         String url = config.getUrl();
         String filterQuery = config.getFilterQuery();
-        try {
-            if (config.getTimestampUrl() != null) {
-                JSONObject timestamp = timestamp(client, config.getTimestampUrl());
-                if (timestamp != null &&  timestamp.has("date")) {
-                    if (StringUtils.isAnyString(filterQuery)) {
-                        filterQuery = filterQuery + " AND "+ timestampField+":["+timestamp.getString("date") + " TO NOW]";
-                    } else {
-                        filterQuery = timestampField+":["+timestamp.getString("date") + " TO NOW]";
-                    }
-                }
+        if (StringUtils.isAnyString(config.getTimestampUrl())) {
+            JSONObject timestamp = timestamp(client, config.getTimestampUrl());
+            if (timestamp == null || !timestamp.has("date") || timestamp.isNull("date")) {
+                throw new IllegalStateException("Timestamp response from " + config.getTimestampUrl() + " does not contain a date");
             }
-        } catch(Exception ex) {
-            LOGGER.log(Level.SEVERE,ex.getMessage(),ex);
+            LOGGER.info("Applying timestamp filter from " + config.getTimestampUrl() + ": "
+                    + timestampField + ":[" + timestamp.getString("date") + " TO NOW]");
+            filterQuery = EffectiveMigrationConfigRenderer.appendTimestampFilter(
+                    filterQuery, timestampField, timestamp.getString("date"));
         }
 
         String[] fieldList = config.getFieldList();
@@ -163,19 +161,17 @@ public class SolrIteratorFactory extends MigrationIteratorFactory {
         HttpGet request = new HttpGet(timestampUrl);
         request.setHeader("Accept", "application/json");
 
-
         try {
+            ProcessTokenSupport.setBearerToken(request, httpClient);
             return httpClient.execute(request, response -> {
                 int status = response.getCode();
 
                 if (status == 200) { // Status.OK
                     String body = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
                     return new JSONObject(body);
-                } else if (status == 404) { // Status.NOT_FOUND
-                    return null;
                 } else {
                     String errorBody = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
-                    throw new RuntimeException(String.format("Unexpected response status: %d. Body: %s", status, errorBody));
+                    throw new RuntimeException(String.format("Timestamp request to %s failed with HTTP %d. Body: %s", timestampUrl, status, errorBody));
                 }
             });
         } catch (IOException e) {

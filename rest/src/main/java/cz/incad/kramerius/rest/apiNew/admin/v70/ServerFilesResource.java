@@ -1,7 +1,7 @@
 package cz.incad.kramerius.rest.apiNew.admin.v70;
 
 import cz.incad.kramerius.ObjectPidsPath;
-import cz.incad.kramerius.rest.apiNew.admin.v70.files.GenerateDownloadLinks;
+import cz.incad.kramerius.rest.apiNew.admin.v70.files.DownloadLinkService;
 import cz.incad.kramerius.rest.apiNew.exceptions.BadRequestException;
 import cz.incad.kramerius.rest.apiNew.exceptions.ForbiddenException;
 import cz.incad.kramerius.rest.apiNew.exceptions.InternalErrorException;
@@ -27,6 +27,8 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Arrays;
@@ -79,7 +81,7 @@ public class ServerFilesResource extends AdminApiResource {
                     fileInfo(f, fileJson);
                     
                     if (downloadLinks) {
-                        fileJson.put("downloadlink", genDownloadLinks.generateTmpLink(f));
+                        fileJson.put("downloadlink", downloadLinkService.generateDownloadLink(f, DownloadLinkService.COLLECTIONS_BACKUP_ROOT));
                     }
                     
                     return Response.ok(fileJson).build();
@@ -91,7 +93,49 @@ public class ServerFilesResource extends AdminApiResource {
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
         }
     }    
-    
+
+    /** Published FOXML export archives. */
+    @GET
+    @Path("/output-data-dir-for_export-foxml")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response listPublishedFoxmlExports(@QueryParam("generatedownloads") Boolean downloadLinks) {
+        User user = this.userProvider.get();
+        if (!permitImportFolders(user)) {
+            throw new ForbiddenException("user '%s' is not allowed to list published FOXML exports (missing action '%s')",
+                    user == null ? "not_logged" : user.getLoginname(), SecuredActions.A_IMPORT.getFormalName());
+        }
+
+        String exportRoot = KConfiguration.getInstance().getProperty("export.directory");
+        if (exportRoot == null || exportRoot.trim().isEmpty()) {
+            throw new BadRequestException("no property found with name 'export.directory'");
+        }
+        File publishedDirectory = new File(exportRoot, "foxml-published");
+        File[] archives = publishedDirectory.listFiles(file -> file.isFile() && file.getName().endsWith(".zip"));
+        if (archives == null) archives = new File[0];
+        Arrays.sort(archives, Comparator.comparingLong(File::lastModified).reversed());
+
+        try {
+            JSONArray files = new JSONArray();
+            for (File archive : archives) {
+                JSONObject fileJson = new JSONObject();
+                fileJson.put("name", archive.getName());
+                fileJson.put("isDir", false);
+                fileInfo(archive, fileJson);
+                if (Boolean.TRUE.equals(downloadLinks)) {
+                    fileJson.put("downloadlink", downloadLinkService.generateDownloadLink(archive, DownloadLinkService.FOXML_PUBLISHED_ROOT));
+                }
+                files.put(fileJson);
+            }
+            JSONObject result = new JSONObject();
+            result.put("rootDir", publishedDirectory.getAbsolutePath());
+            result.put("files", files);
+            return Response.ok(result).build();
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            throw new InternalErrorException(e.getMessage());
+        }
+    }
+
     /** Output from nkplogs */
     @GET
     @Path("/output-data-dir-for_nkplogs{path: (.+)?}")
@@ -121,7 +165,7 @@ public class ServerFilesResource extends AdminApiResource {
                     fileInfo(f, fileJson);
                     
                     if (downloadLinks) {
-                        fileJson.put("downloadlink", genDownloadLinks.generateTmpLink(f));
+                        fileJson.put("downloadlink", downloadLinkService.generateDownloadLink(f, DownloadLinkService.NKP_LOGS_ROOT));
                     }
                     
                     return Response.ok(fileJson).build();
@@ -198,14 +242,26 @@ public class ServerFilesResource extends AdminApiResource {
             if (tmppath.startsWith("/")) {
                 tmppath = tmppath.substring(1);
             }
-            File generatedTmpFile = this.genDownloadLinks.getGeneratedTmpFile(tmppath);
-            if (generatedTmpFile != null) {
+            DownloadLinkService.DownloadTarget downloadTarget = this.downloadLinkService.resolveDownloadLink(tmppath);
+            if (downloadTarget != null) {
+                User user = this.userProvider.get();
+                boolean permitted = DownloadLinkService.FOXML_PUBLISHED_ROOT.equals(downloadTarget.getRootId())
+                        ? permitImportFolders(user)
+                        : permitNKPLogsFolders(user);
+                if (!permitted) {
+                    throw new ForbiddenException("user '%s' is not allowed to download this file", user == null ? "not_logged" : user.getLoginname());
+                }
+                File generatedTmpFile = downloadTarget.getFile();
                 InputStream is = new FileInputStream(generatedTmpFile);
                 StreamingOutput stream = output -> {
                     IOUtils.copy(is, output);
                     IOUtils.closeQuietly(is);
                 };
-                return Response.ok().entity(stream).type("application/octet-stream").build();
+                return Response.ok()
+                        .entity(stream)
+                        .type(downloadContentType(generatedTmpFile))
+                        .header("Content-Disposition", downloadContentDisposition(generatedTmpFile.getName()))
+                        .build();
                 
             } else return Response.status(Response.Status.NOT_FOUND).build();
         } catch (FileNotFoundException e) {
@@ -213,8 +269,28 @@ public class ServerFilesResource extends AdminApiResource {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
     }
-    
-    
+
+    private String downloadContentType(File file) {
+        if (file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
+            return "application/zip";
+        }
+        try {
+            String probedType = Files.probeContentType(file.toPath());
+            return probedType == null ? "application/octet-stream" : probedType;
+        } catch (IOException e) {
+            return "application/octet-stream";
+        }
+    }
+
+    private String downloadContentDisposition(String fileName) {
+        String fallbackName = fileName.replaceAll("[^A-Za-z0-9._-]", "_");
+        String encodedName = URLEncoder.encode(fileName, StandardCharsets.UTF_8)
+                .replace("+", "%20")
+                .replace("%7E", "~");
+        return "attachment; filename=\"" + fallbackName + "\"; filename*=UTF-8''" + encodedName;
+    }
+
+
     private Response listFilesInDir(String rootDirNamePropKey, String path, FileFilter filter, Comparator<File> comparator, int maxFiles) {
         try {
             if (path == null) {

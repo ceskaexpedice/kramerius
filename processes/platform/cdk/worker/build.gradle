@@ -1,21 +1,36 @@
 plugins {
 	id 'com.google.cloud.tools.jib'
-    id 'org.ceskaexpedice.processplatform.worker' version '1.0.5'
+    id 'org.ceskaexpedice.processplatform.worker' version '1.0.6'
 }
 
 dependencies {
     api project(':shared:common')
     api project(":processes:platform:cdk:cdk-migration-plugin")
+    api project(":processes:platform:cdk:cdk-update-migration-plugin")
+    api project(":processes:platform:cdk:cdk-delete-library")
+    api project(":processes:platform:cdk:cdk-compare-library-plugin")
     api project(":processes:platform:cdk:cdk-reharvest-plugin")
+    api project(":processes:platform:cdk:cdk-index-collection-plugin")
+    api project(":processes:platform:cdk:cdk-index-plugin")
+    api project(":processes:platform:cdk:cdk-adopt-remote-collection-plugin")
 }
 
 
 processWorker {
 	workerName = "cdkworker"
 	warArtifact = "org.ceskaexpedice:process-worker:${processapiversion}"
-	plugins = [
+
+    autoShareLibraries = true
+
+    plugins = [
+        project(":processes:platform:cdk:cdk-delete-library"),
         project(":processes:platform:cdk:cdk-migration-plugin"),
-        project(":processes:platform:cdk:cdk-reharvest-plugin")
+        project(":processes:platform:cdk:cdk-update-migration-plugin"),
+        project(":processes:platform:cdk:cdk-compare-library-plugin"),
+        project(":processes:platform:cdk:cdk-reharvest-plugin"),
+        project(":processes:platform:cdk:cdk-index-collection-plugin"),
+        project(":processes:platform:cdk:cdk-index-plugin"),
+        project(":processes:platform:cdk:cdk-adopt-remote-collection-plugin")
     ]
 }
 
@@ -44,7 +59,11 @@ jib {
         }
     }
 	container {
+		environment = [
+			'JAVA_TOOL_OPTIONS': '-XX:-UseBASE64Intrinsics'
+		]
 		entrypoint = ['/usr/local/tomcat/bin/catalina.sh', 'run']
         user = '0'
     }
 }
+

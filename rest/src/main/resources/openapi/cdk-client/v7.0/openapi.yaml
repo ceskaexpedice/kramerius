@@ -1,0 +1,432 @@
+openapi: 3.0.2
+info:
+  title: Klientské API Kramerius – CDK
+  description: Klientské API včetně endpointů pro přístup ke zdrojovým knihovnám CDK.
+  version: "7.0"
+servers:
+  - url: /search/api/client/v7.0
+tags:
+  - name: CDK zdroje
+    description: Endpointy dostupné pouze v režimu CDK.
+paths:
+  /sources:
+    get:
+      tags: [CDK zdroje]
+      summary: Seznam zdrojů a jejich dostupnost
+      description: Vrací klientsky dostupné zdroje a informaci, zda je každý zdroj zapnutý.
+      operationId: getSources
+      responses:
+        '200':
+          description: Seznam zdrojů
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sources:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        acronym:
+                          type: string
+                          description: "Zkratka knihovny používaná také v cestě {source}."
+                        enabled: { type: boolean }
+
+  /items/{source}/{pid}/info:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Informace o objektu ve zdrojové knihovně
+      operationId: sourceItemInfo
+      responses:
+        '200': { description: Informace o objektu }
+        '404': { description: Objekt nebo zdroj nebyl nalezen }
+  /items/{source}/{pid}/info/data:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Dostupná data objektu ve zdrojové knihovně
+      operationId: sourceItemInfoData
+      responses:
+        '200': { description: Dostupnost dat objektu }
+  /items/{source}/{pid}/info/providedByLicenses:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Licence poskytující objekt ze zdroje
+      operationId: sourceItemLicenses
+      responses:
+        '200': { description: Seznam poskytujících licencí }
+  /items/{source}/{pid}/info/structure:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Struktura objektu ve zdrojové knihovně
+      operationId: sourceItemStructure
+      responses:
+        '200': { description: Struktura objektu }
+  /items/{source}/{pid}/info/image:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Informace o způsobu zobrazení objektu ze zdroje
+      operationId: sourceItemImageInfo
+      responses:
+        '200': { description: Informace o zobrazení }
+  /items/{source}/{pid}/metadata/mods:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti MODS metadat ve zdroji
+      operationId: sourceItemModsAvailable
+      responses:
+        '200': { description: MODS metadata jsou dostupná }
+        '404': { description: MODS metadata nejsou dostupná }
+    get:
+      tags: [CDK zdroje]
+      summary: MODS metadata ze zdrojové knihovny
+      operationId: sourceItemMods
+      responses:
+        '200': { description: MODS metadata }
+  /items/{source}/{pid}/metadata/dc:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti Dublin Core metadat ve zdroji
+      operationId: sourceItemDcAvailable
+      responses:
+        '200': { description: Dublin Core metadata jsou dostupná }
+        '404': { description: Dublin Core metadata nejsou dostupná }
+    get:
+      tags: [CDK zdroje]
+      summary: Dublin Core metadata ze zdrojové knihovny
+      operationId: sourceItemDc
+      responses:
+        '200': { description: Dublin Core metadata }
+  /items/{source}/{pid}/ocr/text:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti OCR textu ve zdroji
+      operationId: sourceItemOcrTextAvailable
+      responses:
+        '200': { description: OCR text je dostupný }
+        '404': { description: OCR text není dostupný }
+    get:
+      tags: [CDK zdroje]
+      summary: OCR text ze zdrojové knihovny
+      operationId: sourceItemOcrText
+      responses:
+        '200': { description: OCR text }
+  /items/{source}/{pid}/ocr/alto:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti ALTO OCR ve zdroji
+      operationId: sourceItemOcrAltoAvailable
+      responses:
+        '200': { description: ALTO OCR je dostupné }
+        '404': { description: ALTO OCR není dostupné }
+    get:
+      tags: [CDK zdroje]
+      summary: ALTO OCR ze zdrojové knihovny
+      operationId: sourceItemOcrAlto
+      responses:
+        '200': { description: ALTO OCR }
+  /items/{source}/{pid}/image:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti plného obrázku ve zdroji
+      operationId: sourceItemImageAvailable
+      responses:
+        '200': { description: Obrázek je dostupný }
+        '404': { description: Obrázek není dostupný }
+    get:
+      tags: [CDK zdroje]
+      summary: Plný obrázek ze zdrojové knihovny
+      operationId: sourceItemImage
+      responses:
+        '200': { description: Obrazová data }
+  /items/{source}/{pid}/image/zoomify/ImageProperties.xml:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Zoomify vlastnosti obrázku ze zdroje
+      operationId: sourceItemZoomifyProperties
+      responses:
+        '200': { description: Zoomify ImageProperties XML }
+  /items/{source}/{pid}/image/zoomify/{tileGroup}/{tile}:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+      - { $ref: '#/components/parameters/tileGroup' }
+      - { $ref: '#/components/parameters/tile' }
+    get:
+      tags: [CDK zdroje]
+      summary: Dlaždice Zoomify obrázku ze zdroje
+      operationId: sourceItemZoomifyTile
+      responses:
+        '200': { description: Obrazová dlaždice }
+  /items/{source}/{pid}/image/thumb:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Náhled objektu ze zdrojové knihovny
+      operationId: sourceItemThumbnail
+      responses:
+        '200': { description: Obrazová data náhledu }
+  /items/{source}/{pid}/image/preview:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: Náhled obrázku ze zdrojové knihovny
+      operationId: sourceItemPreview
+      responses:
+        '200': { description: Obrazová data náhledu }
+  /items/{source}/{pid}/audio/mp3:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti MP3 audia ve zdroji
+      operationId: sourceItemMp3Available
+      responses:
+        '200': { description: Audio je dostupné }
+        '404': { description: Audio není dostupné }
+    get:
+      tags: [CDK zdroje]
+      summary: MP3 audio ze zdrojové knihovny
+      operationId: sourceItemMp3
+      responses:
+        '200': { description: Audio data }
+  /items/{source}/{pid}/audio/ogg:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti OGG audia ve zdroji
+      operationId: sourceItemOggAvailable
+      responses:
+        '200': { description: Audio je dostupné }
+        '404': { description: Audio není dostupné }
+    get:
+      tags: [CDK zdroje]
+      summary: OGG audio ze zdrojové knihovny
+      operationId: sourceItemOgg
+      responses:
+        '200': { description: Audio data }
+  /items/{source}/{pid}/audio/wav:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    head:
+      tags: [CDK zdroje]
+      summary: Ověření dostupnosti WAV audia ve zdroji
+      operationId: sourceItemWavAvailable
+      responses:
+        '200': { description: Audio je dostupné }
+        '404': { description: Audio není dostupné }
+    get:
+      tags: [CDK zdroje]
+      summary: WAV audio ze zdrojové knihovny
+      operationId: sourceItemWav
+      responses:
+        '200': { description: Audio data }
+  /items/{source}/{pid}/image/iiif/info.json:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: IIIF Image API informace o obrázku ze zdroje
+      operationId: sourceItemIiifInfo
+      responses:
+        '200': { description: IIIF Image API info.json }
+  /items/{source}/{pid}/image/iiif/{region}/{size}/{rotation}/{qualityformat}:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+    get:
+      tags: [CDK zdroje]
+      summary: IIIF výřez obrázku ze zdrojové knihovny
+      operationId: sourceItemIiifImage
+      parameters:
+        - { name: region, in: path, required: true, schema: { type: string } }
+        - { name: size, in: path, required: true, schema: { type: string } }
+        - { name: rotation, in: path, required: true, schema: { type: string } }
+        - { name: qualityformat, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Obrazová data }
+  /items/{source}/{pid}/requests/{reqid}:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+      - { $ref: '#/components/parameters/pid' }
+      - { $ref: '#/components/parameters/reqid' }
+    post:
+      tags: [CDK zdroje]
+      summary: Vytvoření požadavku pro objekt ve zdrojové knihovně
+      operationId: sourceItemRequest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: Výsledek vytvoření požadavku }
+        '403': { description: Požadavky nejsou pro zdroj povoleny }
+  /pdf/{source}/selection:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+    get:
+      tags: [CDK zdroje]
+      summary: PDF výběr objektů ze zdrojové knihovny
+      operationId: sourcePdfSelection
+      parameters:
+        - { name: pids, in: query, required: true, schema: { type: string } }
+        - { name: firstPageType, in: query, schema: { type: string, default: TEXT } }
+        - { name: format, in: query, schema: { type: string } }
+        - { name: language, in: query, schema: { type: string } }
+      responses:
+        '200': { description: PDF dokument }
+  /userrequests/{source}/userspace:
+    parameters:
+      - { $ref: '#/components/parameters/source' }
+    get:
+      tags: [CDK zdroje]
+      summary: Uživatelské požadavky ve zdrojové knihovně
+      operationId: sourceUserRequestsUserspace
+      responses:
+        '200': { description: Seznam požadavků }
+        '404': { description: Zdroj nebo uživatelský prostor nebyl nalezen }
+
+  /search:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1search'
+  /items/{pid}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D'
+  /items/{pid}/info:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1info'
+  /items/{pid}/info/image:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1info~1image'
+  /items/{pid}/info/providedByLicenses:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1info~1providedByLicenses'
+  /items/{pid}/info/structure:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1info~1structure'
+  /items/{pid}/info/data:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1info~1data'
+  /items/{pid}/metadata/dc:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1metadata~1dc'
+  /items/{pid}/metadata/mods:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1metadata~1mods'
+  /items/{pid}/ocr/text:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1ocr~1text'
+  /items/{pid}/ocr/alto:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1ocr~1alto'
+  /items/{pid}/requests/{reqid}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1requests~1%7Breqid%7D'
+  /items/{pid}/requests/{reqid}/availability:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1requests~1%7Breqid%7D~1availability'
+  /items/{pid}/image:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1image'
+  /items/{pid}/image/thumb:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1image~1thumb'
+  /items/{pid}/image/preview:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1image~1preview'
+  /items/{pid}/audio/{type}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1audio~1%7Btype%7D'
+  /items/{pid}/collection/cuttings:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1items~1%7Bpid%7D~1collection~1cuttings'
+  /user:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1user'
+  /user/actions:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1user~1actions'
+  /info:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1info'
+  /folders:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1folders'
+  /folders/{uuid}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1folders~1%7Buuid%7D'
+  /folders/{uuid}/items:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1folders~1%7Buuid%7D~1items'
+  /locks/{hash}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1locks~1%7Bhash%7D'
+  /locks/{hash}/refresh:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1locks~1%7Bhash%7D~1refresh'
+  /ui-config/general:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1ui-config~1general'
+  /ui-config/licenses:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1ui-config~1licenses'
+  /ui-config/curator-lists:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1ui-config~1curator-lists'
+  /ui-config/resources/{resourceKey}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1ui-config~1resources~1%7BresourceKey%7D'
+  /userrequests/status/{token}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1userrequests~1status~1%7Btoken%7D'
+  /userrequests/status/{token}/data:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1userrequests~1status~1%7Btoken%7D~1data'
+  /userrequests/requests/{reqid}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1userrequests~1requests~1%7Breqid%7D'
+  /userrequests/userspace:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1userrequests~1userspace'
+  /userrequests/userspace/{token}/{docType}:
+    $ref: '/search/api/client/v7.0/embedded/files/client/v7.0/openapi.yaml#/paths/~1userrequests~1userspace~1%7Btoken%7D~1%7BdocType%7D'
+
+components:
+  parameters:
+    source:
+      name: source
+      in: path
+      required: true
+      description: Identifikátor zdrojové knihovny CDK
+      schema: { type: string }
+    pid:
+      name: pid
+      in: path
+      required: true
+      description: Identifikátor objektu PID
+      schema: { type: string }
+    reqid:
+      name: reqid
+      in: path
+      required: true
+      schema: { type: string }
+    tileGroup:
+      name: tileGroup
+      in: path
+      required: true
+      schema: { type: string }
+    tile:
+      name: tile
+      in: path
+      required: true
+      schema: { type: string }
+

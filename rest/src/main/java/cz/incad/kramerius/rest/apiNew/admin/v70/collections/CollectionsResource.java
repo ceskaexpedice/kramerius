@@ -58,6 +58,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.URLEncoder;
 import java.nio.charset.Charset;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
@@ -73,6 +74,20 @@ public class CollectionsResource extends AdminApiResource {
 
     // Stream name 
     private static final String COLLECTION_CLIPS = "COLLECTION_CLIPS";
+    private static final String COLLECTION_PRIVATE_NOTES = "COLLECTION_PRIVATE_NOTES";
+    private static final String CONTAINS_LICENSE_RELATION = "containsLicense";
+    private static final List<String> CONTAINS_LICENSE_RELATIONS = Arrays.asList(
+            "containsLicense",
+            "containsLicenses",
+            "containsLicence",
+            "containsLicences",
+            "contains-license",
+            "contains-licenses",
+            "contains-licence",
+            "contains-licences",
+            "contains-dnnt-label",
+            "contains-dnnt-labels"
+    );
     private static final List<ThumbsGenerator> THUMBS_GENERATOR = new ArrayList<>();
 
     static {
@@ -83,6 +98,13 @@ public class CollectionsResource extends AdminApiResource {
     public static final Logger LOGGER = Logger.getLogger(CollectionsResource.class.getName());
 
     private static final int MAX_BATCH_SIZE = 100;
+    private static final List<String> LICENSE_INDEX_FIELDS = Arrays.asList(
+            "licenses",
+            "licenses.facet",
+            "licenses_of_ancestors",
+            "contains_licenses"
+    );
+
 
 
     @Inject
@@ -108,7 +130,7 @@ public class CollectionsResource extends AdminApiResource {
     /**
      * Creates new collection and assigns a pid to it.
      *
-     * @param collectionDefinitionSt collection object (JSON) with attributes name:string, description:string, content:string, standalone: boolean
+     * @param collectionDefinition collection object (JSON) with attributes name:string, description:string, content:string, standalone: boolean
      * @return collection object in JSON with pid assign
      */
     @POST
@@ -130,11 +152,14 @@ public class CollectionsResource extends AdminApiResource {
             collection.pid = "uuid:" + UUID.randomUUID().toString();
             Document foxml = foxmlBuilder.buildFoxml(collection, null);
             akubraRepository.ingest(Dom4jUtils.foxmlDocToDigitalObject(foxml, akubraRepository));
+            if (collection.privateNotes != null) {
+                savePrivateNotes(collection.pid, collection.privateNotes);
+            }
             //schedule reindexation - new collection (only object)
             // schedule
 
             JSONObject scheduleReindexationPar = getScheduleReindexationPar(collection.pid, user1.getLoginname(), "OBJECT", false, "sbírka " + collection.pid);
-            JSONObject scheduled = scheduleMainProcess(scheduleReindexationPar);
+            JSONObject scheduled = APIProcessScheduler.scheduleMainProcess(this.apacheClient,scheduleReindexationPar);
 
             JSONObject result = new JSONObject();
             result.put("collection", collection.toJson());
@@ -154,23 +179,6 @@ public class CollectionsResource extends AdminApiResource {
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
             throw new InternalErrorException(e.getMessage());
         }
-    }
-
-    private JSONObject scheduleMainProcess(JSONObject scheduleReindexationPar) {
-        ProcessManagerClient processManagerClient = new ProcessManagerClient(apacheClient);
-
-        String profileId = scheduleReindexationPar.getString(ProcessManagerMapper.PCP_PROFILE_ID);
-        JSONObject profile = processManagerClient.getProfile(profileId);
-        JSONObject plugin = processManagerClient.getPlugin(profile.getString(ProcessManagerMapper.PCP_PLUGIN_ID));
-        JSONArray scheduledProfiles = null;
-        if (!plugin.isNull(ProcessManagerMapper.PCP_SCHEDULED_PROFILES)) {
-            scheduledProfiles = plugin.getJSONArray(ProcessManagerMapper.PCP_SCHEDULED_PROFILES);
-        }
-
-        String processId = processManagerClient.scheduleProcess(scheduleReindexationPar);
-        JSONObject result = new JSONObject();
-        result.put(ProcessManagerMapper.PCP_PROCESS_ID, processId);
-        return result;
     }
 
     /**
@@ -196,6 +204,9 @@ public class CollectionsResource extends AdminApiResource {
 
             checkObjectExists(pid);
             Collection collection = fetchCollectionFromRepository(pid, true, true);
+            if (permitCollectionEdit(this.rightsResolver, user1, pid)) {
+                loadPrivateNotes(pid, collection);
+            }
             return Response.ok(collection.toJson()).build();
         } catch (WebApplicationException e) {
             throw e;
@@ -278,6 +289,8 @@ public class CollectionsResource extends AdminApiResource {
                 try {
                     Collection collection = fetchCollectionFromRepository(pid.source(), false, false);
                     collections.put(collection.toJson());
+                } catch (IllegalStateException e) {
+                    LOGGER.log(Level.WARNING, "Skipping incomplete collection " + pid.source() + ": " + e.getMessage());
                 } catch (RepositoryException e) {
                     //ignoring broken collection and still returning other collections (instead of error response)
                     LOGGER.log(Level.SEVERE, e.getMessage(), e);
@@ -382,6 +395,7 @@ public class CollectionsResource extends AdminApiResource {
                 Collection current = null;
                 try {
                     current = fetchCollectionFromRepository(pid, true, false);
+                    loadPrivateNotes(pid, current);
                 } catch (IOException | SolrServerException e) {
                     throw new RuntimeException(e);
                 }
@@ -407,14 +421,19 @@ public class CollectionsResource extends AdminApiResource {
                     //schedule reindexation - (only collection object)
                     scheduleReindexationPar[0] = getScheduleReindexationPar(pid, user1.getLoginname(), "OBJECT", false, "sbírka " + pid);
                 }
+                if (!Objects.equals(current.privateNotes, updated.privateNotes)) {
+                    savePrivateNotes(pid, updated.privateNotes);
+                }
                 return null;
             });
             JSONObject result = new JSONObject();
 
-            JSONObject scheduled = scheduleMainProcess(scheduleReindexationPar[0]);
+            JSONObject scheduled = scheduleReindexationPar[0] == null ? null
+                    : APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar[0]);
 
-            //result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS, scheduleReindexationPar[0]);
-            result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduled);
+            if (scheduled != null) {
+                result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduled);
+            }
 
             return Response.status(Response.Status.OK).entity(result.toString()).build();
         } catch (WebApplicationException e) {
@@ -500,7 +519,7 @@ public class CollectionsResource extends AdminApiResource {
             //extract relsExt and update by adding new relation
             akubraRepository.doWithLock(collectionPid, () -> {
                 Document relsExt = akubraRepository.re().get(collectionPid).asDom4j(true);
-                boolean addedNow = foxmlBuilder.appendRelationToRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS.toString(), itemPid);
+                boolean addedNow = foxmlBuilder.appendRelationToRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS.toString(), itemPid, akubraRepository.getReferenceFactory());
                 if (!addedNow) {
                     throw new BadRequestException("item %s is already present in collection %s", itemPid, collectionPid);
                 }
@@ -509,18 +528,19 @@ public class CollectionsResource extends AdminApiResource {
                 akubraRepository.re().update(collectionPid, bis);
                 return null;
             });
-            //schedule reindexations - 1. newly added item (whole tree and foster trees), 2. no need to re-index collection
+            //schedule reindexation - newly added item (whole tree and foster trees)
             //TODO: mozna optimalizace: pouzit zde indexaci typu COLLECTION_ITEMS (neimplementovana)
-            JSONObject scheduleReindexationPar = null;
+            JSONArray scheduleMainProcessesPlanned = new JSONArray();
             if (StringUtils.isAnyString(indexation) && indexation.trim().toLowerCase().equals("false")) {
                 LOGGER.info("Ommiting indexation");
             } else {
-                scheduleReindexationPar = getScheduleReindexationPar(itemPid, user.getLoginname(), "TREE_AND_FOSTER_TREES", false, itemPid);
+                JSONObject scheduleItemReindexationPar = getScheduleReindexationPar(itemPid, user.getLoginname(), "TREE_AND_FOSTER_TREES", true, itemPid);
+                scheduleMainProcessesPlanned.put(APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleItemReindexationPar));
+                updateCollectionContainsLicensesInRepositoryAndSearchIndex(collectionPid, true, Collections.singleton(itemPid), Collections.emptyList());
             }
             JSONObject result = new JSONObject();
-            //result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS, scheduleReindexationPar);
-            if (scheduleReindexationPar != null) {
-                result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduleMainProcess( scheduleReindexationPar));
+            if (scheduleMainProcessesPlanned.length() > 0) {
+                result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduleMainProcessesPlanned);
             }
 
             return Response.status(Response.Status.OK).entity(result.toString()).build();
@@ -597,14 +617,13 @@ public class CollectionsResource extends AdminApiResource {
 
             //add items to rels-ext of collection, schedule reindexation of items that had been added
             List<String> pidsAdded = new ArrayList<>();
-            final JSONObject[] scheduleReindexationPar = {null};
             akubraRepository.doWithLock(collectionPid, new LockOperation<Object>() {
                 @Override
                 public Object execute() {
                     Document relsExt = akubraRepository.re().get(collectionPid).asDom4j(true);
                     boolean atLeastOneAdded = false;
                     for (String itemPid : pidsToBeAdded) {
-                        boolean addedNow = foxmlBuilder.appendRelationToRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS.toString(), itemPid);
+                        boolean addedNow = foxmlBuilder.appendRelationToRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS.toString(), itemPid, akubraRepository.getReferenceFactory());
                         if (addedNow) {
                             pidsAdded.add(itemPid);
                             atLeastOneAdded = true;
@@ -619,16 +638,23 @@ public class CollectionsResource extends AdminApiResource {
                         //no need to re-index collection itself
                         if (StringUtils.isAnyString(indexation) && indexation.trim().toLowerCase().equals("false")) {
                             LOGGER.info("Ommiting indexation");
-                        } else {
-                            for (String itemPid : pidsAdded) {
-                                scheduleReindexationPar[0] = getScheduleReindexationPar(itemPid, user.getLoginname(), "TREE_AND_FOSTER_TREES", false, itemPid);
-                            }
                         }
 
                     }
                     return null;
                 }
             });
+
+            JSONArray scheduleMainProcessesPlanned = new JSONArray();
+            if (!(StringUtils.isAnyString(indexation) && indexation.trim().toLowerCase().equals("false"))) {
+                for (String itemPid : pidsAdded) {
+                    JSONObject scheduleItemReindexationPar = getScheduleReindexationPar(itemPid, user.getLoginname(), "TREE_AND_FOSTER_TREES", true, itemPid);
+                    scheduleMainProcessesPlanned.put(APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleItemReindexationPar));
+                }
+                if (!pidsAdded.isEmpty()) {
+                    updateCollectionContainsLicensesInRepositoryAndSearchIndex(collectionPid, true, pidsAdded, Collections.emptyList());
+                }
+            }
 
             JSONArray ignored = new JSONArray();
             for (String itemPid : errorsByPid.keySet()) {
@@ -640,8 +666,9 @@ public class CollectionsResource extends AdminApiResource {
             JSONObject result = new JSONObject();
             result.put("added", pidsAdded.size());
             result.put("ignored", ignored);
-            //result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS, scheduleReindexationPar[0]);
-            result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduleMainProcess( scheduleReindexationPar[0]));
+            if (scheduleMainProcessesPlanned.length() > 0) {
+                result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduleMainProcessesPlanned);
+            }
             return Response.ok(result.toString()).build();
         } catch (WebApplicationException e) {
             throw e;
@@ -652,6 +679,152 @@ public class CollectionsResource extends AdminApiResource {
         } catch (Throwable e) {
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
             throw new InternalErrorException(e.getMessage());
+        }
+    }
+
+    private void updateCollectionContainsLicensesInRepositoryAndSearchIndex(String collectionPid, boolean ignoreInconsistentObjects) throws IOException {
+        updateCollectionContainsLicensesInRepositoryAndSearchIndex(collectionPid, ignoreInconsistentObjects, Collections.emptyList(), Collections.emptyList());
+    }
+
+    private void updateCollectionContainsLicensesInRepositoryAndSearchIndex(String collectionPid, boolean ignoreInconsistentObjects, java.util.Collection<String> addedItemPids, java.util.Collection<String> removedItemPids) throws IOException {
+        RepositoryNodeManager nodeManager = new RepositoryNodeManager(akubraRepository, ignoreInconsistentObjects);
+        RepositoryNode collectionNode = nodeManager.getKrameriusNode(collectionPid);
+        updateCollectionContainsLicensesInRepositoryAndSearchIndex(
+                collectionPid,
+                ignoreInconsistentObjects,
+                addedItemPids,
+                removedItemPids,
+                collectionNode,
+                (pid, node, fieldName, value, indexTime, explicitCommit) ->
+                        new SolrIndexAccess(new SolrConfig()).setSingleFieldValue(pid, node, fieldName, value, indexTime, explicitCommit)
+        );
+    }
+
+    void updateCollectionContainsLicensesInRepositoryAndSearchIndex(String collectionPid, boolean ignoreInconsistentObjects, java.util.Collection<String> addedItemPids, java.util.Collection<String> removedItemPids, RepositoryNode collectionNode, SearchIndexFieldWriter searchIndexFieldWriter) throws IOException {
+        Set<String> containsLicenses = collectContainsLicensesFromSearchIndex(collectionPid, addedItemPids, removedItemPids);
+        updateCollectionContainsLicensesInRepository(collectionPid, containsLicenses);
+        Object value = containsLicenses.isEmpty() ? null : new ArrayList<>(containsLicenses);
+        searchIndexFieldWriter.setSingleFieldValue(collectionPid, collectionNode, "contains_licenses", value, true, true);
+    }
+
+    @FunctionalInterface
+    interface SearchIndexFieldWriter {
+        void setSingleFieldValue(String pid, RepositoryNode repositoryNode, String fieldName, Object value, boolean indexTime, boolean explicitCommit);
+    }
+
+    private void updateCollectionContainsLicensesInRepository(String collectionPid, Set<String> containsLicenses) {
+        akubraRepository.doWithLock(collectionPid, () -> {
+            Document relsExt = akubraRepository.re().get(collectionPid).asDom4j(true);
+            replaceContainsLicenses(relsExt, containsLicenses);
+
+            ByteArrayInputStream bis = new ByteArrayInputStream(relsExt.asXML().getBytes(Charset.forName("UTF-8")));
+            akubraRepository.re().update(collectionPid, bis);
+            return null;
+        });
+    }
+
+    private Set<String> collectContainsLicensesFromSearchIndex(String collectionPid, java.util.Collection<String> addedItemPids, java.util.Collection<String> removedItemPids) throws IOException {
+        Set<String> result = new TreeSet<>();
+        result.addAll(collectLicenseFacets(collectionContentLicensesQuery(collectionPid, removedItemPids)));
+        if (addedItemPids != null && !addedItemPids.isEmpty()) {
+            result.addAll(collectLicenseFacets(pidSubtreesLicensesQuery(addedItemPids)));
+        }
+        return result;
+    }
+
+    private Set<String> collectLicenseFacets(String query) throws IOException {
+        JSONObject response = solrAccess.requestWithSelectReturningJson(query, null);
+        Set<String> result = new TreeSet<>();
+        JSONObject facetCounts = response.optJSONObject("facet_counts");
+        if (facetCounts == null) {
+            return result;
+        }
+        JSONObject facetFields = facetCounts.optJSONObject("facet_fields");
+        if (facetFields == null) {
+            return result;
+        }
+        for (String field : LICENSE_INDEX_FIELDS) {
+            JSONArray facet = facetFields.optJSONArray(field);
+            if (facet != null) {
+                for (int i = 0; i + 1 < facet.length(); i += 2) {
+                    String license = facet.optString(i, null);
+                    int count = facet.optInt(i + 1, 0);
+                    if (count > 0 && StringUtils.isAnyString(license)) {
+                        result.add(license);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    private String collectionContentLicensesQuery(String collectionPid, java.util.Collection<String> removedItemPids) throws IOException {
+        StringBuilder q = new StringBuilder();
+        q.append("in_collections:\"").append(escapeSolrPhrase(collectionPid)).append("\"");
+        if (removedItemPids != null) {
+            for (String removedPid : removedItemPids) {
+                if (StringUtils.isAnyString(removedPid)) {
+                    for (String pidPath : findPidPaths(removedPid)) {
+                        q.append(" AND -pid_paths.children:\"").append(escapeSolrPhrase(pidPath)).append("\"");
+                    }
+                }
+            }
+        }
+        return facetLicensesQuery(q.toString());
+    }
+
+    private String pidSubtreesLicensesQuery(java.util.Collection<String> pids) throws IOException {
+        List<String> pidPaths = new ArrayList<>();
+        for (String pid : pids) {
+            if (StringUtils.isAnyString(pid)) {
+                pidPaths.addAll(findPidPaths(pid));
+            }
+        }
+        String q = pidPaths.stream()
+                .map(pidPath -> "pid_paths.children:\"" + escapeSolrPhrase(pidPath) + "\"")
+                .collect(Collectors.joining(" OR "));
+        return facetLicensesQuery(q.isEmpty() ? "pid:__none__" : "(" + q + ")");
+    }
+
+    private List<String> findPidPaths(String pid) throws IOException {
+        org.w3c.dom.Document doc = solrAccess.getSolrDataByPid(pid, "pid_paths");
+        org.w3c.dom.Element pidPathsElement = XMLUtils.findElement(doc.getDocumentElement(), element ->
+                element.hasAttribute("name") && "pid_paths".equals(element.getAttribute("name")));
+        if (pidPathsElement == null || !"arr".equals(pidPathsElement.getNodeName())) {
+            return Collections.emptyList();
+        }
+        return XMLUtils.getElements(pidPathsElement, element -> "str".equals(element.getNodeName()))
+                .stream()
+                .map(org.w3c.dom.Element::getTextContent)
+                .filter(StringUtils::isAnyString)
+                .collect(Collectors.toList());
+    }
+
+    private String facetLicensesQuery(String q) throws IOException {
+        StringBuilder query = new StringBuilder();
+        query.append("q=").append(URLEncoder.encode(q, "UTF-8"));
+        query.append("&rows=0&facet=true&facet.mincount=1");
+        for (String field : LICENSE_INDEX_FIELDS) {
+            query.append("&facet.field=").append(URLEncoder.encode(field, "UTF-8"));
+        }
+        return query.toString();
+    }
+
+    private String escapeSolrPhrase(String value) {
+        return value.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
+    static void replaceContainsLicenses(Document relsExt, Set<String> containsLicenses) {
+        Element description = (Element) Dom4jUtils.buildXpath("/rdf:RDF/rdf:Description").selectSingleNode(relsExt.getRootElement());
+        for (String relation : CONTAINS_LICENSE_RELATIONS) {
+            List<Node> nodes = Dom4jUtils.buildXpath("rel:" + relation).selectNodes(description);
+            for (Node node : nodes) {
+                node.detach();
+            }
+        }
+        for (String license : containsLicenses) {
+            Element containsLicense = description.addElement(new QName(CONTAINS_LICENSE_RELATION, FoxmlBuilder.NS_REL));
+            containsLicense.addText(license);
         }
     }
 
@@ -734,7 +907,7 @@ public class CollectionsResource extends AdminApiResource {
                         throw new RuntimeException(e);
                     }
                     // extract relsExt and update by removing relation
-                    boolean removed = foxmlBuilder.removeRelationFromRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS, itemPid);
+                    boolean removed = foxmlBuilder.removeRelationFromRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS, itemPid, akubraRepository.getReferenceFactory());
                     if (!removed) {
                         throw new BadRequestException("item %s is not present in collection %s", itemPid, collectionPid);
                     } else {
@@ -748,12 +921,14 @@ public class CollectionsResource extends AdminApiResource {
                 return null;
             });
             reindexCollection.forEach(itemPid -> {
-                // schedule reindexations - 1. item that was removed (whole tree and foster
-                // trees), 2. no need to re-index collection
-                JSONObject scheduleReindexationPar = getScheduleReindexationPar(itemPid, user1.getLoginname(), "TREE_AND_FOSTER_TREES", false, itemPid);
+                // schedule reindexation - item that was removed (whole tree and foster trees)
+                JSONObject scheduleReindexationPar = getScheduleReindexationPar(itemPid, user1.getLoginname(), "TREE_AND_FOSTER_TREES", true, itemPid);
                 scheduleMainProcesses.put(scheduleReindexationPar);
-                scheduleMainProcessesPlanned.put(scheduleMainProcess(scheduleReindexationPar));
+                scheduleMainProcessesPlanned.put(APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar));
             });
+            if (!reindexCollection.isEmpty()) {
+                updateCollectionContainsLicensesInRepositoryAndSearchIndex(collectionPid, true, Collections.emptyList(), reindexCollection);
+            }
 
         } catch (WebApplicationException e) {
             throw e;
@@ -812,7 +987,7 @@ public class CollectionsResource extends AdminApiResource {
                     }
                     //extract relsExt and update by removing relation
                     Document relsExt = akubraRepository.re().get(collectionPid).asDom4j(true);
-                    boolean removed = foxmlBuilder.removeRelationFromRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS, itemPid);
+                    boolean removed = foxmlBuilder.removeRelationFromRelsExt(collectionPid, relsExt, KnownRelations.CONTAINS, itemPid, akubraRepository.getReferenceFactory());
                     if (!removed) {
                         throw new BadRequestException("item %s is not present in collection %s", itemPid, collectionPid);
                     }
@@ -822,11 +997,13 @@ public class CollectionsResource extends AdminApiResource {
                     return null;
                 }
             });
-            //schedule reindexations - 1. item that was removed (whole tree and foster trees), 2. no need to re-index collection
-            JSONObject scheduleReindexationPar = getScheduleReindexationPar(itemPid, user1.getLoginname(), "TREE_AND_FOSTER_TREES", false, itemPid);
+            //schedule reindexation - item that was removed (whole tree and foster trees)
+            JSONObject scheduleReindexationPar = getScheduleReindexationPar(itemPid, user1.getLoginname(), "TREE_AND_FOSTER_TREES", true, itemPid);
             JSONObject result = new JSONObject();
-            //result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS, scheduleReindexationPar);
-            result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduleMainProcess(scheduleReindexationPar));
+            JSONArray scheduleMainProcessesPlanned = new JSONArray();
+            scheduleMainProcessesPlanned.put(APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar));
+            updateCollectionContainsLicensesInRepositoryAndSearchIndex(collectionPid, true, Collections.emptyList(), Collections.singleton(itemPid));
+            result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS_PLANNED, scheduleMainProcessesPlanned);
             return Response.status(Response.Status.OK).entity(result.toString()).build();
         } catch (WebApplicationException e) {
             throw e;
@@ -895,12 +1072,12 @@ public class CollectionsResource extends AdminApiResource {
             //schedule reindexations - 1. deleted collection (only object) , 2. all children (both own and foster, their wholes tree and foster trees), 3. no need to reindex collections owning this one
             JSONObject scheduleReindexationPar = getScheduleReindexationPar(pid, user1.getLoginname(), "OBJECT", false, "sbírka " + pid);
             scheduleMainProcesses.put(scheduleReindexationPar);
-            scheduleMainProcessesPlanned.put(scheduleMainProcess(scheduleReindexationPar));
+            scheduleMainProcessesPlanned.put(APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar));
 
             for (String childPid : childrenPids) {
                 JSONObject scheduleReindexationPar1 = getScheduleReindexationPar(childPid, user1.getLoginname(), "TREE_AND_FOSTER_TREES", true, childPid);
                 scheduleMainProcesses.put(scheduleReindexationPar1);
-                scheduleMainProcessesPlanned.put(scheduleMainProcess(scheduleReindexationPar1));
+                scheduleMainProcessesPlanned.put(APIProcessScheduler.scheduleMainProcess(this.apacheClient, scheduleReindexationPar1));
             }
             JSONObject result = new JSONObject();
             //result.put(ProcessManagerMapper.PCP_SCHEDULE_MAIN_PROCESS, scheduleMainProcesses);
@@ -1161,6 +1338,77 @@ public class CollectionsResource extends AdminApiResource {
         }
     }
 
+    @POST
+    @Path("{pid}/edit_clip_item")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response editClipItem(@PathParam("pid") String collectionPid, String itemJsonObj) {
+        try {
+            checkReadOnlyWorkMode();
+            JSONObject json = new JSONObject(itemJsonObj);
+            CutItem clipItem = CutItem.fromJSONObject(json);
+            if (clipItem == null || clipItem.getUrl() == null) {
+                throw new BadRequestException("badREquest");
+            }
+
+            checkSupportedObjectPid(collectionPid);
+            if (!isModelCollection(collectionPid)) {
+                throw new ForbiddenException("not a collection: " + collectionPid);
+            }
+            User user = this.userProvider.get();
+            if (!permitCollectionEdit(this.rightsResolver, user, collectionPid)) {
+                throw new ForbiddenException("user '%s' is not allowed to modify collection (missing action '%s')", user.getLoginname(), SecuredActions.A_COLLECTIONS_EDIT);
+            }
+
+            boolean updated = akubraRepository.doWithLock(collectionPid, () -> {
+                try {
+                    JSONArray jsonArray = new JSONArray();
+                    if (akubraRepository.datastreamExists(collectionPid, COLLECTION_CLIPS)) {
+                        try (InputStream latestVersionOfDatastream = akubraRepository.getDatastreamContent(collectionPid, COLLECTION_CLIPS).asInputStream()) {
+                            jsonArray = new JSONArray(IOUtils.toString(latestVersionOfDatastream, "UTF-8"));
+                        }
+                    }
+
+                    if (updateClipItem(jsonArray, clipItem)) {
+                        ByteArrayInputStream bis = new ByteArrayInputStream(jsonArray.toString().getBytes(Charset.forName("UTF-8")));
+                        akubraRepository.updateManagedDatastream(collectionPid, COLLECTION_CLIPS, "application/json", bis);
+                        return true;
+                    }
+                    return false;
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+            if (!updated) {
+                return Response.status(Status.BAD_REQUEST).build();
+            }
+            Collection collection = fetchCollectionFromRepository(collectionPid, true, true);
+            return Response.ok(collection.toJson()).build();
+        } catch (WebApplicationException e) {
+            throw e;
+        } catch (DistributedLocksException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            handleWorkMode(e);
+            throw e;
+        } catch (Throwable e) {
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+            throw new InternalErrorException(e.getMessage());
+        }
+    }
+
+    static boolean updateClipItem(JSONArray jsonArray, CutItem clipItem) {
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject existing = jsonArray.getJSONObject(i);
+            if (clipItem.getUrl().equals(existing.optString("url", null))) {
+                existing.put("name", clipItem.getName());
+                existing.put("description", clipItem.getDescription());
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static LocalDateTime convertToLocalDateTime(Date date) {
         if (date == null) {
             return null;
@@ -1184,7 +1432,11 @@ public class CollectionsResource extends AdminApiResource {
         }
 
         //data from MODS
-        Document mods = akubraRepository.getDatastreamContent(pid, KnownDatastreams.BIBLIO_MODS).asDom4j(false);
+        DatastreamContentWrapper modsContent = akubraRepository.getDatastreamContent(pid, KnownDatastreams.BIBLIO_MODS);
+        if (modsContent == null) {
+            throw new IllegalStateException("Collection " + pid + " has no BIBLIO_MODS datastream");
+        }
+        Document mods = modsContent.asDom4j(false);
         collection.nameUndefined = Dom4jUtils.stringOrNullFromFirstElementByXpath(mods.getRootElement(), "//mods/titleInfo[not(@lang)]/title");
 
         Iso639Converter converter = new Iso639Converter();
@@ -1310,6 +1562,30 @@ public class CollectionsResource extends AdminApiResource {
         } catch (JSONException e) {
             throw new BadRequestException("error parsing json: " + e);
         }
+    }
+
+    private void loadPrivateNotes(String pid, Collection collection) throws IOException {
+        collection.privateNotes = new ArrayList<>();
+        if (!akubraRepository.datastreamExists(pid, COLLECTION_PRIVATE_NOTES)) {
+            return;
+        }
+        try (InputStream stream = akubraRepository.getDatastreamContent(pid, COLLECTION_PRIVATE_NOTES).asInputStream()) {
+            JSONArray notes = new JSONArray(IOUtils.toString(stream, "UTF-8"));
+            for (int i = 0; i < notes.length(); i++) {
+                collection.privateNotes.add(Collection.PrivateNote.fromJson(notes.getJSONObject(i)));
+            }
+        } catch (JSONException e) {
+            throw new IOException("Could not read private notes for collection " + pid, e);
+        }
+    }
+
+    private void savePrivateNotes(String pid, List<Collection.PrivateNote> privateNotes) {
+        JSONArray notes = new JSONArray();
+        if (privateNotes != null) {
+            privateNotes.forEach(note -> notes.put(note.toJson()));
+        }
+        ByteArrayInputStream stream = new ByteArrayInputStream(notes.toString().getBytes(Charset.forName("UTF-8")));
+        akubraRepository.updateManagedDatastream(pid, COLLECTION_PRIVATE_NOTES, "application/json", stream);
     }
 
     public boolean permitCollectionEdit(RightsResolver rightsResolver, User user, String collectionPid) throws IOException {

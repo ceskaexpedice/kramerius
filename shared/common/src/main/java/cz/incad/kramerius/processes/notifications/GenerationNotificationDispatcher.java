@@ -17,7 +17,9 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Logger;
 
 public class GenerationNotificationDispatcher {
@@ -40,13 +42,24 @@ public class GenerationNotificationDispatcher {
             LocalMailConfiguration mailConfiguration,
             MailSender mailSender
     ) {
+        Configuration config = KConfiguration.getInstance().getConfiguration();
+        if (!config.getBoolean("generate.notification.completed.enabled", true)) {
+            LOGGER.info("Completed generation notification is disabled by configuration");
+            return;
+        }
         if (!StringUtils.isAnyString(notification.getEmail())) {
             return;
         }
-        if (MODE_CDK.equalsIgnoreCase(mode)) {
-            notifyCdk(notification, callbackUrl);
-        } else {
-            notifyLocal(notification, mailConfiguration, mailSender);
+        try {
+            if (MODE_CDK.equalsIgnoreCase(mode)) {
+                notifyCdk(notification, callbackUrl);
+            } else {
+                notifyLocal(notification, mailConfiguration, mailSender);
+            }
+        } catch (RuntimeException e) {
+            // Generation already succeeded; a notification transport failure
+            // must not turn a successful export into a failed worker process.
+            LOGGER.warning("Completed generation notification could not be sent: " + e.getMessage());
         }
     }
 
@@ -57,7 +70,8 @@ public class GenerationNotificationDispatcher {
     ) {
         String mailPropertiesFile = System.getProperty("user.home") + File.separator + ".kramerius4" + File.separator + "mail.properties";
         if (!new File(mailPropertiesFile).exists()) {
-            throw new IllegalArgumentException("Mail properties file not found");
+            LOGGER.warning("Completion email skipped: mail properties file not found at " + mailPropertiesFile);
+            return;
         }
 
         Configuration config = KConfiguration.getInstance().getConfiguration();
@@ -70,29 +84,61 @@ public class GenerationNotificationDispatcher {
             return;
         }
 
-        String subject = config.getString(mailConfiguration.getSubjectKey(), mailConfiguration.getDefaultSubject());
-        String text = config.getString(mailConfiguration.getBodyKey(), "");
+        String subject = getTextProperty(config, mailConfiguration.getSubjectKey(), mailConfiguration.getDefaultSubject());
+        String text = getTextProperty(config, mailConfiguration.getBodyKey(), "");
         if (!StringUtils.isAnyString(text) && StringUtils.isAnyString(mailConfiguration.getLegacyBodyKey())) {
-            text = config.getString(mailConfiguration.getLegacyBodyKey(), "");
+            text = getTextProperty(config, mailConfiguration.getLegacyBodyKey(), "");
         }
         String k7DocUrl = StringUtils.isAnyString(mailConfiguration.getK7DocUrlTemplateKey())
-                ? config.getString(mailConfiguration.getK7DocUrlTemplateKey(), "")
+                ? getTextProperty(config, mailConfiguration.getK7DocUrlTemplateKey(), "")
                 : "";
         if (!StringUtils.isAnyString(text)) {
             text = mailConfiguration.defaultBody(k7DocUrl);
         }
 
+        String statusUrl = StringUtils.isAnyString(notification.getStatusUrl())
+                ? notification.getStatusUrl() : statusUrl(notification.getProcessId(), config);
+        if (!text.contains("$statusUrl$") && StringUtils.isAnyString(statusUrl)) {
+            text += "\n\nPrůvodku exportu otevřete zde:\n$statusUrl$";
+        }
+
         StringTemplate template = new StringTemplate(text);
         template.setAttribute("title", notification.getTitle());
+        template.setAttribute("author", notification.getAuthor());
+        template.setAttribute("publisher", notification.getPublisher());
+        template.setAttribute("publicationPlace", notification.getPublicationPlace());
+        template.setAttribute("year", notification.getYear());
+        template.setAttribute("metadata", metadataLines(notification));
+        template.setAttribute("clientUrl", notification.getClientUrl());
         template.setAttribute("filename", notification.getFilename());
         template.setAttribute("link", notification.getDownloadUrl());
         template.setAttribute("pid", notification.getPid());
         template.setAttribute("token", notification.getDownloadToken());
+        template.setAttribute("statusUrl", statusUrl);
+
+        template.setAttribute("cdkToken", notification.getDownloadCDKToken());
+        template.setAttribute("cdkSource", notification.getSource());
 
         try {
             mailSender.send(senderEmail, Arrays.asList(notification.getEmail()), subject, template.toString());
         } catch (MessagingException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    private static String metadataLines(GenerationNotification notification) {
+        List<String> lines = new ArrayList<String>();
+        addMetadataLine(lines, "Dílo", notification.getTitle());
+        addMetadataLine(lines, "Autor", notification.getAuthor());
+        addMetadataLine(lines, "Vydavatel", notification.getPublisher());
+        addMetadataLine(lines, "Místo vydání", notification.getPublicationPlace());
+        addMetadataLine(lines, "Rok", notification.getYear());
+        return String.join("\n", lines);
+    }
+
+    private static void addMetadataLine(List<String> lines, String label, String value) {
+        if (StringUtils.isAnyString(value)) {
+            lines.add("- " + label + ": " + value.trim());
         }
     }
 
@@ -113,10 +159,42 @@ public class GenerationNotificationDispatcher {
         payload.put("downloadToken", notification.getDownloadToken());
         payload.put("downloadUrl", notification.getDownloadUrl());
         payload.put("title", notification.getTitle());
+        payload.put("author", notification.getAuthor());
+        payload.put("publisher", notification.getPublisher());
+        payload.put("publicationPlace", notification.getPublicationPlace());
+        payload.put("year", notification.getYear());
+        payload.put("clientUrl", notification.getClientUrl());
         payload.put("downloadCDKToken", notification.getDownloadCDKToken());
         payload.put("source", notification.getSource());
+        payload.put("processId", notification.getProcessId() != null ? notification.getProcessId() : currentProcessId());
 
         postJson(endpoint, payload);
+    }
+
+    private static String statusUrl(String processId, Configuration config) {
+        String id = StringUtils.isAnyString(processId) ? processId : currentProcessId();
+        if (!StringUtils.isAnyString(id)) return "";
+        String api = config.getString("api.client.point", "");
+        if (!StringUtils.isAnyString(api)) return "";
+        while (api.endsWith("/")) api = api.substring(0, api.length() - 1);
+        return api + "/userrequests/status/" + id;
+    }
+
+    /** Process API 1.5.x does not expose the active process id on PluginContext. */
+    private static String currentProcessId() {
+        try {
+            Class<?> holder = Class.forName("org.ceskaexpedice.processplatform.api.context.PluginContextHolder");
+            Object context = holder.getMethod("getContext").invoke(null);
+            if (context == null) return null;
+            java.lang.reflect.Field field = context.getClass().getDeclaredField("processConfiguration");
+            field.setAccessible(true);
+            Object configuration = field.get(context);
+            Object processId = configuration.getClass().getMethod("get", String.class).invoke(configuration, "processId");
+            return processId != null ? processId.toString() : null;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LOGGER.fine("Could not read the active process id for the completion email status link: " + e.getMessage());
+            return null;
+        }
     }
 
     private static void postJson(String urlString, JSONObject payload) {
@@ -176,6 +254,17 @@ public class GenerationNotificationDispatcher {
             }
             return builder.toString();
         }
+    }
+
+    private static String getTextProperty(Configuration config, String key, String defaultValue) {
+        if (!StringUtils.isAnyString(key) || !config.containsKey(key)) {
+            return defaultValue;
+        }
+        String[] values = config.getStringArray(key);
+        if (values.length == 0) {
+            return defaultValue;
+        }
+        return String.join(",", values);
     }
 
     public interface MailSender {

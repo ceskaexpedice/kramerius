@@ -9,39 +9,23 @@ import cz.incad.kramerius.statistics.StatisticsAccessLogSupport;
 
 import java.io.IOException;
 import java.util.Date;
+import java.util.Map;
 
 public class AggregatedAccessLogs implements StatisticsAccessLog {
 
 
     @Inject
-    @Named("database")
-    StatisticsAccessLog databaseAccessLog;
-
-    // TODO: Rename  - licences file log for kibana processing; is it ncessary ?
-    @Inject
-    @Named("dnnt")
-    StatisticsAccessLog dnntAccessLog;
+    @Named("solr-statistics")
+    StatisticsAccessLog solrStatistics;
 
 
     public AggregatedAccessLogs() {
     }
 
     @Override
-    public void reportAccess(String pid, String streamName) throws IOException {
-        try {
-            databaseAccessLog.reportAccess(pid, streamName);
-            dnntAccessLog.reportAccess(pid, streamName);
-        } catch (Throwable e) {
-            //reporting failure should not break main flow (not even runtime exceptions like org.ceskaexpedice.akubra.RepositoryException)
-            e.printStackTrace();
-        }
-    }
-
-    @Override
     public void reportAccess(String pid, String streamName, String actionName) throws IOException {
         try {
-            databaseAccessLog.reportAccess(pid, streamName, actionName);
-            dnntAccessLog.reportAccess(pid, streamName, actionName);
+            solrStatistics.reportAccess(pid, streamName, actionName);
         } catch (Throwable e) {
             //reporting failure should not break main flow (not even runtime exceptions like org.ceskaexpedice.akubra.RepositoryException)
             e.printStackTrace();
@@ -49,23 +33,28 @@ public class AggregatedAccessLogs implements StatisticsAccessLog {
     }
 
     @Override
-    public boolean isReportingAccess(String pid, String streamName) {
-        return databaseAccessLog.isReportingAccess(pid, streamName);
+    public void reportAccess(String pid, String streamName, String actionName, Map<String, String> extraFields) throws IOException {
+        try {
+            solrStatistics.reportAccess(pid, streamName, actionName, extraFields);
+        } catch (Throwable e) {
+            //reporting failure should not break main flow (not even runtime exceptions like org.ceskaexpedice.akubra.RepositoryException)
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void processAccessLog(ReportedAction reportedAction, StatisticsAccessLogSupport sup) {
-        this.databaseAccessLog.processAccessLog(reportedAction, sup);
+        this.solrStatistics.processAccessLog(reportedAction, sup);
     }
 
     @Override
     public StatisticReport[] getAllReports() {
-        return this.databaseAccessLog.getAllReports();
+        return this.solrStatistics.getAllReports();
     }
 
     @Override
     public StatisticReport getReportById(String reportId) {
-        return this.databaseAccessLog.getReportById(reportId);
+        return this.solrStatistics.getReportById(reportId);
     }
 
     @Override

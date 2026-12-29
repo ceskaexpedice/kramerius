@@ -119,6 +119,14 @@
     </process>
 
     <process>
+        <id>kapp-sync</id>
+        <description>Kapp sync</description>
+        <mainClass>cz.inovatika.kapp.KAPPFetch</mainClass>
+        <javaProcessParameters>-Xmx4g -Xms1g -Dfile.encoding=UTF-8</javaProcessParameters>
+        <securedaction>a_generate_nkplogs</securedaction>
+    </process>
+
+    <process>
         <id>backup-collections</id>
         <description>Collection backup</description>
         <mainClass>cz.inovatika.collections.Backup</mainClass>
@@ -171,6 +179,29 @@
         <description>Clean up space</description>
         <javaProcessParameters>-Xmx4g -Xms1g</javaProcessParameters>
         <securedaction>a_akubra_edit</securedaction>
+    </process>
+
+
+    <!-- CDK process -->
+    <process>
+        <id>cdk-index-collection</id>
+        <description>CDK index collections</description>
+        <javaProcessParameters>-Xmx4g -Xms1g</javaProcessParameters>
+        <securedaction>a_collections_edit</securedaction>
+    </process>
+
+    <process>
+        <id>cdk-index</id>
+        <description>CDK collection indexation</description>
+        <javaProcessParameters>-Xmx4g -Xms1g</javaProcessParameters>
+        <securedaction>a_collections_edit</securedaction>
+    </process>
+
+    <process>
+        <id>cdk-index</id>
+        <description>CDK collection indexation</description>
+        <javaProcessParameters>-Xmx4g -Xms1g</javaProcessParameters>
+        <securedaction>a_collections_edit</securedaction>
     </process>
 
 </processes>

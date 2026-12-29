@@ -42,6 +42,7 @@ import cz.incad.kramerius.security.RightsResolver;
 import cz.incad.kramerius.security.SecuredActions;
 import cz.incad.kramerius.security.SpecialObjects;
 import cz.incad.kramerius.security.User;
+import cz.incad.kramerius.utils.conf.KConfiguration;
 
 @Path("/client/v7.0/embedded/files")
 public class EmbeddedFilesResource {
@@ -75,6 +76,14 @@ public class EmbeddedFilesResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response getEmbbededFile(@PathParam("path") String path) {
         try {
+            if (path.startsWith("cdk-client/")
+                    && !KConfiguration.getInstance().getConfiguration().getBoolean("cdk.server.mode", false)) {
+                return Response.status(Response.Status.NOT_FOUND).build();
+            }
+            if (path.startsWith("cdk-admin/")
+                    && !KConfiguration.getInstance().getConfiguration().getBoolean("cdk.server.mode", false)) {
+                return Response.status(Response.Status.NOT_FOUND).build();
+            }
             if (path.contains("admin/")) {
                 if (permit(userProvider.get())) {
                     return findEmbeddedFile(path);

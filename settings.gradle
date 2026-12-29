@@ -52,7 +52,7 @@ include	'processes:service'
 // statistics resources
 include 'processes:nkp-logs'
 include 'processes:statistics'
-include 'processes:sdnnt'
+include 'processes:licenses-sync'
 include 'processes:licenses'
 include 'processes:collections-backup'
 include 'processes:cdk:cdkprocesses'
@@ -70,24 +70,32 @@ include 'processes:platform:curator:update-foxml'
 
 include 'processes:platform:curator:search-index-model'
 include 'processes:platform:curator:search-index-object'
+include 'processes:platform:curator:search-index-processing'
 
 include 'processes:platform:curator:processing-index-repository'
 include 'processes:platform:curator:processing-index-object'
 include 'processes:platform:curator:processing-check'
 
 include 'processes:platform:curator:delete-tree'
+include 'processes:platform:curator:export-foxml'
 
 include 'processes:platform:curator:license-add'
 include 'processes:platform:curator:license-remove'
 include 'processes:platform:curator:flag-to-license'
+include 'processes:platform:curator:flag-to-license-pids'
 
 include 'processes:platform:curator:backup-collections'
 include 'processes:platform:curator:restore-collections'
 include 'processes:platform:curator:migrate-collections'
 
 include 'processes:platform:curator:sdnnt-sync'
+include 'processes:platform:curator:kapp-sync'
 include 'processes:platform:curator:nkp-logs-p'
 include 'processes:platform:curator:solr-migration-p'
+include 'processes:platform:curator:solr-index-copy-p'
+include 'processes:platform:curator:solr-search-index-copy-p'
+include 'processes:platform:curator:solr-logs-index-copy-p'
+include 'processes:platform:curator:solr-processing-index-copy-p'
 include 'processes:platform:curator:statistics-p'
 
 include 'processes:platform:curator:worker'
@@ -95,12 +103,20 @@ include 'processes:platform:curator:worker'
 
 // CDK platform module
 include 'processes:platform:cdk:cdk-migration-plugin'
+include 'processes:platform:cdk:cdk-update-migration-plugin'
+include 'processes:platform:cdk:cdk-delete-library'
+include 'processes:platform:cdk:cdk-index-collection-plugin'
+include 'processes:platform:cdk:cdk-adopt-remote-collection-plugin'
+include 'processes:platform:cdk:cdk-index-plugin'
+include 'processes:platform:cdk:cdk-compare-library-plugin'
 include 'processes:platform:cdk:cdk-reharvest-plugin'
 include 'processes:platform:cdk:worker'
 
 // public pdf main
 
 include 'processes:platform:public:genpdf'
+include 'processes:platform:public:genpdf-common'
+include 'processes:platform:public:genpdf-alto'
 include 'processes:platform:public:genebook'
 include 'processes:platform:public:gentext'
 include 'processes:platform:public:cleanup'
@@ -120,3 +136,4 @@ rootProject.children.removeAll { project ->
 		return Arrays.asList(projs).indexOf(project.name) >= 0;
 	} else return false;
 }
+

@@ -1,0 +1,1175 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:copyrightMD="http://www.cdlib.org/inside/diglib/copyrightMD" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:premis="info:lc/xmlns/premis-v2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" LABEL="Tomáš Alva Edison a jeho fonograf, [1890]" TYPE="Monograph" xsi:schemaLocation="http://www.w3.org/2001/XMLSchema-instance http://www.w3.org/2001/XMLSchema.xsd http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-8.xsd http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd http://www.w3.org/1999/xlink http://www.w3.org/1999/xlink.xsd http://www.cdlib.org/groups/rmg/docs/copyrightMD.xsd">  
+  <mets:metsHdr CREATEDATE="2025-11-20T15:56:25" LASTMODDATE="2026-06-29T13:27:53"> 
+    <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION"> 
+      <mets:name>ABA001</mets:name> 
+    </mets:agent>  
+    <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION"> 
+      <mets:name>ABA001</mets:name> 
+    </mets:agent> 
+  </mets:metsHdr>  
+  <mets:dmdSec ID="MODSMD_VOLUME_0001"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_VOLUME_0001" version="3.8"> 
+          <mods:titleInfo> 
+            <mods:title>Tomáš Alva Edison a jeho fonograf</mods:title> 
+          </mods:titleInfo>  
+          <mods:typeOfResource>text</mods:typeOfResource>  
+          <mods:genre authority="marcgt">biography</mods:genre>  
+          <mods:genre authority="czenas">biografie</mods:genre>  
+          <mods:genre>volume</mods:genre>  
+          <mods:originInfo> 
+            <mods:place> 
+              <mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>  
+              <mods:placeTerm type="text">V Lounech</mods:placeTerm> 
+            </mods:place>  
+            <mods:agent> 
+              <mods:namePart>Tiskem a nákl. Th. Venty (dříve Jos. Neuberta)</mods:namePart>  
+              <mods:role> 
+                <mods:roleTerm>publisher</mods:roleTerm> 
+              </mods:role> 
+            </mods:agent>  
+            <mods:dateIssued>[1890]</mods:dateIssued>  
+            <mods:dateIssued encoding="marc">1890</mods:dateIssued>  
+            <mods:issuance>single unit</mods:issuance> 
+          </mods:originInfo>  
+          <mods:language> 
+            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+          </mods:language>  
+          <mods:physicalDescription> 
+            <mods:form authority="marcform">print</mods:form>  
+            <mods:form authority="marccategory">text</mods:form>  
+            <mods:form authority="marcsmd">regular print</mods:form>  
+            <mods:extent>14 s. ; 16 cm</mods:extent> 
+          </mods:physicalDescription>  
+          <mods:targetAudience authority="marctarget">general</mods:targetAudience>  
+          <mods:note type="statement of responsibility">[J. Mařík]</mods:note>  
+          <mods:note>Autor ze závěru textu</mods:note>  
+          <mods:note>Rok vyd. z bibliografického katalogu 19. stol.</mods:note>  
+          <mods:subject> 
+            <mods:geographicCode authority="marcgac">n-us---</mods:geographicCode> 
+          </mods:subject>  
+          <mods:subject authority="czenas"> 
+            <mods:name type="personal"> 
+              <mods:namePart>Edison, Thomas A. (Thomas Alva)</mods:namePart>  
+              <mods:namePart type="date">1847-1931</mods:namePart> 
+            </mods:name> 
+          </mods:subject>  
+          <mods:subject authority="czenas"> 
+            <mods:topic>objevitelé a vynálezci</mods:topic>  
+            <mods:geographic>Spojené státy americké</mods:geographic> 
+          </mods:subject>  
+          <mods:subject authority="czenas"> 
+            <mods:topic>elektrotechnici</mods:topic>  
+            <mods:geographic>Spojené státy americké</mods:geographic> 
+          </mods:subject>  
+          <mods:subject authority="czenas"> 
+            <mods:topic>fonografy</mods:topic> 
+          </mods:subject>  
+          <mods:classification authority="udc">621.3-051</mods:classification>  
+          <mods:classification authority="udc">001.894-051</mods:classification>  
+          <mods:classification authority="udc">681.843</mods:classification>  
+          <mods:classification authority="udc">(73)</mods:classification>  
+          <mods:classification authority="udc">(092)</mods:classification>  
+          <mods:location> 
+            <mods:physicalLocation authority="siglaADR">ABA001</mods:physicalLocation>  
+            <mods:shelfLocator>54 H 001617</mods:shelfLocator> 
+          </mods:location>  
+          <mods:identifier type="urnnbn">urn:nbn:cz:nk-008m3g</mods:identifier>  
+          <mods:identifier type="barcode">1001888228</mods:identifier>  
+          <mods:identifier type="uuid">75faba8d-c629-11f0-8950-12e8557df20e</mods:identifier>  
+          <mods:identifier type="ccnb">cnb002129761</mods:identifier>  
+          <mods:recordInfo> 
+            <mods:descriptionStandard>aacr</mods:descriptionStandard>  
+            <mods:recordContentSource authority="siglaADR">ABA001</mods:recordContentSource>  
+            <mods:recordCreationDate encoding="iso8601">2010-10-05T00:00:00Z</mods:recordCreationDate>  
+            <mods:recordChangeDate encoding="iso8601">2010-12-02T10:35:03Z</mods:recordChangeDate>  
+            <mods:recordIdentifier source="CZ-PrNK">nkc20102129761</mods:recordIdentifier>  
+            <mods:recordOrigin>machine generated</mods:recordOrigin>  
+            <mods:languageOfCataloging> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:languageOfCataloging> 
+          </mods:recordInfo>  
+          <mods:name type="personal" usage="primary"> 
+            <mods:namePart>Mařík, J.</mods:namePart>  
+            <mods:role> 
+              <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm> 
+            </mods:role>  
+            <mods:nameIdentifier>jx20101005005</mods:nameIdentifier> 
+          </mods:name> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_VOLUME_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:title>Tomáš Alva Edison a jeho fonograf</dc:title>  
+          <dc:type>biography</dc:type>  
+          <dc:type>biografie</dc:type>  
+          <dc:date>[1890]</dc:date>  
+          <dc:date>1890</dc:date>  
+          <dc:publisher>Tiskem a nákl. Th. Venty (dříve Jos. Neuberta)</dc:publisher>  
+          <dc:publisher>xr</dc:publisher>  
+          <dc:publisher>V Lounech</dc:publisher>  
+            
+          <dc:language>cze</dc:language>  
+          <dc:format>print</dc:format>  
+          <dc:format>text</dc:format>  
+          <dc:format>regular print</dc:format>  
+          <dc:format>14 s. ; 16 cm</dc:format>  
+          <dc:description>[J. Mařík]</dc:description>  
+          <dc:description>Autor ze závěru textu</dc:description>  
+          <dc:description>Rok vyd. z bibliografického katalogu 19. stol.</dc:description>  
+          <dc:subject>Edison, Thomas A. (Thomas Alva), 1847-1931</dc:subject>  
+          <dc:subject>objevitelé a vynálezci</dc:subject>  
+          <dc:subject>Spojené státy americké</dc:subject>  
+          <dc:subject>objevitelé a vynálezci--Spojené státy americké</dc:subject>  
+          <dc:subject>elektrotechnici</dc:subject>  
+            
+          <dc:subject>elektrotechnici--Spojené státy americké</dc:subject>  
+          <dc:subject>fonografy</dc:subject>  
+          <dc:subject>621.3-051</dc:subject>  
+          <dc:subject>001.894-051</dc:subject>  
+          <dc:subject>681.843</dc:subject>  
+          <dc:subject>(73)</dc:subject>  
+          <dc:subject>(092)</dc:subject>  
+          <dc:source>ABA001</dc:source>  
+          <dc:source>54 H 001617</dc:source>  
+          <dc:creator>Mařík, J.</dc:creator>  
+          <dc:creator>jx20101005005</dc:creator>  
+          <dc:identifier>urnnbn:urn:nbn:cz:nk-008m3g</dc:identifier>  
+          <dc:identifier>barcode:1001888228</dc:identifier>  
+          <dc:identifier>uuid:75faba8d-c629-11f0-8950-12e8557df20e</dc:identifier>  
+          <dc:identifier>ccnb:cnb002129761</dc:identifier>  
+          <dc:type>model:monograph</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0001"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0001" version="3.8"> 
+          <mods:identifier type="uuid">02db9be9-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="titlePage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>[1]</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>[1]</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>1</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="titlePage">reprePage</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02db9be9-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>[1]</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0002"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0002" version="3.8"> 
+          <mods:identifier type="uuid">02dc864a-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>[2]</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>[2]</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>2</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0002"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02dc864a-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>[2]</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0003"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0003" version="3.8"> 
+          <mods:identifier type="uuid">02dcfb7b-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>[3]</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>[3]</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>3</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0003"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02dcfb7b-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>[3]</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0004"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0004" version="3.8"> 
+          <mods:identifier type="uuid">02dd70ac-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>4</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>4</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>4</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0004"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02dd70ac-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>4</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0005"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0005" version="3.8"> 
+          <mods:identifier type="uuid">02dde5dd-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>5</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>5</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>5</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0005"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02dde5dd-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>5</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0006"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0006" version="3.8"> 
+          <mods:identifier type="uuid">02de821e-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>6</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>6</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>6</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0006"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02de821e-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>6</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0007"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0007" version="3.8"> 
+          <mods:identifier type="uuid">02def74f-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>7</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>7</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>7</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0007"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02def74f-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>7</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0008"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0008" version="3.8"> 
+          <mods:identifier type="uuid">02df6c80-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>8</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>8</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>8</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0008"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02df6c80-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>8</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0009"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0009" version="3.8"> 
+          <mods:identifier type="uuid">02dfe1b1-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>9</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>9</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>9</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0009"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02dfe1b1-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>9</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0010"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0010" version="3.8"> 
+          <mods:identifier type="uuid">02e07df2-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>10</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>10</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>10</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0010"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02e07df2-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>10</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0011"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0011" version="3.8"> 
+          <mods:identifier type="uuid">02e0f323-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>11</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>11</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>11</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0011"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02e0f323-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>11</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0012"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0012" version="3.8"> 
+          <mods:identifier type="uuid">02e14144-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>12</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>12</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>12</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0012"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02e14144-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>12</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0013"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0013" version="3.8"> 
+          <mods:identifier type="uuid">02e1b675-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>13</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>13</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>13</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0013"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02e1b675-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>13</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0014"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0014" version="3.8"> 
+          <mods:identifier type="uuid">02e22ba6-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>14</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>14</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>14</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0014"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02e22ba6-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>14</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0015"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0015" version="3.8"> 
+          <mods:identifier type="uuid">02e2a0d7-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>[15]</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>[15]</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>15</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>right</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0015"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02e2a0d7-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>[15]</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="MODSMD_PAGE_0016"> 
+    <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.8" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <mods:mods ID="MODS_PAGE_0016" version="3.8"> 
+          <mods:identifier type="uuid">02e31608-7074-11f1-b41e-d6a2fa380025</mods:identifier>  
+          <mods:part type="normalPage"> 
+            <mods:detail type="pageNumber"> 
+              <mods:number>[16]</mods:number> 
+            </mods:detail>  
+            <mods:extent unit="pages"> 
+              <mods:start>[16]</mods:start> 
+            </mods:extent> 
+          </mods:part>  
+          <mods:part> 
+            <mods:detail type="pageIndex"> 
+              <mods:number>16</mods:number> 
+            </mods:detail> 
+          </mods:part>  
+          <mods:note>left</mods:note>  
+          <mods:genre type="normalPage">page</mods:genre>  
+          <mods:typeOfResource>text</mods:typeOfResource> 
+        </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:dmdSec ID="DCMD_PAGE_0016"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+          <dc:identifier>uuid:02e31608-7074-11f1-b41e-d6a2fa380025</dc:identifier>  
+          <dc:coverage>[16]</dc:coverage>  
+          <dc:type>model:page</dc:type> 
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>  
+  <mets:amdSec ID="AMD_MONOGRAPH_0001"> 
+    <mets:rightsMD ID="RIGHTS_0001"> 
+      <mets:mdWrap MDTYPE="OTHER" MIMETYPE="text/xml" OTHERMDTYPE="CopyrightMD"> 
+        <mets:xmlData> 
+          <copyrightMD:copyright copyright.status="unknown" publication.status="unknown"/> 
+        </mets:xmlData> 
+      </mets:mdWrap> 
+    </mets:rightsMD>
+    <digiprovMD ID="EVT_0001" xmlns="http://www.loc.gov/METS/">
+      <mdWrap MDTYPE="PREMIS" MIMETYPE="text/xml">
+        <xmlData>
+          <event xmlns="info:lc/xmlns/premis-v2">
+            <eventIdentifier>
+              <eventIdentifierType>NK_eventID</eventIdentifierType>
+              <eventIdentifierValue>check_0001</eventIdentifierValue>
+            </eventIdentifier>
+            <eventType>validation</eventType>
+            <eventDateTime>2026-06-29T15:54:32</eventDateTime>
+            <eventDetail>package_validation_ingest</eventDetail>
+            <eventOutcomeInformation>
+              <eventOutcome>INVALID</eventOutcome>
+            </eventOutcomeInformation>
+            <eventOutcomeDetail>
+              <eventOutcomeDetailNote>validation-report-0001.xml</eventOutcomeDetailNote>
+              <eventOutcomeDetailExtension>
+                <protocol xmlns="http://www.ndk.cz/premis_extension">
+                  <summary duration="5136 ms" finishTime="Mon Jun 29 15:54:32 CEST 2026" startTime="Mon Jun 29 15:54:27 CEST 2026" verdict="INVALID">
+                    <problems ERROR="98" INFO="532" WARNING="58" total="688"/>
+                  </summary>
+                </protocol>
+              </eventOutcomeDetailExtension>
+            </eventOutcomeDetail>
+            <linkingAgentIdentifier>
+              <linkingAgentIdentifierType>NK_AgentID</linkingAgentIdentifierType>
+              <linkingAgentIdentifierValue>validation_tool_0001</linkingAgentIdentifierValue>
+              <linkingAgentRole>software</linkingAgentRole>
+            </linkingAgentIdentifier>
+          </event>
+        </xmlData>
+      </mdWrap>
+    </digiprovMD>
+    <digiprovMD ID="AGENT_0001" xmlns="http://www.loc.gov/METS/">
+      <mdWrap MDTYPE="PREMIS" MIMETYPE="text/xml">
+        <xmlData>
+          <agent xmlns="info:lc/xmlns/premis-v2">
+            <agentIdentifier>
+              <agentIdentifierType>NK_AgentID</agentIdentifierType>
+              <agentIdentifierValue>validation_tool_0001</agentIdentifierValue>
+            </agentIdentifier>
+            <agentName>Komplexni validator</agentName>
+            <agentType>software</agentType>
+            <agentNote>Version: 2.01</agentNote>
+          </agent>
+        </xmlData>
+      </mdWrap>
+    </digiprovMD>
+  </mets:amdSec>  
+  <mets:fileSec> 
+    <mets:fileGrp ID="MC_IMGGRP" USE="Images"> 
+      <mets:file CHECKSUM="2f6a5856f32ad60c5e68989beafbdef8" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:20" ID="mc_0001" MIMETYPE="image/jp2" SEQ="0" SIZE="3523405"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0001.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="e2d473bc9b2853979eb8cb393683a64b" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:21" ID="mc_0002" MIMETYPE="image/jp2" SEQ="1" SIZE="3545006"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0002.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="52aa777a1d013c09212de2cf6de056b2" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:22" ID="mc_0003" MIMETYPE="image/jp2" SEQ="2" SIZE="3752257"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0003.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="11af5dfd163e71c51df400806e7ed8b3" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:24" ID="mc_0004" MIMETYPE="image/jp2" SEQ="3" SIZE="3850466"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0004.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ddf165344adfbaa12ce203f21067524f" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:25" ID="mc_0005" MIMETYPE="image/jp2" SEQ="4" SIZE="3728932"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0005.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="eacadcf7bd8336b69bf5f3b722ec9298" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:26" ID="mc_0006" MIMETYPE="image/jp2" SEQ="5" SIZE="3842306"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0006.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="580c193f754c343720ddca38b833e40a" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:28" ID="mc_0007" MIMETYPE="image/jp2" SEQ="6" SIZE="3768907"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0007.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="50629e9d537c64c30201c089186a3a4d" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:29" ID="mc_0008" MIMETYPE="image/jp2" SEQ="7" SIZE="3843681"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0008.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="64b18e51ba04d211feb44a3d04e77add" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:30" ID="mc_0009" MIMETYPE="image/jp2" SEQ="8" SIZE="3790146"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0009.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="54a745440f7d715e7e733d7377217861" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:31" ID="mc_0010" MIMETYPE="image/jp2" SEQ="9" SIZE="3963728"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0010.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="76625b1fed395f5efcb1f3878416a79b" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:33" ID="mc_0011" MIMETYPE="image/jp2" SEQ="10" SIZE="3833255"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0011.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="1e59b12ebdae393e9ff9d268cdccef5c" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:34" ID="mc_0012" MIMETYPE="image/jp2" SEQ="11" SIZE="3948724"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0012.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="130e89a4d9b883ce2ebb4ec3b59a866d" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:35" ID="mc_0013" MIMETYPE="image/jp2" SEQ="12" SIZE="3911733"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0013.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="d07e0ec33210535b6e7c9d09cfc3c359" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:37" ID="mc_0014" MIMETYPE="image/jp2" SEQ="13" SIZE="3808062"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0014.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="840d3c6f7779f9f3b9baf3315cf2ce3c" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:38" ID="mc_0015" MIMETYPE="image/jp2" SEQ="14" SIZE="3359240"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0015.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="bc0491d480167e04e7401a20f15aa3ad" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:41:39" ID="mc_0016" MIMETYPE="image/jp2" SEQ="15" SIZE="3420599"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_75faba8d-c629-11f0-8950-12e8557df20e_0016.jp2"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="UC_IMGGRP" USE="Images"> 
+      <mets:file CHECKSUM="ba19b107907aba0acbb50ff1f7816b9b" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:03" ID="uc_0001" MIMETYPE="image/jp2" SEQ="0" SIZE="1276972"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0001.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="9db4babded0d3ef86ce4caeadd482f29" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:05" ID="uc_0002" MIMETYPE="image/jp2" SEQ="1" SIZE="1292418"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0002.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="88f354d93fc7b3216b0e621236ab681a" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:08" ID="uc_0003" MIMETYPE="image/jp2" SEQ="2" SIZE="1282123"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0003.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="db4dd7d4be59cbc050bc3e2885898ac1" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:09" ID="uc_0004" MIMETYPE="image/jp2" SEQ="3" SIZE="1269459"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0004.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="c89aa944dee8d0336cd30e47f68ff47e" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:12" ID="uc_0005" MIMETYPE="image/jp2" SEQ="4" SIZE="1277036"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0005.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="84b6cde71fc1092f71192e7b27d5d067" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:14" ID="uc_0006" MIMETYPE="image/jp2" SEQ="5" SIZE="1267201"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0006.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="45b9643b4f341cc6cc55387212898c9e" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:16" ID="uc_0007" MIMETYPE="image/jp2" SEQ="6" SIZE="1264380"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0007.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="a847a545f51aaa77840ee300c689d304" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:18" ID="uc_0008" MIMETYPE="image/jp2" SEQ="7" SIZE="1280274"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0008.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="f8213d3a9430400c14f1942fcd4669e5" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:20" ID="uc_0009" MIMETYPE="image/jp2" SEQ="8" SIZE="1303532"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0009.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="4233286be02b74ee66fa3dd289a1e8b4" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:22" ID="uc_0010" MIMETYPE="image/jp2" SEQ="9" SIZE="1306478"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0010.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="f05e7425795f3db465bd05d2fb384a1d" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:24" ID="uc_0011" MIMETYPE="image/jp2" SEQ="10" SIZE="1302627"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0011.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="b7231f3d6f8ff1ad287c517196401d09" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:27" ID="uc_0012" MIMETYPE="image/jp2" SEQ="11" SIZE="1327138"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0012.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="4b01863365587c7973cecb9eb512fd46" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:29" ID="uc_0013" MIMETYPE="image/jp2" SEQ="12" SIZE="1325048"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0013.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="2e37ec54eb1e55deca537988f9990a19" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:31" ID="uc_0014" MIMETYPE="image/jp2" SEQ="13" SIZE="1340493"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0014.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="cd88200c7f5d31856dbea41042e333c9" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:33" ID="uc_0015" MIMETYPE="image/jp2" SEQ="14" SIZE="1292456"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0015.jp2"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="636e3fbedcb64644b767dcafb37fe344" CHECKSUMTYPE="MD5" CREATED="2026-06-25T08:45:35" ID="uc_0016" MIMETYPE="image/jp2" SEQ="15" SIZE="1256661"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_75faba8d-c629-11f0-8950-12e8557df20e_0016.jp2"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="ALTOGRP" USE="Layout"> 
+      <mets:file CHECKSUM="a5cceecc68f28b235510803181545aab" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0001" MIMETYPE="text/xml" SEQ="0" SIZE="5693"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0001.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="7f87c4ee479b13e49d9d434ac235b410" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0002" MIMETYPE="text/xml" SEQ="1" SIZE="980"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0002.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="16f355ca1ffc4f91d9d1f022037df27d" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0003" MIMETYPE="text/xml" SEQ="2" SIZE="28031"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0003.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="f985992b3857bfd3157ac88812423992" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0004" MIMETYPE="text/xml" SEQ="3" SIZE="31575"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0004.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="b302c1ef187e9dc25b7d99e9ec64f813" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0005" MIMETYPE="text/xml" SEQ="4" SIZE="35773"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0005.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="d3b06260b1b784d86a82778f4b80536f" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0006" MIMETYPE="text/xml" SEQ="5" SIZE="33478"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0006.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="99b62eedabe92028b2470bd75c7779d7" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0007" MIMETYPE="text/xml" SEQ="6" SIZE="35167"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0007.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="391c761c0f839c66b14b7faf9855e478" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0008" MIMETYPE="text/xml" SEQ="7" SIZE="33390"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0008.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="8cdc28cf600bff6b04a409eeabc22d22" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0009" MIMETYPE="text/xml" SEQ="8" SIZE="34345"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0009.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="8661f5b9abfaa69394a6aaa280cfc736" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0010" MIMETYPE="text/xml" SEQ="9" SIZE="35423"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0010.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="eb2b44d5e5fb0c8aea65b8ae590a4457" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0011" MIMETYPE="text/xml" SEQ="10" SIZE="33610"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0011.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="c3e73e048dee85c033defc4d863358e2" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0012" MIMETYPE="text/xml" SEQ="11" SIZE="35436"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0012.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="e22866ea47dc6e070bbc6aeb22c27d98" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0013" MIMETYPE="text/xml" SEQ="12" SIZE="34531"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0013.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="a3791fc1d7213783f6fc4e5ccd51ccf0" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0014" MIMETYPE="text/xml" SEQ="13" SIZE="13305"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0014.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="4c988739c5dc3a084495dbb6d1c5f445" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0015" MIMETYPE="text/xml" SEQ="14" SIZE="1354"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0015.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="1fdc26ad939a58bb3ff3ec1fdb7e81cd" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:09:42" ID="alto_0016" MIMETYPE="text/xml" SEQ="15" SIZE="980"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_75faba8d-c629-11f0-8950-12e8557df20e_0016.xml"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="TXTGRP" USE="Text"> 
+      <mets:file CHECKSUM="205489394d77b2821cf4ec999833e010" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:41" ID="txt_0001" MIMETYPE="text/plain" SEQ="0" SIZE="110"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0001.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ecaa88f7fa0bf610a5a26cf545dcd3aa" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:41" ID="txt_0002" MIMETYPE="text/plain" SEQ="1" SIZE="3"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0002.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="a0c107c4f1c0ae71ea0949bc7a7e9e28" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:53" ID="txt_0003" MIMETYPE="text/plain" SEQ="2" SIZE="1417"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0003.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="b0e3ea1b079a6f3b770f4e63fad1cfe4" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:43" ID="txt_0004" MIMETYPE="text/plain" SEQ="3" SIZE="1718"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0004.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="93ff4103a9bd695ed2c78523f518d80e" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:53" ID="txt_0005" MIMETYPE="text/plain" SEQ="4" SIZE="1835"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0005.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="56a21a2831dee2350f36df1ff9b2c304" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:43" ID="txt_0006" MIMETYPE="text/plain" SEQ="5" SIZE="1731"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0006.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="bf1f7f523f566b6f405254620fb877d0" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:53" ID="txt_0007" MIMETYPE="text/plain" SEQ="6" SIZE="1784"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0007.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="472e15a26072a722fe466c8ed72b1247" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:43" ID="txt_0008" MIMETYPE="text/plain" SEQ="7" SIZE="1824"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0008.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="3ecbd3ca0b74d364ed3a0ada773abf16" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:53" ID="txt_0009" MIMETYPE="text/plain" SEQ="8" SIZE="1774"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0009.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="7ea05b10963cba85f27b3ae9445198ab" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:43" ID="txt_0010" MIMETYPE="text/plain" SEQ="9" SIZE="1820"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0010.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="7975836a3745cb9b162e235482c5fc7d" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:53" ID="txt_0011" MIMETYPE="text/plain" SEQ="10" SIZE="1736"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0011.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="9b5ce7ce28d858225a9b40c403f95f1f" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:43" ID="txt_0012" MIMETYPE="text/plain" SEQ="11" SIZE="1815"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0012.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ca954eba030929452f533f525896e60c" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:53" ID="txt_0013" MIMETYPE="text/plain" SEQ="12" SIZE="1771"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0013.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="249f0135877dfbf77822aa7d7de26603" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:41" ID="txt_0014" MIMETYPE="text/plain" SEQ="13" SIZE="624"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0014.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ecaa88f7fa0bf610a5a26cf545dcd3aa" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:56" ID="txt_0015" MIMETYPE="text/plain" SEQ="14" SIZE="3"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0015.txt"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ecaa88f7fa0bf610a5a26cf545dcd3aa" CHECKSUMTYPE="MD5" CREATED="2026-06-25T09:05:40" ID="txt_0016" MIMETYPE="text/plain" SEQ="15" SIZE="3"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_75faba8d-c629-11f0-8950-12e8557df20e_0016.txt"/> 
+      </mets:file> 
+    </mets:fileGrp>  
+    <mets:fileGrp ID="TECHMDGRP" USE="Technical Metadata"> 
+      <mets:file CHECKSUM="341e1da802f209b5a602ced7b425fee4" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:24:54" ID="amd_0001" MIMETYPE="text/xml" SEQ="0" SIZE="40279"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0001.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="991a117afcbd8b2dafeeba7c1a88b548" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:01" ID="amd_0002" MIMETYPE="text/xml" SEQ="1" SIZE="40594"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0002.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="809c122ffc92e01994b17c03c0892a28" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:08" ID="amd_0003" MIMETYPE="text/xml" SEQ="2" SIZE="40591"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0003.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="ff2d20da72716e2db36edf9a02d74012" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:16" ID="amd_0004" MIMETYPE="text/xml" SEQ="3" SIZE="40586"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0004.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="d6ffaf2daab92e55145228da8369566c" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:23" ID="amd_0005" MIMETYPE="text/xml" SEQ="4" SIZE="40588"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0005.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="477fe836c803eab69d8b11e105f1c279" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:30" ID="amd_0006" MIMETYPE="text/xml" SEQ="5" SIZE="40586"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0006.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="aedf215756d83bf1cb8d6a9220c379ad" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:37" ID="amd_0007" MIMETYPE="text/xml" SEQ="6" SIZE="40587"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0007.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="99fae78eaab2c961aa908cf2a45e9051" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:44" ID="amd_0008" MIMETYPE="text/xml" SEQ="7" SIZE="40587"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0008.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="266ab50a4e9bcdb52f7d9d64b53505f3" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:51" ID="amd_0009" MIMETYPE="text/xml" SEQ="8" SIZE="40587"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0009.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="8d20733f415bdb352d6f5037799bf93f" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:25:59" ID="amd_0010" MIMETYPE="text/xml" SEQ="9" SIZE="40587"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0010.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="536bf0bb8913b653dd1674d96632a2db" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:26:06" ID="amd_0011" MIMETYPE="text/xml" SEQ="10" SIZE="40590"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0011.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="e23a6f357fd4170601537535d026b2ca" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:26:14" ID="amd_0012" MIMETYPE="text/xml" SEQ="11" SIZE="40603"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0012.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="2d35d543ed9cb173e063a562f04206fd" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:26:21" ID="amd_0013" MIMETYPE="text/xml" SEQ="12" SIZE="40604"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0013.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="9e12451e005e0ac3c22de2e7be7136aa" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:26:29" ID="amd_0014" MIMETYPE="text/xml" SEQ="13" SIZE="40606"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0014.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="d6522499d6d36f8eabcb055631cd055c" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:26:36" ID="amd_0015" MIMETYPE="text/xml" SEQ="14" SIZE="40600"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0015.xml"/> 
+      </mets:file>  
+      <mets:file CHECKSUM="c7b87d9ae2bc145c154bfd1cc948ccc0" CHECKSUMTYPE="MD5" CREATED="2026-06-29T13:26:42" ID="amd_0016" MIMETYPE="text/xml" SEQ="15" SIZE="40598"> 
+        <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_75faba8d-c629-11f0-8950-12e8557df20e_0016.xml"/> 
+      </mets:file> 
+    </mets:fileGrp> 
+  </mets:fileSec>  
+  <mets:structMap LABEL="Physical_Structure" TYPE="PHYSICAL"> 
+    <mets:div ADMID="AMD_MONOGRAPH_0001" DMDID="MODSMD_VOLUME_0001" ID="DIV_P_0000" LABEL="Tomáš Alva Edison a jeho fonograf, [1890]" TYPE="Monograph"> 
+      <mets:div ID="DIV_P_PAGE_0000" ORDER="1" ORDERLABEL="[1]" TYPE="titlePage"> 
+        <mets:fptr FILEID="mc_0001"/>  
+        <mets:fptr FILEID="uc_0001"/>  
+        <mets:fptr FILEID="alto_0001"/>  
+        <mets:fptr FILEID="txt_0001"/>  
+        <mets:fptr FILEID="amd_0001"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0001" ORDER="2" ORDERLABEL="[2]" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0002"/>  
+        <mets:fptr FILEID="uc_0002"/>  
+        <mets:fptr FILEID="alto_0002"/>  
+        <mets:fptr FILEID="txt_0002"/>  
+        <mets:fptr FILEID="amd_0002"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0002" ORDER="3" ORDERLABEL="[3]" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0003"/>  
+        <mets:fptr FILEID="uc_0003"/>  
+        <mets:fptr FILEID="alto_0003"/>  
+        <mets:fptr FILEID="txt_0003"/>  
+        <mets:fptr FILEID="amd_0003"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0003" ORDER="4" ORDERLABEL="4" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0004"/>  
+        <mets:fptr FILEID="uc_0004"/>  
+        <mets:fptr FILEID="alto_0004"/>  
+        <mets:fptr FILEID="txt_0004"/>  
+        <mets:fptr FILEID="amd_0004"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0004" ORDER="5" ORDERLABEL="5" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0005"/>  
+        <mets:fptr FILEID="uc_0005"/>  
+        <mets:fptr FILEID="alto_0005"/>  
+        <mets:fptr FILEID="txt_0005"/>  
+        <mets:fptr FILEID="amd_0005"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0005" ORDER="6" ORDERLABEL="6" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0006"/>  
+        <mets:fptr FILEID="uc_0006"/>  
+        <mets:fptr FILEID="alto_0006"/>  
+        <mets:fptr FILEID="txt_0006"/>  
+        <mets:fptr FILEID="amd_0006"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0006" ORDER="7" ORDERLABEL="7" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0007"/>  
+        <mets:fptr FILEID="uc_0007"/>  
+        <mets:fptr FILEID="alto_0007"/>  
+        <mets:fptr FILEID="txt_0007"/>  
+        <mets:fptr FILEID="amd_0007"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0007" ORDER="8" ORDERLABEL="8" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0008"/>  
+        <mets:fptr FILEID="uc_0008"/>  
+        <mets:fptr FILEID="alto_0008"/>  
+        <mets:fptr FILEID="txt_0008"/>  
+        <mets:fptr FILEID="amd_0008"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0008" ORDER="9" ORDERLABEL="9" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0009"/>  
+        <mets:fptr FILEID="uc_0009"/>  
+        <mets:fptr FILEID="alto_0009"/>  
+        <mets:fptr FILEID="txt_0009"/>  
+        <mets:fptr FILEID="amd_0009"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0009" ORDER="10" ORDERLABEL="10" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0010"/>  
+        <mets:fptr FILEID="uc_0010"/>  
+        <mets:fptr FILEID="alto_0010"/>  
+        <mets:fptr FILEID="txt_0010"/>  
+        <mets:fptr FILEID="amd_0010"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0010" ORDER="11" ORDERLABEL="11" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0011"/>  
+        <mets:fptr FILEID="uc_0011"/>  
+        <mets:fptr FILEID="alto_0011"/>  
+        <mets:fptr FILEID="txt_0011"/>  
+        <mets:fptr FILEID="amd_0011"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0011" ORDER="12" ORDERLABEL="12" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0012"/>  
+        <mets:fptr FILEID="uc_0012"/>  
+        <mets:fptr FILEID="alto_0012"/>  
+        <mets:fptr FILEID="txt_0012"/>  
+        <mets:fptr FILEID="amd_0012"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0012" ORDER="13" ORDERLABEL="13" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0013"/>  
+        <mets:fptr FILEID="uc_0013"/>  
+        <mets:fptr FILEID="alto_0013"/>  
+        <mets:fptr FILEID="txt_0013"/>  
+        <mets:fptr FILEID="amd_0013"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0013" ORDER="14" ORDERLABEL="14" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0014"/>  
+        <mets:fptr FILEID="uc_0014"/>  
+        <mets:fptr FILEID="alto_0014"/>  
+        <mets:fptr FILEID="txt_0014"/>  
+        <mets:fptr FILEID="amd_0014"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0014" ORDER="15" ORDERLABEL="[15]" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0015"/>  
+        <mets:fptr FILEID="uc_0015"/>  
+        <mets:fptr FILEID="alto_0015"/>  
+        <mets:fptr FILEID="txt_0015"/>  
+        <mets:fptr FILEID="amd_0015"/> 
+      </mets:div>  
+      <mets:div ID="DIV_P_PAGE_0015" ORDER="16" ORDERLABEL="[16]" TYPE="normalPage"> 
+        <mets:fptr FILEID="mc_0016"/>  
+        <mets:fptr FILEID="uc_0016"/>  
+        <mets:fptr FILEID="alto_0016"/>  
+        <mets:fptr FILEID="txt_0016"/>  
+        <mets:fptr FILEID="amd_0016"/> 
+      </mets:div> 
+    </mets:div> 
+  </mets:structMap>  
+  <mets:structMap LABEL="Logical_Structure" TYPE="LOGICAL"> 
+    <mets:div ID="MONOGRAPH_0001" LABEL="Tomáš Alva Edison a jeho fonograf, [1890]" TYPE="MONOGRAPH"> 
+      <mets:div DMDID="MODSMD_VOLUME_0001" ID="VOLUME_0001" LABEL="Tomáš Alva Edison a jeho fonograf, [1890]" TYPE="VOLUME"/> 
+    </mets:div> 
+  </mets:structMap>  
+  <mets:structLink> 
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0000"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0001"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0002"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0003"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0004"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0005"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0006"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0007"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0008"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0009"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0010"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0011"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0012"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0013"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0014"/>  
+    <mets:smLink xlink:from="VOLUME_0001" xlink:to="DIV_P_PAGE_0015"/> 
+  </mets:structLink>  
+</mets:mets>

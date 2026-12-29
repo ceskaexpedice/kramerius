@@ -39,7 +39,6 @@ import cz.incad.kramerius.statistics.ReportedAction;
 import cz.incad.kramerius.statistics.StatisticReport;
 import cz.incad.kramerius.statistics.StatisticsReportException;
 import cz.incad.kramerius.statistics.StatisticsReportSupport;
-import cz.incad.kramerius.statistics.accesslogs.dnnt.DNNTStatisticsAccessLogImpl;
 import cz.incad.kramerius.statistics.filters.DateFilter;
 import cz.incad.kramerius.statistics.filters.StatisticsFiltersContainer;
 import cz.incad.kramerius.statistics.utils.ReportUtils;
@@ -107,6 +106,7 @@ public class NKPLogReport extends AbstractStatisticsReport implements StatisticR
                 
                 StringBuilder builder = new StringBuilder("*");
                 ReportUtils.enhanceDateFilter(builder, dateFilter);
+                ReportUtils.enhanceLegacyReadsFilter(builder);
                 
                 String selectEndpoint = logsEndpoint();
                 Client client = ClientBuilder.newClient();
@@ -359,15 +359,17 @@ public class NKPLogReport extends AbstractStatisticsReport implements StatisticR
             }
             map.put("hrh_referer", hrhReferer);
         }
-        if (obj.has("hrh_kramerius_client")) {
-            if (obj.has("hrh_kramerius_client")) {
-                //v SOLR: "hrh_kramerius_client":["kramerius.org"],
-                String hrhKrameriusClient = obj.optString("hrh_kramerius_client");
-                if (hrhKrameriusClient.startsWith("[\"") && hrhKrameriusClient.endsWith("\"]")) {
-                    hrhKrameriusClient = hrhKrameriusClient.substring(2, hrhKrameriusClient.length() - 2);
-                }
-                map.put("hrh_kramerius_client", hrhKrameriusClient);
+        // the old web client sends the "client" header (hrh_kramerius_client), the CDK client
+        // X-Kramerius-Client-Url (hrh_kramerius_client_url); both carry the hostname of the frontend
+        String clientField = obj.has("hrh_kramerius_client") ? "hrh_kramerius_client"
+                : obj.has("hrh_kramerius_client_url") ? "hrh_kramerius_client_url" : null;
+        if (clientField != null) {
+            //v SOLR: "hrh_kramerius_client":["kramerius.org"],
+            String hrhKrameriusClient = obj.optString(clientField);
+            if (hrhKrameriusClient.startsWith("[\"") && hrhKrameriusClient.endsWith("\"]")) {
+                hrhKrameriusClient = hrhKrameriusClient.substring(2, hrhKrameriusClient.length() - 2);
             }
+            map.put("hrh_kramerius_client", hrhKrameriusClient);
         }
         // TODO: Bad name; rename it
         List<String> licenses = licenses(obj);
@@ -390,8 +392,6 @@ public class NKPLogReport extends AbstractStatisticsReport implements StatisticR
 
         JSONArray licJSONArray = new JSONArray();
         licenses.stream().forEach(licJSONArray::put);
-        map.put(DNNTStatisticsAccessLogImpl.DNNT_LABELS_KEY, licJSONArray);
-        map.put(DNNTStatisticsAccessLogImpl.LICENSES_KEY, licJSONArray);
 
         // root title
         if (obj.has("root_title")) {

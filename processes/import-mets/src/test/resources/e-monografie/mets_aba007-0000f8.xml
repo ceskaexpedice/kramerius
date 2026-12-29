@@ -1,0 +1,1059 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<mets:mets LABEL="Sexualizovaná realita pracovních vztahů: analýza sexuálního obtěžování v České republice, 2006" TYPE="electronic_monograph" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:mets="http://www.loc.gov/METS/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:copyrightMD="http://www.cdlib.org/inside/diglib/copyrightMD" xmlns:premis="info:lc/xmlns/premis-v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <mets:metsHdr CREATEDATE="2021-02-12T08:47:45" LASTMODDATE="2021-03-09T18:55:38">
+        <mets:agent ROLE="CREATOR" TYPE="ORGANIZATION">
+            <mets:name>ABA007</mets:name>
+        </mets:agent>
+        <mets:agent ROLE="ARCHIVIST" TYPE="ORGANIZATION">
+            <mets:name>ABA007</mets:name>
+        </mets:agent>
+    </mets:metsHdr>
+    <mets:dmdSec ID="MODSMD_VOLUME_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="MODS" MDTYPEVERSION="3.6">
+            <mets:xmlData>
+                <mods:mods ID="MODS_VOLUME_0001" version="3.6"> 
+                      <mods:titleInfo>
+                        <mods:title>Sexualizovaná realita pracovních vztahů</mods:title>
+                        <mods:subTitle>analýza sexuálního obtěžování v České republice</mods:subTitle>
+                    </mods:titleInfo>
+                    <mods:name type="personal" usage="primary">
+                        <mods:namePart type="family">Křížková</mods:namePart>
+                        <mods:namePart type="given">Alena</mods:namePart>
+                        <mods:namePart type="date">1975-</mods:namePart>
+                        <mods:nameIdentifier>mzk2003165687</mods:nameIdentifier>
+                        <mods:nameIdentifier type="orcid">0000-0002-6616-3940</mods:nameIdentifier>
+                        <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">edt</mods:roleTerm>
+                        </mods:role>                        
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Maříková</mods:namePart>
+                        <mods:namePart type="given">Hana</mods:namePart>
+                        <mods:namePart type="date">1960-</mods:namePart>
+                        <mods:nameIdentifier>js20050502012</mods:nameIdentifier>
+                        <mods:nameIdentifier type="orcid">0000-0002-0728-9981</mods:nameIdentifier>
+                        <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">edt</mods:roleTerm>
+                        </mods:role>                        
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Uhde</mods:namePart>
+                        <mods:namePart type="given">Zuzana</mods:namePart>
+                        <mods:namePart type="date">1980-</mods:namePart>
+                        <mods:nameIdentifier>mzk2006353838</mods:nameIdentifier>
+                        <mods:nameIdentifier type="orcid">0000-0002-9885-4260</mods:nameIdentifier>
+                        <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">edt</mods:roleTerm>
+                        </mods:role>                        
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Čermáková</mods:namePart>
+                        <mods:namePart type="given">Marie</mods:namePart>
+                        <mods:namePart type="date">1946-</mods:namePart>
+                        <mods:nameIdentifier>jn19981002592</mods:nameIdentifier>
+                        <mods:nameIdentifier type="orcid">0000-0001-5985-1369</mods:nameIdentifier>
+                        <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>                        
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Dudová</mods:namePart>
+                        <mods:namePart type="given">Radka</mods:namePart>
+                        <mods:namePart type="date">1977-</mods:namePart>
+                        <mods:nameIdentifier>xx0058639</mods:nameIdentifier>
+                        <mods:nameIdentifier type="orcid">0000-0002-1359-7710</mods:nameIdentifier>
+                        <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>                         
+                    </mods:name>
+                    <mods:name type="personal">
+                        <mods:namePart type="family">Havelková</mods:namePart>
+                        <mods:namePart type="given">Barbara</mods:namePart>
+                        <mods:namePart type="date">1980-</mods:namePart>
+                        <mods:nameIdentifier>mzk2007401326</mods:nameIdentifier>
+                        <mods:nameIdentifier type="orcid">0000-0003-1800-0802</mods:nameIdentifier>
+                        <mods:role>
+                            <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                        </mods:role>                         
+                    </mods:name>
+                    <mods:name>
+                        <mods:etal>a kol.</mods:etal>
+                    </mods:name>
+                    <mods:typeOfResource>text</mods:typeOfResource>
+                    <mods:genre>electronic volume</mods:genre>
+                    <mods:genre>příručky</mods:genre>
+                    <mods:genre>studie</mods:genre>
+                    <mods:originInfo eventType="publication">
+                        <mods:place>
+                            <mods:placeTerm authority="marccountry" type="code">xr</mods:placeTerm>
+                        </mods:place>
+                        <mods:place>
+                            <mods:placeTerm type="text">Praha</mods:placeTerm>
+                        </mods:place>
+                        <mods:publisher>Sociologický ústav Akademie věd ČR</mods:publisher>
+                        <mods:dateIssued>2006</mods:dateIssued>
+                        <mods:edition>Vyd. 1.</mods:edition>
+                        <mods:issuance>single unit</mods:issuance>
+                    </mods:originInfo>
+                    <mods:language>
+                        <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                    </mods:language>
+                    <mods:physicalDescription>
+                        <mods:form authority="marcform">electronic</mods:form>
+                        <mods:form authority="rdamedia" type="media">bez média</mods:form>
+                        <mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+                        <mods:digitalOrigin>born digital</mods:digitalOrigin>
+                    </mods:physicalDescription>                    
+                    <mods:abstract>Sexuální obtěžování představuje jeden z projevů a současně jednu z příčin genderové nerovnosti na trhu práce. Tento jev má vliv na finanční ohodnocení, možnosti postupu, rovnost příležitostí žen a mužů v zaměstnání, ale i na jednotlivé faktory pracovního prostředí a organizační kultury. Nejedná se ovšem o úzce vymezený pojem, naopak sexuální obtěžování zahrnuje širokou škálu možných nátlaků vytvářejících nepřátelské a stresující prostředí, což často vede oběti k odchodu ze zaměstnání právě z důvodů dlouhotrvajících tlaků a systematického snižování seběbvědomí, které následně nemusí mít explicitně sexuální podtext. Fenomén sexuálního obtěžování představuje jeden z hlavních instrumentů prosazování mužské dominance a působí jako nástroj systematického snižování statusu žen v zaměstnání. V obecném povědomí veřenosti je ale sexuální obtěžování často vnímáno jako ryze soukromá záležitost, čímž jsou zásadním způsobem popírány mocenské vztahy, která mají v problmeatice obtěžování a sexuálního obtěžování rozhodující význam. Kniha Sexualizovaná realita pracovních vztahů je výsledkem sociologického výzkumu obtěžování z důvodu pohlaví a sexuálního obtěžování, který realizovalo oddělení Gender &amp; sociologie SOÚ AV ČR. Autorky prezentují jednak teoretická východiska výzkumu, jednak analýzy jednotlivých studií, které byly zaměřeny na konkrétní typ aktérů: zaměstnanci a zaměstnankyně jako celek, vedení podniků a organizací, oběti obtěžování a sexuálního obtěžování, zástupci a zástupkyně odborů. Kniha obsahuje rovněž vysvětlení právních souvislostí problematiky sexuálního obtěžování v českém a evropském právu. Součástí publikace je slovníček pojmů.</mods:abstract>
+                    <mods:note type="statement of responsibility">Alena Křížková ... [et al.].</mods:note>
+                    <mods:note>Obsahuje bibliografii</mods:note>
+                    <mods:identifier type="uuid">2c30d386-e8e4-403c-b26f-da7ec4a0762c</mods:identifier>
+                    <mods:identifier type="ccnb">cnb001659304</mods:identifier>
+                    <mods:identifier type="isbn">80-7330-090-7</mods:identifier>
+                    <mods:identifier type="urnnbn">urn:nbn:cz:aba007-0000f8</mods:identifier>
+                     <mods:subject authority="Konspekt">
+                        <mods:topic>Sociální problémy vyžadující podporu a pomoc. Sociální zabezpečení</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:topic>pracovní vztahy</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:topic>sexuální obtěžování</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:topic>sexuální role</mods:topic>
+                    </mods:subject>
+                    <mods:subject authority="czenas">
+                        <mods:geographic>Česko</mods:geographic>
+                    </mods:subject>
+                    <mods:classification authority="udc">364.633/.634</mods:classification>
+                    <mods:classification authority="udc">331.104/.105</mods:classification>
+                    <mods:classification authority="udc">316.663</mods:classification>
+                    <mods:classification authority="udc">(437.3)</mods:classification>
+                    <mods:classification authority="udc">(048.8)</mods:classification>
+                    <mods:classification authority="Konspekt">18</mods:classification>
+                    <mods:classification authority="udc" edition="Konspekt">364</mods:classification>  
+                    <mods:location>
+                        <mods:physicalLocation authority="siglaADR">ABA007</mods:physicalLocation>
+                        <mods:shelfLocator>AK 3494</mods:shelfLocator>
+						<mods:url>https://www.soc.cas.cz/publikace/sexualizovana-realita-pracovnich-vztahu-analyza-sexualniho-obtezovani-v-ceske-republice</mods:url>
+                    </mods:location>  
+                    <mods:recordInfo>
+                        <mods:recordContentSource authority="marcorg">ABA007</mods:recordContentSource>
+                        <mods:recordCreationDate encoding="iso8601">20210212T094745</mods:recordCreationDate>
+                        <mods:recordChangeDate encoding="iso8601">20210309T195538</mods:recordChangeDate>
+                        <mods:recordIdentifier source="CZ PrAS">000285484</mods:recordIdentifier> 
+                        <mods:languageOfCataloging>
+                            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+                        </mods:languageOfCataloging>
+                        <mods:recordOrigin>machine generated</mods:recordOrigin>
+                        <mods:descriptionStandard>rda</mods:descriptionStandard>
+                    </mods:recordInfo>
+                 </mods:mods>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="DCMD_VOLUME_0001">
+        <mets:mdWrap MIMETYPE="text/xml" MDTYPE="DC">
+            <mets:xmlData>
+                <oai_dc:dc>
+                    <dc:title>Sexualizovaná realita pracovních vztahů: analýza sexuálního obtěžování v České republice</dc:title>
+                    <dc:creator>Křížková, Alena</dc:creator>
+                    <dc:creator>mzk2003165687</dc:creator>
+                    <dc:creator>orcid:0000-0002-6616-3940</dc:creator>
+                    <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+                    <dc:creator>Maříková, Hana</dc:creator>
+                    <dc:creator>js20050502012</dc:creator>
+                    <dc:creator>orcid:0000-0002-0728-9981</dc:creator>
+                    <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+                    <dc:creator>Uhde, Zuzana</dc:creator>
+                    <dc:creator>mzk2006353838</dc:creator>
+                    <dc:creator>orcid:0000-0002-9885-4260</dc:creator>
+                    <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+                    <dc:creator>Čermáková, Marie</dc:creator>
+                    <dc:creator>jn19981002592</dc:creator>
+                    <dc:creator>orcid:0000-0001-5985-1369</dc:creator>
+                    <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+                    <dc:creator>Dudová, Radka</dc:creator>
+                    <dc:creator>xx0058639</dc:creator>
+                    <dc:creator>orcid:0000-0002-1359-7710</dc:creator>
+                    <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+                    <dc:creator>Havelková, Barbara</dc:creator>
+                    <dc:creator>mzk2007401326</dc:creator>
+                    <dc:creator>orcid:0000-0003-1800-0802</dc:creator>
+                    <dc:type>model:electronicmonograph</dc:type>
+                    <dc:type>příručky</dc:type>
+                    <dc:type>studie</dc:type>
+                    <dc:coverage>xr</dc:coverage> 
+                    <dc:coverage>Praha</dc:coverage>
+                    <dc:publisher>Sociologický ústav Akademie věd ČR</dc:publisher>                   
+                    <dc:date>2006</dc:date>
+                    <dc:language>cze</dc:language>
+                    <dc:format>electronic</dc:format>
+                    <dc:format>bez média</dc:format>
+                    <dc:format>svazek</dc:format>
+                    <dc:description>born digital</dc:description>
+                    <dc:description>Alena Křížková ... [et al.].</dc:description>
+                    <dc:description>Obsahuje bibliografii</dc:description>
+                    <dc:identifier>uuid:2c30d386-e8e4-403c-b26f-da7ec4a0762c</dc:identifier>
+                    <dc:identifier>ccnb:cnb001659304</dc:identifier>
+                    <dc:identifier>isbn:80-7330-090-7</dc:identifier>
+                    <dc:identifier>urnnbn:urn:nbn:cz:aba007-0000f8</dc:identifier>
+                    <dc:subject>Sociální problémy vyžadující podporu a pomoc. Sociální zabezpečení</dc:subject>
+                    <dc:subject>pracovní vztahy</dc:subject>
+                    <dc:subject>sexuální obtěžování</dc:subject>
+                    <dc:subject>sexuální role</dc:subject>
+                    <dc:subject>Česko</dc:subject>
+                    <dc:subject>364.633/.634</dc:subject>
+                    <dc:subject>331.104/.105</dc:subject>
+                    <dc:subject>316.663</dc:subject>
+                    <dc:subject>(437.3)</dc:subject>
+                    <dc:subject>(048.8)</dc:subject>
+                    <dc:subject>18</dc:subject>
+                    <dc:subject>364</dc:subject>
+                    <dc:source>ABA007</dc:source>
+                    <dc:source>AK 3494</dc:source>                                                                                   
+                    <dc:source>https://www.soc.cas.cz/publikace/sexualizovana-realita-pracovnich-vztahu-analyza-sexualniho-obtezovani-v-ceske-republice</dc:source>
+                </oai_dc:dc>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:dmdSec ID="MODSMD_CHAP_0001">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0001" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Úvod</mods:title>
+            </mods:titleInfo>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+		    <mods:identifier type="uuid">1b11bb30-7927-11e4-ad1c-005056827e51</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T14:05</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T11:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0001"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Úvod</dc:title>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:1b11bb30-7927-11e4-ad1c-005056827e51</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="MODSMD_CHAP_0002">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0002" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Kořeny genderové nespravedlnosti: kritický přístup</mods:title>
+              <mods:partNumber>1.</mods:partNumber>
+            </mods:titleInfo>
+            <mods:name type="personal"> 
+              <mods:namePart type="family">Uhde</mods:namePart>  
+			  <mods:namePart type="given">Zuzana</mods:namePart>  
+              <mods:namePart type="date">1980-</mods:namePart>  
+			  <mods:nameIdentifier>mzk2006353838</mods:nameIdentifier>
+              <mods:nameIdentifier type="orcid">0000-0002-9885-4260</mods:nameIdentifier>
+              <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+              <mods:role>  
+                <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm> 
+              </mods:role> 
+			</mods:name>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:identifier type="uuid">7751570f-ac74-493f-9e8b-e9398b461003</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T15:10</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T12:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0002"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Kořeny genderové nespravedlnosti: kritický přístup</dc:title>
+          <dc:description>1.</dc:description>
+		  <dc:creator>Uhde, Zuzana</dc:creator>
+          <dc:creator>mzk2006353838</dc:creator>
+          <dc:creator>orcid:0000-0002-9885-4260</dc:creator>
+          <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:7751570f-ac74-493f-9e8b-e9398b461003</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_CHAP_0003">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0003" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Znevýhodňování v práci: minulý, přítomný a budoucí rys pracovních vztahů</mods:title>
+              <mods:partNumber>2.</mods:partNumber>
+            </mods:titleInfo>
+            <mods:name type="personal">
+                <mods:namePart type="family">Čermáková</mods:namePart>
+                <mods:namePart type="given">Marie</mods:namePart>
+                <mods:namePart type="date">1946-</mods:namePart>
+                <mods:nameIdentifier>jn19981002592</mods:nameIdentifier>
+                <mods:nameIdentifier type="orcid">0000-0001-5985-1369</mods:nameIdentifier>
+                <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+                <mods:role>
+                    <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                </mods:role>                        
+            </mods:name>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:identifier type="uuid">5bc70fcc-7bdb-4dd0-9aff-22c9cea538f4</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T15:15</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T13:18:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0003"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Znevýhodňování v práci: minulý, přítomný a budoucí rys pracovních vztahů</dc:title>
+          <dc:description>2.</dc:description>
+		  <dc:creator>Čermáková, Marie</dc:creator>
+            <dc:creator>jn19981002592</dc:creator>
+            <dc:creator>orcid:0000-0001-5985-1369</dc:creator>
+            <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:5bc70fcc-7bdb-4dd0-9aff-22c9cea538f4</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_CHAP_0004">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0004" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Co ještě není a co už je? Sexuální obtěžování v současných podmínkách pracovního trhu</mods:title>
+              <mods:partNumber>3.</mods:partNumber>
+            </mods:titleInfo>
+            <mods:name type="personal" usage="primary">
+                <mods:namePart type="family">Křížková</mods:namePart>
+                <mods:namePart type="given">Alena</mods:namePart>
+                <mods:namePart type="date">1975-</mods:namePart>
+                <mods:nameIdentifier>mzk2003165687</mods:nameIdentifier>
+                <mods:nameIdentifier type="orcid">0000-0002-6616-3940</mods:nameIdentifier>
+                <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+                <mods:role>
+                   <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+                </mods:role>           
+            </mods:name>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:identifier type="uuid">64178e82-3ea1-4740-bd8e-989f4f5cd16e</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T15:16</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T13:20:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0004"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Co ještě není a co už je? Sexuální obtěžování v současných podmínkách pracovního trhu</dc:title>
+          <dc:description>3.</dc:description>
+		  <dc:creator>Křížková, Alena</dc:creator>
+            <dc:creator>mzk2003165687</dc:creator>
+            <dc:creator>orcid:0000-0002-6616-3940</dc:creator>
+            <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:64178e82-3ea1-4740-bd8e-989f4f5cd16e</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_CHAP_0005">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0005" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Sexualizovaná realita organizací: dvojí perspektiva</mods:title>
+              <mods:partNumber>4.</mods:partNumber>
+            </mods:titleInfo>
+            <mods:name type="personal"> 
+              <mods:namePart type="family">Dudová</mods:namePart>  
+			  <mods:namePart type="given">Radka</mods:namePart>  
+              <mods:namePart type="date">1977-</mods:namePart>  
+			  <mods:nameIdentifier>xx0058639</mods:nameIdentifier>
+              <mods:nameIdentifier type="orcid">0000-0002-1359-7710</mods:nameIdentifier>
+              <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+              <mods:role>  
+                <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm> 
+              </mods:role> 
+			</mods:name>
+            <mods:name type="personal"> 
+              <mods:namePart type="family">Uhde</mods:namePart>  
+			  <mods:namePart type="given">Zuzana</mods:namePart>  
+              <mods:namePart type="date">1980-</mods:namePart>  
+			  <mods:nameIdentifier>mzk2006353838</mods:nameIdentifier>
+              <mods:nameIdentifier type="orcid">0000-0002-9885-4260</mods:nameIdentifier>
+              <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+              <mods:role>  
+                <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm> 
+              </mods:role> 
+			</mods:name>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:identifier type="uuid">74283ba5-38c5-4bb2-be38-d718ea700444</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T15:25</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T12:30:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0005"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Sexualizovaná realita organizací: dvojí perspektiva</dc:title>
+          <dc:description>4.</dc:description>
+		  <dc:creator>Dudová, Radka</dc:creator>
+          <dc:creator>xx0058639</dc:creator>
+          <dc:creator>orcid:0000-0002-1359-7710</dc:creator>
+          <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+          <dc:creator>Uhde, Zuzana</dc:creator>
+          <dc:creator>mzk2006353838</dc:creator>
+          <dc:creator>orcid:0000-0002-9885-4260</dc:creator>
+          <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:74283ba5-38c5-4bb2-be38-d718ea700444</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_CHAP_0006">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0006" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Co zmohou odbory? Pohled odborových svazů na sexuální obtěžování</mods:title>
+              <mods:partNumber>5.</mods:partNumber>
+            </mods:titleInfo>
+            <mods:name type="personal"> 
+              <mods:namePart type="family">Maříková</mods:namePart>  
+			  <mods:namePart type="given">Hana</mods:namePart>  
+              <mods:namePart type="date">1960-</mods:namePart>  
+			  <mods:nameIdentifier>js20050502012</mods:nameIdentifier>
+              <mods:nameIdentifier type="orcid">0000-0002-0728-9981</mods:nameIdentifier>
+              <mods:affiliation>Sociologický ústav Akademie věd ČR</mods:affiliation>
+              <mods:role>  
+                <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm> 
+              </mods:role> 
+			</mods:name>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:identifier type="uuid">fcf79b71-f0ff-4383-b3ed-72c8be0b92b9</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T15:30</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T14:30:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0006"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Co zmohou odbory? Pohled odborových svazů na sexuální obtěžování</dc:title>
+          <dc:description>5.</dc:description>
+          <dc:creator>Maříková, Hana</dc:creator>
+          <dc:creator>js20050502012</dc:creator>
+          <dc:creator>orcid:0000-0002-0728-9981</dc:creator>
+          <dc:creator>Sociologický ústav Akademie věd ČR</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:fcf79b71-f0ff-4383-b3ed-72c8be0b92b9</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_CHAP_0007">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0007" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Právní úprava obtěžování z důvodu pohlaví a sexuálního obtěžování</mods:title>
+              <mods:partNumber>6.</mods:partNumber>
+            </mods:titleInfo>
+            <mods:name type="personal"> 
+              <mods:namePart type="family">Havelková</mods:namePart>  
+			  <mods:namePart type="given">Barbara</mods:namePart>  
+              <mods:namePart type="date">1980-</mods:namePart>  
+			  <mods:nameIdentifier>mzk2007401326</mods:nameIdentifier>
+              <mods:nameIdentifier type="orcid">0000-0003-1800-0802</mods:nameIdentifier>
+              <mods:role>  
+                <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm> 
+              </mods:role> 
+			</mods:name>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:identifier type="uuid">a9b71a8f-ae4c-471e-84a7-5db555ec4c82</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T15:48</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T14:30:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0007"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Právní úprava obtěžování z důvodu pohlaví a sexuálního obtěžování</dc:title>
+          <dc:description>6.</dc:description>
+          <dc:creator>Havelková, Barbara</dc:creator>
+          <dc:creator>mzk2007401326</dc:creator>
+          <dc:creator>orcid:0000-0003-1800-0802</dc:creator>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:a9b71a8f-ae4c-471e-84a7-5db555ec4c82</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_CHAP_0008">  
+     <mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+		<mets:xmlData>
+		  <mods:mods ID="MODS_CHAP_0008" version="3.6">
+			<mods:titleInfo>
+			  <mods:title>Závěr</mods:title>
+            </mods:titleInfo>
+			<mods:genre type="chapter">chapter</mods:genre>
+			<mods:language> 
+              <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm> 
+            </mods:language> 
+            <mods:physicalDescription> 
+              <mods:form authority="marcform">electronic</mods:form> 			
+              <mods:digitalOrigin>born digital</mods:digitalOrigin>  
+            </mods:physicalDescription>
+            <mods:identifier type="uuid">cadfc1d4-aab0-4fd3-9b22-5e62295f6c43</mods:identifier>
+			<mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-09T15:51</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T14:35:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+			</mods:recordInfo>
+		  </mods:mods> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec> 
+  <mets:dmdSec ID="DCMD_CHAP_0008"> 
+    <mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml"> 
+      <mets:xmlData> 
+        <oai_dc:dc> 
+		  <dc:title>Závěr</dc:title>
+		  <dc:type>model:internalpart</dc:type>
+		  <dc:language>cze</dc:language>
+          <dc:format>electronic</dc:format>
+          <dc:description>born digital</dc:description>
+		  <dc:identifier>uuid:cadfc1d4-aab0-4fd3-9b22-5e62295f6c43</dc:identifier>
+        </oai_dc:dc> 
+      </mets:xmlData> 
+    </mets:mdWrap> 
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_SUPPL_0001">
+	<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+	  <mets:xmlData>
+		<mods:mods ID="MODS_SUPPL_0001" version="3.6">
+          <mods:titleInfo>
+            <mods:title>Sexualizovaná realita pracovních vztahů</mods:title>
+			<mods:partNumber>Příloha 1</mods:partNumber>
+            <mods:partName>Naše společnost 2004</mods:partName> 
+          </mods:titleInfo>
+          <mods:typeOfResource>text</mods:typeOfResource>
+		  <mods:genre>supplement</mods:genre>
+          <mods:language>
+            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+          </mods:language>
+		  <mods:physicalDescription>
+			<mods:form authority="marcform">electronic</mods:form>
+			<mods:form authority="rdamedia" type="media">bez média</mods:form>
+			<mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+		    <mods:extent>16 stran</mods:extent>
+	      </mods:physicalDescription>
+		  <mods:identifier type="uuid">a3584a86-0867-41ca-aa6b-67cb264e9157</mods:identifier>
+          <mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-10T14:29</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T14:35:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+		  </mods:recordInfo>
+		</mods:mods>
+	  </mets:xmlData>
+	</mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_SUPPL_0001">
+	<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+       <oai_dc:dc>
+     	<dc:title>Sexualizovaná realita pracovních vztahů</dc:title>
+        <dc:title>Naše společnost 2004</dc:title>
+        <dc:description>Příloha 1</dc:description>
+		<dc:type>model:supplement</dc:type>
+	    <dc:language>cze</dc:language>
+		<dc:identifier>uuid:a3584a86-0867-41ca-aa6b-67cb264e9157</dc:identifier>
+        <dc:format>16 stran</dc:format>
+       </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_SUPPL_0002">
+	<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+	  <mets:xmlData>
+		<mods:mods ID="MODS_SUPPL_0002" version="3.6">
+          <mods:titleInfo>
+            <mods:title>Sexualizovaná realita pracovních vztahů</mods:title>
+			<mods:partNumber>Příloha 2</mods:partNumber>
+            <mods:partName>Struktura rozhovoru s personálními manažery a manažerkami</mods:partName>
+          </mods:titleInfo>
+          <mods:typeOfResource>text</mods:typeOfResource>
+		  <mods:genre>supplement</mods:genre>
+          <mods:language>
+            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+          </mods:language>
+		  <mods:physicalDescription>
+			<mods:form authority="marcform">electronic</mods:form>
+			<mods:form authority="rdamedia" type="media">bez média</mods:form>
+			<mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+	      </mods:physicalDescription>
+		  <mods:identifier type="uuid">6d44b907-c763-41e3-b4f3-259aa1b3a91b</mods:identifier>
+          <mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-11T10:27</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T12:35:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+		  </mods:recordInfo>
+		</mods:mods>
+	  </mets:xmlData>
+	</mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_SUPPL_0002">
+	<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+       <oai_dc:dc>
+     	<dc:title>Sexualizovaná realita pracovních vztahů</dc:title>
+        <dc:title>Struktura rozhovoru s personálními manažery a manažerkami</dc:title>
+        <dc:description>Příloha 2</dc:description>
+		<dc:type>model:supplement</dc:type>
+	    <dc:language>cze</dc:language>
+		<dc:identifier>uuid:6d44b907-c763-41e3-b4f3-259aa1b3a91b</dc:identifier>
+        <dc:format>2 strany</dc:format>
+       </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="MODSMD_SUPPL_0003">
+	<mets:mdWrap MDTYPE="MODS" MDTYPEVERSION="3.6" MIMETYPE="text/xml">
+	  <mets:xmlData>
+		<mods:mods ID="MODS_SUPPL_0003" version="3.6">
+          <mods:titleInfo>
+            <mods:title>Sexualizovaná realita pracovních vztahů</mods:title>
+			<mods:partNumber>Příloha 3</mods:partNumber>
+            <mods:partName>Scénář skupinového rozhovoru</mods:partName>
+          </mods:titleInfo>
+          <mods:typeOfResource>text</mods:typeOfResource>
+		  <mods:genre>supplement</mods:genre>
+          <mods:language>
+            <mods:languageTerm authority="iso639-2b" type="code">cze</mods:languageTerm>
+          </mods:language>
+		  <mods:physicalDescription>
+			<mods:form authority="marcform">electronic</mods:form>
+			<mods:form authority="rdamedia" type="media">bez média</mods:form>
+			<mods:form authority="rdacarrier" type="carrier">svazek</mods:form>
+	      </mods:physicalDescription>
+		  <mods:identifier type="uuid">fc754f74-0b88-4073-ab12-1aa742eb6046</mods:identifier>
+          <mods:recordInfo>
+              <mods:recordContentSource authority="marcorg">ABA001</mods:recordContentSource>
+			  <mods:recordCreationDate encoding="iso8601">2023-10-11T14:28</mods:recordCreationDate>
+              <mods:recordChangeDate encoding="iso8601">2023-10-16T14:30:00Z</mods:recordChangeDate>
+              <mods:recordOrigin>human prepared</mods:recordOrigin>
+              <mods:descriptionStandard>rda</mods:descriptionStandard>
+		  </mods:recordInfo>
+		</mods:mods>
+	  </mets:xmlData>
+	</mets:mdWrap>
+  </mets:dmdSec>
+  <mets:dmdSec ID="DCMD_SUPPL_0003">
+	<mets:mdWrap MDTYPE="DC" MIMETYPE="text/xml">
+      <mets:xmlData>
+       <oai_dc:dc>
+     	<dc:title>Sexualizovaná realita pracovních vztahů</dc:title>
+        <dc:title>Scénář skupinového rozhovoru</dc:title>
+        <dc:description>Příloha 3</dc:description>
+		<dc:type>model:supplement</dc:type>
+	    <dc:language>cze</dc:language>
+		<dc:identifier>uuid:fc754f74-0b88-4073-ab12-1aa742eb6046</dc:identifier>
+        <dc:format>3 strany</dc:format>
+       </oai_dc:dc>
+      </mets:xmlData>
+    </mets:mdWrap>
+  </mets:dmdSec>    
+    <mets:amdSec ID="AMD_MONOGRAPH_0001">
+        <mets:techMD ID="OBJ_001"> 
+      <mets:mdWrap MDTYPE="PREMIS" MIMETYPE="text/xml"> 
+        <mets:xmlData> 
+          <premis:object xsi:type="premis:file">
+            <premis:objectIdentifier> 
+              <premis:objectIdentifierType>ObjectID</premis:objectIdentifierType>  
+              <premis:objectIdentifierValue>original_01</premis:objectIdentifierValue>
+            </premis:objectIdentifier>  
+            <premis:preservationLevel> 
+              <premis:preservationLevelValue>logical preservation</premis:preservationLevelValue>  
+              <premis:preservationLevelDateAssigned>2023-09-21</premis:preservationLevelDateAssigned> 
+            </premis:preservationLevel>  
+            <premis:objectCharacteristics> 
+              <premis:compositionLevel>0</premis:compositionLevel>  
+              <premis:fixity> 
+                <premis:messageDigestAlgorithm>MD5</premis:messageDigestAlgorithm>   
+                <premis:messageDigest>80e3a9c2ee25512f7fdf49ef749d8252</premis:messageDigest>
+                <premis:messageDigestOriginator>Siegfried</premis:messageDigestOriginator>
+              </premis:fixity>  
+              <premis:size>212833</premis:size>
+              <premis:format> 
+                <premis:formatDesignation>           
+                  <premis:formatName>ePub format</premis:formatName> 
+                  <premis:formatVersion>2.0.1</premis:formatVersion> 
+                </premis:formatDesignation>  
+                <premis:formatRegistry> 
+                  <premis:formatRegistryName>PRONOM</premis:formatRegistryName>  
+                  <premis:formatRegistryKey>fmt/483</premis:formatRegistryKey>
+                </premis:formatRegistry> 
+              </premis:format>  
+              <premis:creatingApplication> 
+                <premis:creatingApplicationName>calibre</premis:creatingApplicationName>
+                <premis:creatingApplicationVersion>4.99.4</premis:creatingApplicationVersion>
+                <premis:dateCreatedByApplication>2021-01-21T09:40:56</premis:dateCreatedByApplication> 
+              </premis:creatingApplication> 
+            </premis:objectCharacteristics>
+            <objectCharacteristicsExtension>
+                <docmd:document xsi:schemaLocation="http://www.fcla.edu/docmd http://www.fcla.edu/dls/md/docmd.xsd" xmlns:docmd="http://www.fcla.edu/docmd">
+                    <docmd:CharacterCount>454936</docmd:CharacterCount>
+                    <docmd:TableCount>5</docmd:TableCount>
+                    <docmd:GraphicsCount>14</docmd:GraphicsCount>
+                    <docmd:Language>cze</docmd:Language>
+                    <docmd:Font FontName="MyriadPro-Regular" isEmbedded="true"/>
+                    <docmd:Font FontName="MyriadPro-Semibold" isEmbedded="true"/>
+                    <docmd:Font FontName="AGaramondPro-Semibold" isEmbedded="true"/>
+                    <docmd:Font FontName="PlantagenetCherokee" isEmbedded="true"/>
+                    <docmd:Font FontName="NimbusRomanDOT-RegularItalic" isEmbedded="true"/>
+                    <docmd:Font FontName="TimesNewRomanPSMT" isEmbedded="true"/>
+                    <docmd:Font FontName="NimbusRomanNo9LOT-Medi" isEmbedded="true"/>
+                    <docmd:Font FontName="Helvetica" isEmbedded="true"/>
+                    <docmd:Font FontName="MyriadPro-Bold" isEmbedded="true"/>
+                    <docmd:Font FontName="NimbusRomanDOT-Regular" isEmbedded="true"/>
+					<docmd:features>hasEmbededResources</docmd:features> 
+                    <docmd:documentMetadataExtensions> 
+                        <ndktech:ndktech xmlns:ndktech="http://www.ndk.cz/standardydigitalizace/ndktech/1.1" xsi:schemaLocation="http://www.ndk.cz/standardydigitalizace/ndktech/1.1 http://www.ndk.cz/standardydigitalizace/ndktech/ndktech-v1-1.xsd"> 
+                            <ndktech:mediatypes>
+                                <ndktech:mediatype>application/x-dtbncx+xml</ndktech:mediatype>
+                                <ndktech:mediatype>application/xhtml+xml</ndktech:mediatype>
+                                <ndktech:mediatype>image/png</ndktech:mediatype>
+                                <ndktech:mediatype>text/css</ndktech:mediatype>
+                            <ndktech:entries>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\META-INF\container.xml</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\content.opf</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\index_split_000.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\index_split_0001.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\index_split_0002.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\index_split_0003.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\index_split_0004.html</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\index-135_1.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\index-135_2.png</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\mimetype</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\page_styles.css</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\stylesheet.css</ndktech:entry>
+                                <ndktech:entry>\original\oc_aba007-0000f8.epub\toc.ncx</ndktech:entry>
+                            </ndktech:entries>
+                            </ndktech:mediatypes>
+                        </ndktech:ndktech>   
+                    </docmd:documentMetadataExtensions>
+                </docmd:document>
+            </objectCharacteristicsExtension>  
+            <premis:originalName>oc_aba007-0000f8.epub</premis:originalName>
+            <premis:linkingEventIdentifier>    
+              <premis:linkingEventIdentifierType>EventID</premis:linkingEventIdentifierType>  
+              <premis:linkingEventIdentifierValue>event_001</premis:linkingEventIdentifierValue> 
+            </premis:linkingEventIdentifier>
+            <premis:linkingEventIdentifier>
+              <premis:linkingEventIdentifierType>EventID</premis:linkingEventIdentifierType>  
+              <premis:linkingEventIdentifierValue>event_002</premis:linkingEventIdentifierValue> 
+            </premis:linkingEventIdentifier>
+            <premis:linkingEventIdentifier>
+              <premis:linkingEventIdentifierType>EventID</premis:linkingEventIdentifierType>  
+              <premis:linkingEventIdentifierValue>event_003</premis:linkingEventIdentifierValue> 
+            </premis:linkingEventIdentifier> 
+          </premis:object> 
+        </mets:xmlData> 
+      </mets:mdWrap> 
+    </mets:techMD>  
+        <mets:digiprovMD ID="EVT_001">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>event_001</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>creation</premis:eventType>
+                        <premis:eventDateTime>2021-02-12T09:03:05</premis:eventDateTime>  
+                        <premis:eventDetail>EPUB_creation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>agent_001</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ObjectID</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>original_01</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="AGENT_001">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>agent_001</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>calibre 4.99.4</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_002">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>event_002</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>validation</premis:eventType>
+                        <premis:eventDateTime>2021-03-09T19:56:15</premis:eventDateTime>
+                        <premis:eventDetail>validation</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                            <premis:eventOutcomeDetail>
+                                <premis:eventOutcomeDetailNote>Well-Formed and valid</premis:eventOutcomeDetailNote> 
+                            </premis:eventOutcomeDetail>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>agent_002</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ObjectID</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>original_01</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="AGENT_002">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>agent_002</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>EPUBCheck</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+        <mets:digiprovMD ID="EVT_003">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:event xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:eventIdentifier>
+                            <premis:eventIdentifierType>EventID</premis:eventIdentifierType>
+                            <premis:eventIdentifierValue>event_003</premis:eventIdentifierValue>
+                        </premis:eventIdentifier>
+                        <premis:eventType>metadata extraction</premis:eventType>
+                        <premis:eventDateTime>2021-03-09T19:56:15</premis:eventDateTime>
+                        <premis:eventDetail>metadata extraction</premis:eventDetail>
+                        <premis:eventOutcomeInformation>
+                            <premis:eventOutcome>successful</premis:eventOutcome>
+                        </premis:eventOutcomeInformation>
+                        <premis:linkingAgentIdentifier>
+                            <premis:linkingAgentIdentifierType>AgentID</premis:linkingAgentIdentifierType>
+                            <premis:linkingAgentIdentifierValue>agent_003</premis:linkingAgentIdentifierValue>
+                            <premis:linkingAgentRole>software</premis:linkingAgentRole>
+                        </premis:linkingAgentIdentifier>
+                        <premis:linkingObjectIdentifier>
+                            <premis:linkingObjectIdentifierType>ObjectID</premis:linkingObjectIdentifierType>
+                            <premis:linkingObjectIdentifierValue>original_01</premis:linkingObjectIdentifierValue>
+                        </premis:linkingObjectIdentifier>
+                    </premis:event>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+         <mets:digiprovMD ID="AGENT_003">
+            <mets:mdWrap MIMETYPE="text/xml" MDTYPE="PREMIS">
+                <mets:xmlData>
+                    <premis:agent xmlns:premis="info:lc/xmlns/premis-v2">
+                        <premis:agentIdentifier>
+                            <premis:agentIdentifierType>AgentID</premis:agentIdentifierType>
+                            <premis:agentIdentifierValue>agent_003</premis:agentIdentifierValue>
+                        </premis:agentIdentifier>
+                        <premis:agentName>JHOVE</premis:agentName>
+                        <premis:agentType>software</premis:agentType>
+                    </premis:agent>
+                </mets:xmlData>
+            </mets:mdWrap>
+        </mets:digiprovMD>
+    </mets:amdSec>
+    <mets:amdSec ID="AMD_RIGHTS_0001">
+      <mets:rightsMD ID="RIGHTS_0001"> 
+        <mets:mdWrap MDTYPE="OTHER" MIMETYPE="text/xml" OTHERMDTYPE="CopyrightMD"> 
+          <mets:xmlData> 
+            <copyright copyright.status="copyrighted" publication.status="unknown"/> 
+          </mets:xmlData> 
+        </mets:mdWrap> 
+      </mets:rightsMD>
+    </mets:amdSec>
+    <mets:fileSec>
+        <mets:fileGrp ID="OC_EBGRP" USE="master">
+            <mets:file ID="oc_aba007-0000f8" SEQ="1" MIMETYPE="application/epub+zip" SIZE="212833" CREATED="2021-03-09T19:56:15" CHECKSUM="80e3a9c2ee25512f7fdf49ef749d8252" CHECKSUMTYPE="MD5">
+                <mets:FLocat xlink:href="original/oc_aba007-0000f8.eoub" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap>
+        <mets:div ID="VOLUME_0001" DMDID="MODSMD_VOLUME_0001" TYPE="VOLUME" ADMID="RIGHTS_0001">
+            <mets:div ID="DOCUMENT_0001" LABEL="oc_aba007-0000f8" TYPE="DOCUMENT">
+                <mets:div ID="FILE_0001" TYPE="FILE" LABEL="oc_aba007-0000f8" ADMID="AMD_MONOGRAPH_0001">
+                    <mets:fptr FILEID="oc_aba007-0000f8"/>
+                </mets:div>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+</mets:mets>
