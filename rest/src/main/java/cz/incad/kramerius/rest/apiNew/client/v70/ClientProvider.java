@@ -1,10 +1,8 @@
 package cz.incad.kramerius.rest.apiNew.client.v70;
 
-import javax.inject.Provider;
-
-import com.sun.jersey.api.client.Client;
-import com.sun.jersey.api.client.config.ClientConfig;
-import com.sun.jersey.api.client.config.DefaultClientConfig;
+import jakarta.inject.Provider;
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
 
 public class ClientProvider implements Provider<Client> {
 

@@ -10,20 +10,12 @@ import cz.incad.kramerius.security.SecuredActions;
 import cz.incad.kramerius.security.SpecialObjects;
 import cz.incad.kramerius.security.User;
 import cz.incad.kramerius.uiconfig.*;
-import cz.incad.kramerius.utils.ApplicationURL;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.json.JSONTokener;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.ws.rs.*;
-import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.Response;
 import java.io.InputStream;
 import java.sql.Connection;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -37,10 +29,7 @@ public class UIConfigResource extends AdminApiResource {
     RightsResolver rightsResolver;
 
     @Inject
-    javax.inject.Provider<User> userProvider;
-
-    @javax.inject.Inject
-    Provider<HttpServletRequest> requestProvider;
+    jakarta.inject.Provider<User> userProvider;
 
     @Inject
     @Named("kramerius4")
@@ -50,7 +39,6 @@ public class UIConfigResource extends AdminApiResource {
     @Path("general")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getGeneralConfig() {
-
         return getConfig(UIConfigType.GENERAL);
     }
 

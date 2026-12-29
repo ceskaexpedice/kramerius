@@ -1,15 +1,11 @@
 package cz.incad.kramerius.rest.apiNew.cdk.v70.resources;
 
-import com.sun.jersey.api.client.Client;
-import cz.incad.kramerius.statistics.AccessLogFields;
-import cz.incad.kramerius.statistics.ImageAccessKind;
-import cz.incad.kramerius.statistics.ReportedAction;
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+
 import cz.incad.kramerius.statistics.accesslogs.AggregatedAccessLogs;
 import cz.incad.kramerius.utils.FedoraUtils;
 
-import javax.inject.Inject;
-import javax.inject.Named;
-import javax.inject.Provider;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 

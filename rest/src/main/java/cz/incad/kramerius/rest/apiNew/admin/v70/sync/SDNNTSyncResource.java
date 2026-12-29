@@ -1,9 +1,6 @@
 package cz.incad.kramerius.rest.apiNew.admin.v70.sync;
 
 import com.google.inject.Provider;
-import com.sun.jersey.api.client.Client;
-import com.sun.jersey.api.client.ClientResponse;
-import com.sun.jersey.api.client.WebResource;
 import cz.incad.kramerius.processes.definition.ProcessDefinitionManager;
 import cz.incad.kramerius.rest.apiNew.admin.v70.processes.utils.APIProcessScheduler;
 import cz.incad.kramerius.security.User;
@@ -14,17 +11,23 @@ import cz.inovatika.sdnnt.SyncConfig;
 import cz.inovatika.sync.LicenseAPIFetcher;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-import javax.inject.Inject;
-import javax.ws.rs.*;
-import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.Response;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.WebApplicationException;
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.client.Invocation;
+import jakarta.ws.rs.client.WebTarget;
+
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
 import java.io.*;
@@ -160,7 +163,7 @@ public class SDNNTSyncResource {
             newObject.put("fetched", fetched);
             docs.put(newObject);
 
-            return Response.ok().entity(response.toString(2)).build();
+            return Response.ok(response.toString(2)).build();
 
         } catch (IOException e) {
             throw new WebApplicationException(e);
@@ -175,7 +178,7 @@ public class SDNNTSyncResource {
     @Path("sync/batches")
     @Produces({ MediaType.APPLICATION_JSON + ";charset=utf-8" })
     public Response planBatches() {
-        Client client = Client.create();
+        Client client = ClientBuilder.newClient();
         JSONArray response = new JSONArray();
 
         try {
@@ -188,7 +191,6 @@ public class SDNNTSyncResource {
                     for (int j = 0; j < defids.size(); j++) {
                         String defid = defids.get(j);
                         String license = action.getLicenses().get(j);
-
                         int batchSize = 5000;
 
                         List<Pair<String, String>> pairs = pidsFromSolr(action.name());
@@ -220,46 +222,41 @@ public class SDNNTSyncResource {
                             if (name.toCharArray().length > 1024) {
                                 name = name.substring(0, 1019) + "...";
                             }
-                            
 
-
-                            JSONObject sdnntSyncPar = getSDNNTSyncProcess(defid, pidlistFile, license, user.getLoginname());
-                            LOGGER.info(String.format("Schedule licenses of %s and payload %s", name, sdnntSyncPar.toString(2) ));
-                            JSONObject jsonObject = APIProcessScheduler.scheduleMainProcess(this.apacheClient, sdnntSyncPar);
-                            String processIdVal = jsonObject.optString("processId");
-
-                            String sdnntHost = KConfiguration.getInstance().getConfiguration().getString("solrSdnntHost");
-                            
+                            // Build XML and send using Jersey 3 client
                             Document add = XMLUtils.crateDocument("add");
-                            sublist.stream().forEach(pair -> {
+                            sublist.forEach(pair -> {
                                 Element doc = add.createElement("doc");
-                                
+
                                 Element idField = add.createElement("field");
                                 idField.setAttribute("name", "id");
                                 idField.setTextContent(pair.getLeft());
                                 doc.appendChild(idField);
-                                
+
                                 Element processId = add.createElement("field");
                                 processId.setAttribute("name", "process_id");
                                 processId.setAttribute("update", "add-distinct");
                                 processId.setTextContent(processIdVal);
                                 doc.appendChild(processId);
-                                
+
                                 Element processUuid = add.createElement("field");
                                 processUuid.setAttribute("name", "process_uuid");
                                 processUuid.setAttribute("update", "add-distinct");
                                 processUuid.setTextContent(processIdVal);
                                 doc.appendChild(processUuid);
-                                
+
                                 add.getDocumentElement().appendChild(doc);
                             });
-                            
+
                             StringWriter writer = new StringWriter();
                             XMLUtils.print(add, writer);
-                            WebResource r = client.resource(sdnntHost+"/update?commitWithin=7000");
-                            ClientResponse resp = r.accept(MediaType.TEXT_XML).type(MediaType.TEXT_XML).entity(writer.toString(), MediaType.TEXT_XML).post(ClientResponse.class);
-                            if (resp.getStatus() != ClientResponse.Status.OK.getStatusCode()) {
-                                throw new IllegalStateException("Exiting with staus:"+resp.getStatus());
+                            String sdnntHost = KConfiguration.getInstance().getConfiguration().getString("solrSdnntHost");
+                            WebTarget target = client.target(sdnntHost + "/update?commitWithin=7000");
+                            Invocation.Builder invocationBuilder = target.request(MediaType.TEXT_XML);
+                            Response resp = invocationBuilder.post(Entity.entity(writer.toString(), MediaType.TEXT_XML));
+
+                            if (resp.getStatus() != Response.Status.OK.getStatusCode()) {
+                                throw new IllegalStateException("Exiting with status:" + resp.getStatus());
                             }
 
                             JSONObject retobject = new JSONObject();
@@ -268,20 +265,17 @@ public class SDNNTSyncResource {
                             retobject.put("license", license);
                             retobject.put("number_of_objects", sublist.size());
                             retobject.put("batch_number", i);
-                            
-                            
                             response.put(retobject);
                         }
                     }
                 }
             }
 
-            return Response.ok().entity(response.toString(2)).build();
-        } catch (JSONException | IOException /*
-                                              * | ParserConfigurationException | SAXException | InterruptedException |
-                                              * BrokenBarrierException
-                                              */ | ParserConfigurationException | TransformerException e) {
+            return Response.ok(response.toString(2)).build();
+        } catch (JSONException | IOException | ParserConfigurationException | TransformerException e) {
             throw new WebApplicationException(e);
+        } finally {
+            client.close();
         }
     }
 
